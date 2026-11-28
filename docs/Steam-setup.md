@@ -8,7 +8,7 @@ GodotSteam is already in `game/addons/godotsteam/`, and `game/scripts/autoload/a
 
 ## 2. The store page
 
-Everything the store page needs is in `store/steam_page`: the capsules, the library art, the page background, the icons, the twelve screenshots and the text (the short description, About This Game, tags, languages, system requirements and the AI content disclosure). Its `README.txt` says which file goes in which Steamworks slot, and lists what is still to decide, such as the price in CAD.
+Everything the store page needs is in `store/steam_page`: the capsules, the library art, the page background, the icons, the twelve screenshots and the text (the short description, About This Game, tags, languages, system requirements and the AI content disclosure). Its `README.txt` says which file goes in which Steamworks slot, and gives the price, and lists what is still to decide, such as the release date.
 
 `python tools/steam/make_store_art.py` makes the pictures from the game itself: the capsules and library hero are mosaic floors the game lays at each picture's exact size, with the logo over them; the page background is the workshop at dusk; the screenshots are moments of the recorded trailer shots (any shot not yet recorded is recorded first). It writes only to `store/steam_page`, rendering the pieces it crops or combines into a temporary folder that it removes afterwards. Run it again after the art changes. The text files are written by hand.
 

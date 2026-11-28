@@ -73,9 +73,13 @@ DEVELOPER AND PUBLISHER (Basic Info)
 Slow Sunday Games, in both the Developer and the Publisher fields.
 
 
+PRICE
+
+CA$4.99. Steamworks asks for a base price in US dollars and suggests one for every other currency; set the Canadian price to CA$4.99 over its suggestion. Valve reviews the price.
+
+
 STILL TO DECIDE BEFORE SUBMITTING
 
 - Release date: "Coming soon", or a season and year such as "Spring 2027".
-- Price in CAD, which Steamworks asks for separately and which Valve reviews.
 - Steam Cloud and achievements are set up as described in docs/Steam-setup.md.
 - The builds are uploaded as described in docs/Steam-publishing.md.
