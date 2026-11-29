@@ -398,6 +398,66 @@ func test_a_finger_held_on_a_button_shows_its_tip_without_pressing_it() -> void:
 	await _back_from_phone(was)
 
 
+func test_a_phones_own_gestures_press_nothing() -> void:
+	var was := _as_phone(Vector2i(1212, 540))
+	var hits := [0]
+	var b := Ui.button(Nav.ui, "Go", func() -> void: hits[0] += 1)
+	b.position = Vector2(100, 100)
+	await get_tree().process_frame
+	var at := b.get_global_transform_with_canvas() * (b.size * 0.5)
+	for i in 3:
+		_touch(i, at + Vector2(i * 30, 0), true)
+	for k in range(1, 5):
+		await get_tree().process_frame
+		for i in 3:
+			_drag(i, at + Vector2(i * 30, k * 3))
+	for i in [2, 1, 0]:
+		_touch(i, at + Vector2(i * 30, 12), false)
+	await get_tree().process_frame
+	check(hits[0] == 0, "three fingers swiping down for a screenshot press nothing")
+	_touch(0, at, true)
+	await get_tree().process_frame
+	_cancel(0, at)
+	await get_tree().process_frame
+	check(hits[0] == 0, "nor does a touch the phone takes over for itself")
+	_touch(0, at, true)
+	await get_tree().process_frame
+	_touch(0, at, false)
+	await get_tree().process_frame
+	check(hits[0] == 1, "a quick tap still presses it")
+	b.queue_free()
+	await _back_from_phone(was)
+
+
+func test_a_touch_the_phone_takes_over_lays_nothing_on_the_floor() -> void:
+	Game.new_game("Cancel")
+	Game.state["guide_off"] = true
+	var was := _as_phone(Vector2i(1212, 540))
+	Nav.go("floor")
+	await _settle()
+	while Nav.current.floor_view == null:
+		await get_tree().process_frame
+	await _settle()
+	var floor_screen: Node = Nav.current
+	var fv: FloorView = floor_screen.floor_view
+	var mid := Vector2(get_window().size) * 0.5
+	var near := fv.layout.tiles_near(floor_screen._to_world(mid) / FloorView.WORLD, 12.0)
+	var stone: int = fv.layout.stone[near[0]] if not near.is_empty() else fv.stones_used()[0]
+	floor_screen.select_stone(stone)
+	var left := fv.stone_unplaced(stone)
+	_touch(0, mid, true)
+	await get_tree().process_frame
+	_cancel(0, mid)
+	await get_tree().process_frame
+	check(fv.stone_unplaced(stone) == left, "a touch the phone takes over for a gesture of its own lays nothing")
+	_touch(0, mid, true)
+	await get_tree().process_frame
+	_touch(0, mid, false)
+	await get_tree().process_frame
+	check(fv.stone_unplaced(stone) < left, "a quick tap still lays")
+	await _back_from_phone(was)
+
+
 func test_a_finger_scrolls_a_list_without_pressing_what_it_began_on() -> void:
 	var was := _as_phone(Vector2i(1212, 540))
 	var hits := [0]
@@ -432,6 +492,16 @@ func _touch(index: int, at: Vector2, down: bool) -> void:
 	t.index = index
 	t.position = at
 	t.pressed = down
+	Input.parse_input_event(t)
+
+
+## The release Android sends when it takes a touch over for itself, as for a screenshot gesture.
+func _cancel(index: int, at: Vector2) -> void:
+	var t := InputEventScreenTouch.new()
+	t.index = index
+	t.position = at
+	t.pressed = false
+	t.canceled = true
 	Input.parse_input_event(t)
 
 

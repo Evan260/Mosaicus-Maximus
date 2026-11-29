@@ -53,6 +53,10 @@ var safe_top_left := Vector2.ZERO
 var safe_bottom_right := Vector2.ZERO
 ## When the last back gesture was answered, in milliseconds since the game started.
 var _back_at := -1000
+## The fingers on the screen by touch index, and whether they make a gesture of the phone's own, such as three fingers
+## swiping down for a screenshot, which presses nothing until every finger has lifted.
+var _fingers := {}
+var phone_gesture := false
 ## Worker tasks whose screen closed before they finished, each waited for once done, since a task never waited for is never freed.
 var _left_tasks: Array[int] = []
 ## Set once the game starts quitting, so a screen change still fading stops instead of opening a new screen.
@@ -368,10 +372,44 @@ func back_gesture() -> void:
 
 ## Escape, which the pad's B sends too, closes the topmost window, or else steps back out of the screen, even while typing.
 func _input(event: InputEvent) -> void:
+	if _in_phone_gesture(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE) or _busy:
 		return
 	if close_top() or (current and current.has_method("go_back") and current.go_back()):
 		get_viewport().set_input_as_handled()
+
+
+## Whether `event` is the first finger's made-up mouse click within a gesture of the phone's own: three fingers at once,
+## or a touch Android takes over and cancels. The fingers' touches still reach the screens, which count fingers themselves.
+func _in_phone_gesture(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_fingers[event.index] = true
+		else:
+			_fingers.erase(event.index)
+		if (event.pressed and _fingers.size() >= 3) or event.is_canceled():
+			_let_go_of_press()
+			phone_gesture = true
+		if _fingers.is_empty():
+			phone_gesture = false
+		return false
+	if event is InputEventMouseButton and event.is_canceled():
+		_let_go_of_press()
+		return true
+	return phone_gesture and event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION
+
+
+## Whatever the first finger pressed lets go without being clicked: a button forgets its press, and the rest feel a
+## release far off the screen.
+func _let_go_of_press() -> void:
+	Touch.cancel_press(get_viewport().gui_get_hovered_control())
+	var away := InputEventMouseButton.new()
+	away.button_index = MOUSE_BUTTON_LEFT
+	away.pressed = false
+	away.position = Vector2(-10000, -10000)
+	Input.parse_input_event(away)
 
 
 ## Whether a window marked by `Ui.closes_with` is open, leaving out the guide's notes, which lie beside what they point at.

@@ -74,3 +74,18 @@ static func handle_reach(inside: bool, finger: float, short_side: float) -> floa
 ## above a keyboard whose top is at `keyboard_top`, but never higher than the top of the screen.
 static func clear_keyboard(y: float, field_top: float, field_bottom: float, keyboard_top: float) -> float:
 	return maxf(minf(y, keyboard_top - field_bottom - 4.0), 2.0 - field_top)
+
+
+## The button `c` lies on, up to a few parents up, forgets its press, as disabling it for a moment makes it do, so lifting
+## the finger from it clicks nothing.
+static func cancel_press(c: Control) -> void:
+	var n: Node = c
+	for i in 4:
+		if n is BaseButton:
+			if not n.disabled:
+				n.disabled = true
+				n.disabled = false
+			return
+		if not n is Control:
+			return
+		n = n.get_parent()

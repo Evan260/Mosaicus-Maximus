@@ -88,7 +88,7 @@ func _process_touch(delta: float) -> void:
 			var under := get_viewport().gui_get_hovered_control()
 			var owner := _tip_owner(under)
 			if owner != null and Settings.tooltips:
-				_cancel_press(under)
+				Touch.cancel_press(under)
 				_owner = owner
 				_shown_left = SHOW_FOR
 	if _owner != null and is_instance_valid(_owner) and _owner.is_visible_in_tree() and _shown_left > 0.0:
@@ -98,20 +98,6 @@ func _process_touch(delta: float) -> void:
 	else:
 		_owner = null
 		_panel.visible = false
-
-
-## A button whose tip was asked for forgets its press, as disabling it for a moment makes it do.
-func _cancel_press(c: Control) -> void:
-	var n: Node = c
-	for i in 4:
-		if n is BaseButton:
-			if not n.disabled:
-				n.disabled = true
-				n.disabled = false
-			return
-		if not n is Control:
-			return
-		n = n.get_parent()
 
 
 func _tip_owner(c: Control) -> Control:

@@ -212,8 +212,8 @@ func _touch_input(event: InputEvent) -> void:
 				_pinch_from = _two_fingers()
 			return
 		_fingers.erase(i)
-		# A quick tap lays where it touched, as a click does.
-		if _waiting:
+		# A quick tap lays where it touched, as a click does, unless the phone took the touch over for a gesture of its own.
+		if _waiting and not event.is_canceled():
 			_start_brush()
 		_waiting = false
 		_brushing = false
