@@ -22,5 +22,40 @@
 	"panel": {"value": 30, "value_per_chapter": 20, "set_scale": 1.3},
 	"time": {"start": 8.0, "seconds_per_hour": 40, "latest": 23.5},
 	"demo": {"chapters": 2, "store_app_id": 0},
-	"privacy_policy": "https://sites.google.com/view/slowsundaygames/privacy"
+	"privacy_policy": "https://sites.google.com/view/slowsundaygames/privacy",
+	"play_games": {
+		"achievements": {
+			"first_floor": "",
+			"floors_10": "",
+			"floors_50": "",
+			"five_stars": "",
+			"five_stars_10": "",
+			"chapter_2": "",
+			"chapter_3": "",
+			"chapter_4": "",
+			"first_dig": "",
+			"digs_10": "",
+			"all_patterns": "",
+			"contest_win": "",
+			"contest_5": "",
+			"perfect_copy": "",
+			"first_story": "",
+			"all_stories": "",
+			"all_tastes": "",
+			"temple": "",
+			"forum": "",
+			"earn_1000": "",
+			"earn_10000": "",
+			"big_floor": "",
+			"ship_stone": "",
+			"good_dog": "",
+			"library_10": "",
+			"festival_prize": "",
+			"all_festivals": "",
+			"good_nose": "",
+			"first_panel": "",
+			"panel_set": "",
+			"wall_mosaic": ""
+		}
+	}
 }

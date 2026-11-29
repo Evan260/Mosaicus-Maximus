@@ -1,7 +1,8 @@
 extends CanvasLayer
 ## Achievements as they are earned: a parchment card with a laurel slides in at the top right on any screen, one after
 ## another and only once no window is open, stays five seconds unless clicked away, and each is handed to Steam when the
-## game runs through Steam. Earned ones live in the save, so ones earned without Steam are sent the next time it is there.
+## game runs through Steam, and on a phone to Google Play Games or Game Center. Earned ones live in the save, so ones
+## earned without either are sent the next time it is there.
 ## It also keeps the player's Steam rich presence, what friends see they are doing, from tools/steam/rich_presence.vdf.
 
 const HOLD := 5.0
@@ -17,6 +18,8 @@ var _wait := 0.0
 var _held := false
 ## The rich presence last given to Steam, so Steam hears only of a change.
 var _presence := {}
+## The phone's achievement services this build reaches, by plugin name; the tests put fakes here.
+var phone := PhoneAchievements.found()
 
 
 func _ready() -> void:
@@ -36,6 +39,7 @@ func _ready() -> void:
 			_steam = steam
 		else:
 			print_verbose("Steam is not available: ", started.get("verbal", ""))
+	PhoneAchievements.start(phone)
 	Nav.screen_changed.connect(func(_s: String) -> void: _sync())
 
 
@@ -56,16 +60,16 @@ func _process(delta: float) -> void:
 	if str(Game.state.get("name", "")) == "" or Dev.has("run-tests") or Dev.has("achievement"):
 		return
 	for a in Achievements.check(Game.state):
-		_unlock_on_steam(str(a["id"]))
+		send(str(a["id"]))
 		_queue.append(a)
 		if _card == null:
 			_next()
 
 
-## Sends every achievement in the save to Steam, so ones earned before Steam was available still count.
+## Sends every achievement in the save to Steam and the phone, so ones earned before either was there still count.
 func _sync() -> void:
 	for id in Game.state.get("achievements", []):
-		_unlock_on_steam(str(id))
+		send(str(id))
 
 
 ## Tells Steam what the player is doing, only when it has changed, and never without Steam running.
@@ -139,10 +143,14 @@ func show_card(a: Dictionary) -> void:
 		_next()
 
 
-func _unlock_on_steam(id: String) -> void:
-	if _steam and may_send():
+## Unlocks an earned achievement on Steam and the phone's service, wherever each runs, for a real workshop only.
+func send(id: String) -> void:
+	if not may_send():
+		return
+	if _steam:
 		_steam.call("setAchievement", id)
 		_steam.call("storeStats")
+	PhoneAchievements.unlock(id, Data.value("play_games.achievements", {}), phone)
 
 
 ## Slides in the next card waiting, once no window is open, since a card would cover the window.
