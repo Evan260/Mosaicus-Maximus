@@ -75,6 +75,11 @@ BELOW = 16
 WIDE_WORDS = ("more of the same cozy Roman workshop room carrying on: plain warm plaster walls with a red painted band "
               "along their foot, terracotta tiled floor, dark wooden ceiling beams above, plain and empty, no furniture, "
               "no doors, no windows, seen straight on from the front, warm cozy pixel art, same style and light as the room")
+SIDE_WALL_WORDS = ("the room's %s side wall carrying on toward the viewer in perspective: plain warm plaster wall with a red "
+                   "painted band along its foot, the band and the floor's edge slope down toward the lower %s, dark wooden "
+                   "ceiling beams above, terracotta tiled floor in front, one long flat wall with no corner, no second "
+                   "wall, no doors, no windows, no furniture, seen from the same point as the room, warm cozy pixel art, "
+                   "same style, colours and light as the room")
 
 
 def grow(mask, n=1):
@@ -112,9 +117,10 @@ def box(shape, x0, y0, x1, y1):
 
 def widen(empty):
     """The empty room with its margins painted, cached in wide.png; the painting itself is always laid in again.
-    The left margin is painted whole, which brings a wall and a corner like the room's own beside the doorway's stone
-    post; painted a band at a time it came back as a flat pillar. The right margin and the floor below are painted a
-    band at a time outwards, each tile reaching back over what is painted, so the sunlit wall and the tiles run on."""
+    The right margin and the floor below are painted a band at a time outwards, each tile reaching back over what is
+    painted, so the sunlit wall and the tiles run on. Last, each side is painted again as the room's own side wall
+    running on toward the viewer, since a margin painted as more of the room brings a corner of its own, which reads
+    as a copy of the room."""
     h, w = empty.shape[:2]
     W, H = w + 2 * SIDE, h + BELOW
     cached = D / "wide.png"
@@ -132,6 +138,8 @@ def widen(empty):
         paint_tile(wide, (SIDE - 32, H - 64, SIDE + 32, H), box(wide.shape, SIDE - 8, h - 24, SIDE, H), WIDE_WORDS, fill=False)
         paint_tile(wide, (0, H - 48, 64, H), box(wide.shape, 0, h - 6, SIDE, h + 8), WIDE_WORDS, fill=False)
         paint_tile(wide, (W // 2 - 32, H - 64, W // 2 + 32, H), box(wide.shape, W // 2 - 8, h, W // 2 + 8, H), WIDE_WORDS, fill=False)
+        paint_tile(wide, (0, 0, SIDE + 76, H), box(wide.shape, 0, 0, SIDE, H), SIDE_WALL_WORDS % ("left", "left"))
+        paint_tile(wide, (W - 104, 0, W, H), box(wide.shape, W - 40, 0, W, H), SIDE_WALL_WORDS % ("right", "right"))
         wide[:h, SIDE:SIDE + w] = empty
         # PixelLab paints in steps of four pixels, so a row below the last whole step takes the row above's colours.
         for y in range(H // 4 * 4, H):
