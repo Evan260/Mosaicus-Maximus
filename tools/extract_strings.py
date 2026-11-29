@@ -19,12 +19,15 @@ ROOT = Path(__file__).resolve().parents[1] / "game"
 OUT = ROOT / "translations" / "strings.csv"
 # Fields of game/data/*.json that the player reads. "look" describes a portrait for the art tools and is never shown.
 DATA_FIELDS = {"name", "title", "text", "trade", "greeting", "line", "after", "who", "wants", "gossip"}
+# The other games keep their names in every language, so only their pitches are read from more_games.json.
+FILE_FIELDS = {"more_games.json": {"pitch"}}
 
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 # Lines that pass strings to the engine, or to the ledger nobody reads, rather than to the player.
 ENGINE_LINE = re.compile(r"Audio\.|AudioServer|get_node|res://|user://|push_|print|has_method|connect\(|add_theme|"
                          r"set_stylebox|set_color|set_constant|set_icon|set_font|set_type_variation|find_children|Engine\.|"
-                         r"\.bus\b|path_join|InputMap|is_action|load\(|\.name = |spend\(|earn\(|\"what\":|Dev\.")
+                         r"\.bus\b|path_join|InputMap|is_action|load\(|\.name = |spend\(|earn\(|\"what\":|Dev\.|"
+                         r"OS\.get_name")
 # Names that stay as they are in every language: the game's own, the player's default name, theme names and buses,
 # and the words of the title's page for Google Play's reviewer code, which only the reviewers see.
 KEEP = {"Mosaicus Maximus", "Steam", "Lucia", "Dev", "Hant", "Heading", "Label", "Button", "Master", "Effects", "World",
@@ -81,18 +84,18 @@ def read(name):
 def from_data():
     found = []
 
-    def walk(node, key=""):
+    def walk(node, fields, key=""):
         if isinstance(node, dict):
             for k, v in node.items():
-                walk(v, k)
+                walk(v, fields, k)
         elif isinstance(node, list):
             for v in node:
-                walk(v, key)
-        elif isinstance(node, str) and key in DATA_FIELDS:
+                walk(v, fields, key)
+        elif isinstance(node, str) and key in fields:
             found.append(node)
 
     for f in sorted((ROOT / "data").glob("*.json")):
-        walk(json.loads(f.read_text(encoding="utf-8")))
+        walk(json.loads(f.read_text(encoding="utf-8")), FILE_FIELDS.get(f.name, DATA_FIELDS))
     return [f for f in found if f and f not in KEEP]
 
 

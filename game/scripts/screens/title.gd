@@ -43,6 +43,8 @@ func enter(_args: Dictionary) -> void:
 			_show_new()
 		"settings":
 			open_settings()
+		"more-games":
+			MoreGamesPanel.open(Nav.ui)
 		"delete":
 			var kept := Saves.slots()
 			if not kept[0].is_empty():
@@ -144,6 +146,7 @@ func _show_menu() -> void:
 	Ui.button(row, "Free design", func() -> void: Nav.go("design_table", {"free": true}), "brush")
 	Ui.button(row, "Library", func() -> void: Nav.go("library", {"back": "title"}), "book")
 	Ui.button(row, "Settings", open_settings, "gear")
+	MoreGamesPanel.menu_button(row)
 	# Phone games are put away rather than quit, so a phone has no Quit.
 	if not Nav.phone:
 		Ui.button(row, "Quit", quit_game)
