@@ -117,4 +117,5 @@ time,kind,name,cost_usd,cost_generations,usd_left
 2026-11-11T12:04:42,inpaint,tools\art\sources\workshop\wide.png,0.4516,0,8.0461
 2026-11-11T12:17:59,inpaint,tools/art/sources/workshop/wide.png,0.8240,0,7.2222
 2026-11-11T12:20:54,inpaint,tools/art/sources/workshop/wide.png,0.0693,0,7.1529
+2026-11-28T18:05:00,inpaint,tools/art/sources/workshop/wide.png (side wall try not kept),0.0619,0,3.2409
 2026-11-28T18:26:39,inpaint,tools/art/sources/workshop/wide.png (side wall tries),0.0619,0,3.1790
