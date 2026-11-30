@@ -1,14 +1,13 @@
 extends Node
-## The first scene. A player's launch shows the loading picture with a bar that fills as the title's files load in the
-## background, then hands the window to the game, whose own cover fades the picture and the full bar into the title.
+## The first scene. A player's launch shows the loading picture as Godot's splash showed it, with the bar drawn in empty
+## (tools/bake_splash.py), fills the bar as the title's files load in the background, then hands the window to the game,
+## whose own cover fades the picture and the full bar into the title.
 
 const MAIN := "res://scenes/main.tscn"
 const PICTURE := preload("res://assets/loading_screen.png")
 const COVER := "res://scripts/ui/boot_cover.gd"
 const LoadBar := preload("res://scripts/ui/load_bar.gd")
 const StartupFiles := preload("res://scripts/startup_files.gd")
-## How long the files may take before the bar shows, so a quick start never flashes it.
-const BAR_AFTER := 0.4
 ## The share of the bar the files fill; the rest fills once the game is set up from them.
 const LOADED_SHARE := 0.9
 
@@ -17,7 +16,6 @@ var _paths: Array[String] = []
 var _kept: Array = []
 var _bar: Control
 var _picture: Control
-var _waited := 0.0
 var _shown_loaded := false
 var _cover: Node
 
@@ -26,6 +24,16 @@ func _ready() -> void:
 	if not player_launch():
 		_hand_over.call_deferred()
 		return
+	_show_picture()
+	# tools/list_startup_files.py lists the files loaded after this line.
+	print_verbose("Boot: loading the title's files")
+	for path in StartupFiles.FILES + [MAIN]:
+		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_request(path) == OK:
+			_paths.append(path)
+
+
+## The loading picture and its bar, over the splash Godot drew and on the same pixels.
+func _show_picture() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 101
 	add_child(layer)
@@ -53,13 +61,7 @@ func _ready() -> void:
 	_bar.art_pixel = 2.0
 	# The picture's border of waves runs along its bottom, so the bar sits above it.
 	_bar.lift = 104.0
-	_bar.visible = false
 	layer.add_child(_bar)
-	# tools/list_startup_files.py lists the files loaded after this line.
-	print_verbose("Boot: loading the title's files")
-	for path in StartupFiles.FILES + [MAIN]:
-		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_request(path) == OK:
-			_paths.append(path)
 
 
 ## Whether this is a player's launch, which the game opens with its loading picture; checks with flags start at once.
@@ -67,11 +69,11 @@ static func player_launch() -> bool:
 	return Dev.args.is_empty() or Dev.has("boot")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if _picture == null:
 		return
 	if not _paths.is_empty():
-		_load_step(delta)
+		_load_step()
 	elif not is_instance_valid(_cover):
 		print_verbose("Boot: done")
 		queue_free()
@@ -79,8 +81,7 @@ func _process(delta: float) -> void:
 		_bar.modulate.a = _cover.get_child(0).modulate.a
 
 
-func _load_step(delta: float) -> void:
-	_waited += delta
+func _load_step() -> void:
 	var done := 0.0
 	var loading := false
 	for path in _paths:
@@ -91,12 +92,10 @@ func _load_step(delta: float) -> void:
 		else:
 			done += 1.0
 	_bar.progress = maxf(_bar.progress, LOADED_SHARE * done / _paths.size())
-	if _waited >= BAR_AFTER:
-		_bar.visible = true
 	if loading:
 		return
-	# A shown bar gets one frame with every file loaded, since setting the game up holds the window still.
-	if _bar.visible and not _shown_loaded:
+	# The bar gets one frame with every file loaded, since setting the game up holds the window still.
+	if not _shown_loaded:
 		_shown_loaded = true
 		return
 	_hand_over()
