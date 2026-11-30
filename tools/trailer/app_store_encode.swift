@@ -9,6 +9,9 @@
 //   swiftc -O -o app_store_encode tools/trailer/app_store_encode.swift
 //   ./app_store_encode marketing/recordings/videos/app_store_preview/app_store_preview.png
 //
+// The crop is taken from the middle unless --top=N says how many rows to drop from the top instead, which a game that
+// renders the whole 1920x1080 needs when its interface would be cut in half by a crop from both edges.
+//
 // The frames are <stem>00000001.png beside <stem>.wav; the finished video is written to <stem>.mp4.
 import AVFoundation
 import CoreGraphics
@@ -22,8 +25,14 @@ func die(_ message: String) -> Never {
     exit(1)
 }
 
-let arguments = Array(CommandLine.arguments.dropFirst())
-guard let first = arguments.first else { die("usage: app_store_encode <frames.png> [out.mp4]") }
+var arguments = Array(CommandLine.arguments.dropFirst())
+var fromTop: Int? = nil
+if let flag = arguments.first(where: { $0.hasPrefix("--top=") }) {
+    fromTop = Int(flag.dropFirst(6))
+    if fromTop == nil { die("--top= needs a number of rows") }
+    arguments.removeAll { $0 == flag }
+}
+guard let first = arguments.first else { die("usage: app_store_encode <frames.png> [out.mp4] [--top=N]") }
 let pattern = URL(fileURLWithPath: first)
 let folder = pattern.deletingLastPathComponent()
 let stem = pattern.deletingPathExtension().lastPathComponent
@@ -138,8 +147,12 @@ video.requestMediaDataWhenReady(on: DispatchQueue(label: "picture")) {
                                    bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
                                    space: space, bitmapInfo: bitmap) {
             context.interpolationQuality = .none
-            // One row off the top and one off the bottom: the frame is 1920x888 and Apple takes 1920x886.
-            let off = (image.height - HEIGHT) / 2
+            // The frame is taller than Apple's 1920x886, so rows are dropped: from both edges by default, or all
+            // from the top where --top says so.
+            // The rect is placed by its bottom edge, so a count of rows to drop from the top becomes what is left
+            // below the crop.
+            let spare = image.height - HEIGHT
+            let off = fromTop.map { spare - $0 } ?? spare / 2
             context.draw(image, in: CGRect(x: 0, y: -off, width: image.width, height: image.height))
         }
         CVPixelBufferUnlockBaseAddress(buffer, [])
