@@ -17,6 +17,7 @@ again in a minute or two. The shots are scripted in game/tools/trailer/shots.gd 
 captions and music, in game/tools/trailer/edit.gd. Every shot plays a fresh workshop that is never saved.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -26,10 +27,13 @@ ROOT = Path(__file__).resolve().parents[2]
 VIDEOS = ROOT / "marketing" / "recordings" / "videos"
 WORK = ROOT / "marketing" / "recordings" / "content"
 FPS = 30
-GODOT = (Path.home() / "AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe"
-         / "Godot_v4.7.2-stable_win64_console.exe")
-FFMPEG = (Path.home() / "AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
-          / "ffmpeg-9.0.2-full_build/bin/ffmpeg.exe")
+# Evan's Mac renders these too, where Godot and ffmpeg live elsewhere; $GODOT and $FFMPEG name them there.
+GODOT = Path(os.environ["GODOT"]) if os.environ.get("GODOT") else (
+    Path.home() / "AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe"
+    / "Godot_v4.7.2-stable_win64_console.exe")
+FFMPEG = Path(os.environ["FFMPEG"]) if os.environ.get("FFMPEG") else (
+    Path.home() / "AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
+    / "ffmpeg-9.0.2-full_build/bin/ffmpeg.exe")
 # name: seconds to record. The edit takes its part of each from edit.gd; a shot starts a moment early so its screen has
 # opened and settled before the part that is used.
 SHOTS = {
@@ -66,6 +70,13 @@ CUTS = {
     "play_store": {"shots": ["floor", "client", "design", "sea", "villa", "dig", "dog", "endcard"],
                    "size": (1920, 1080), "dir": WORK / "phone_shots", "flags": ["--phone"],
                    "out": VIDEOS / "play_store_trailer" / "play_store_trailer.avi"},
+    # The App Store listing's preview: the Google Play video inside Apple's half minute. App Store Connect takes a
+    # preview at 1920x886 whatever iPhone it is shown on, and 886 is not a whole number of game pixels, so the frame is
+    # two rows taller and the encode crops them. It is kept as the frames Godot wrote rather than an .avi, so the one
+    # encode it is given is the H.264 Apple takes; pixel art loses something to every encode it passes through.
+    "app_store": {"shots": ["floor", "client", "design", "sea", "villa", "dig", "dog", "endcard"],
+                  "size": (1920, 888), "dir": WORK / "app_store_shots", "flags": ["--phone"],
+                  "out": VIDEOS / "app_store_preview" / "app_store_preview.png"},
 }
 # The shorts are all recorded in the tall frame and share their shots.
 SHORTS = {
@@ -114,8 +125,30 @@ def render(name, cut, start=0.0):
     # The edit quits when it ends; the frame limit only stops a run whose script failed to load from going on forever.
     godot(["--write-movie", str(out), "--fixed-fps", str(FPS), "--quit-after", str(200 * FPS), "res://tools/trailer/edit.tscn",
            "--", f"--window={w}x{h}", "--no-save", f"--shots={cut['dir']}", f"--cut={name}", f"--from={start}"], cut["size"])
-    if not start:
+    if start:
+        print(f"ready: {out}")
+    elif out.suffix == ".avi":
         mp4_copy(out)
+        print(f"ready: {out}")
+    else:
+        app_store_mp4(out)
+
+
+def app_store_mp4(frames):
+    """Apple's app preview, encoded from the frames Godot wrote: cropped from the 1920x888 the game renders in whole
+    pixels to the 1920x886 App Store Connect takes, then H.264 at 11 Mbps with AAC stereo at 48 kHz, inside Apple's
+    limits of 10 to 12 Mbps, 30 frames a second and 15 to 30 seconds. Skipped without ffmpeg, as on a Mac, where
+    tools/trailer/app_store_encode.swift makes the same file from the same frames."""
+    out = frames.with_suffix(".mp4")
+    if not FFMPEG.exists():
+        print(f"no ffmpeg, so no {out.name}; encode {frames.parent} another way")
+        return
+    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-framerate", str(FPS), "-start_number", "0",
+                    "-i", str(frames.parent / f"{frames.stem}%08d.png"), "-i", str(frames.with_suffix(".wav")),
+                    "-filter:v", "crop=1920:886:0:1", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0",
+                    "-preset", "slow", "-b:v", "11M", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
+                    "-r", str(FPS), "-af", "loudnorm=I=-16:TP=-3:LRA=11", "-c:a", "aac", "-b:a", "256k",
+                    "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)], check=True)
     print(f"ready: {out}")
 
 

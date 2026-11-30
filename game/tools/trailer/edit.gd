@@ -50,6 +50,19 @@ const PLAY_STORE := [
 	{"shot": "dog", "from": 1.4, "beats": 2},
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.55},
 ]
+## The App Store listing's preview: the Google Play video inside Apple's half minute, a shot dropped and the rest a
+## beat quicker. Its 34 beats start 53.148 into the music so it still ends with the track.
+const APP_STORE := [
+	{"shot": "floor", "from": 0.9, "beats": 6},
+	{"shot": "client", "from": 3.45, "beats": 4},
+	{"shot": "design", "from": 2.5, "beats": 5},
+	{"shot": "floor", "from": 11.5, "beats": 3},
+	{"shot": "sea", "from": 1.6, "beats": 3, "caption": "Word gets around.", "caption_at": 0.3},
+	{"shot": "villa", "from": 2.4, "beats": 2},
+	{"shot": "dig", "from": 0.8, "beats": 3},
+	{"shot": "dog", "from": 1.4, "beats": 2},
+	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.55},
+]
 ## The short for phones: one floor laid close up, a stone at a time, then an old one dug up, with a caption on every shot.
 const SHORT := [
 	{"shot": "floor", "from": 0.9, "beats": 4, "caption": "POV: you lay Roman
@@ -131,6 +144,7 @@ a bigger floor", "caption_at": 0.0},
 ## text and logo sit in overlay pixels, where in the music it starts, and optionally the end card's line.
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 44, "scroll_y": 158, "music_from": 0.0},
+	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 23, "scroll_y": 137, "music_from": 53.148, "line": "Make Roman mosaics"},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 44, "scroll_y": 158, "music_from": 41.143, "line": "Make Roman mosaics"},
 	"one_stone": {"edit": SHORT, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 41.1},
 	"pet_the_dog": {"edit": PETS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
