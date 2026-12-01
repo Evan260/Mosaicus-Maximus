@@ -71,11 +71,14 @@ static func unlock_button(parent: Node) -> Button:
 		return null
 	var b := Ui.button(parent, unlock_text(), FullGame.buy, "star", true)
 	b.name = "UnlockButton"
+	b.disabled = FullGame.buying()
 	return b
 
 
 ## The unlock's words, with the store's own price once it has said it.
 static func unlock_text() -> String:
+	if FullGame.buying():
+		return TranslationServer.translate("Buying...")
 	if FullGame.price() == "":
 		return TranslationServer.translate("Unlock the full game")
 	return TranslationServer.translate("Unlock the full game: %s") % FullGame.price()
@@ -87,6 +90,7 @@ func _on_store_changed() -> void:
 		_carry_on.call()
 	elif is_instance_valid(_unlock):
 		Ui.relabel(_unlock, unlock_text())
+		_unlock.disabled = FullGame.buying()
 
 
 ## Opens the full game's store page: in the Steam client when it is running, else in the browser.

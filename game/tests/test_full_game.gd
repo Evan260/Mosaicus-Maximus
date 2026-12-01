@@ -209,6 +209,27 @@ func test_buying_unlocks_at_once_and_keeps_the_workshop() -> void:
 	_done()
 
 
+func test_the_unlock_button_says_it_is_buying_until_the_store_answers() -> void:
+	for ending in ["cancelled", "error", "unavailable", "pending"]:
+		var store := _shop()
+		var holder := Control.new()
+		store.billing_connected.emit()
+		store.price_found.emit("full_game", PRICE)
+		DemoEnd.unlock_button(holder).pressed.emit()
+		check(FullGame.buying(), "a tap on the unlock button starts a purchase")
+		var b := DemoEnd.unlock_button(holder)
+		check(b.text == tr("Buying...") and b.disabled, "the button says so while the store's own screens come and go (%s)" % b.text)
+		FullGame.buy()
+		check(store.calls.count(["buy", "full_game"]) == 1, "and a second tap meanwhile buys nothing more")
+		store.purchase_finished.emit("full_game", ending)
+		b = DemoEnd.unlock_button(holder)
+		check(not FullGame.buying() and b.text == tr("Unlock the full game: %s") % PRICE and not b.disabled,
+			"a purchase that ends %s gives the button back (%s)" % [ending, b.text])
+		await get_tree().process_frame
+		holder.free()
+		_done()
+
+
 func test_the_unlock_button_shows_the_price_and_buys() -> void:
 	var store := _shop()
 	var holder := Control.new()
