@@ -15,7 +15,7 @@ static func board(state: Dictionary, rng: RandomNumberGenerator) -> Array:
 		var roll := rng.randf()
 		var digs := Data.num("board.restoration_chance", 0.35)
 		if k > 0 and roll < digs:
-			job = restoration(state, rng)
+			job = restoration(state, rng, false, used)
 		elif k > 0 and int(state["day"]) >= 2 and roll < digs + Data.num("board.copy_chance", 0.15):
 			job = copy(state, rng, used)
 		else:
@@ -27,7 +27,7 @@ static func board(state: Dictionary, rng: RandomNumberGenerator) -> Array:
 	if tag != "":
 		# The townsfolk keep the festival, so there is always one of them on the board that day.
 		if not jobs.any(func(j: Dictionary) -> bool: return j["kind"] == "commission" and j["client"] == ""):
-			var extra := _townsfolk(state, rng, false)
+			var extra := _townsfolk(state, rng, false, used)
 			extra["id"] = "%d_festival" % int(state["day"])
 			jobs.append(extra)
 		for job in jobs:
@@ -55,11 +55,11 @@ static func board(state: Dictionary, rng: RandomNumberGenerator) -> Array:
 		if jobs.filter(func(j: Dictionary) -> bool: return affordable(j, state)).size() >= need:
 			break
 		if not affordable(jobs[k], state):
-			var fresh := restoration(state, rng, true)
+			var fresh := restoration(state, rng, true, used)
 			for _try in 6:
 				if not jobs.any(func(j: Dictionary) -> bool: return str(j["client_name"]) == str(fresh["client_name"]) and j["room"] == fresh["room"]):
 					break
-				fresh = restoration(state, rng, true)
+				fresh = restoration(state, rng, true, used)
 			jobs[k] = fresh
 			jobs[k]["id"] = "%d_r%d" % [int(state["day"]), k]
 	return jobs
@@ -255,7 +255,7 @@ static func _only_unlocked(d: FloorDesign, state: Dictionary) -> FloorDesign:
 
 
 ## An old floor found under the town. The client supplies the stone for repairs, so there is always something affordable to do.
-static func restoration(state: Dictionary, rng: RandomNumberGenerator, small: bool = false) -> Dictionary:
+static func restoration(state: Dictionary, rng: RandomNumberGenerator, small: bool = false, used: Dictionary = {}) -> Dictionary:
 	var chapter := int(state["chapter"])
 	var rooms := Data.job_rooms(false).filter(func(r) -> bool: return int(Data.room(r).get("tier", 1)) <= chapter and r != "forum")
 	if small:
@@ -265,10 +265,14 @@ static func restoration(state: Dictionary, rng: RandomNumberGenerator, small: bo
 	var age_tier := clampi(chapter + (1 if rng.randf() < 0.3 else 0), 1, 4)
 	var design := RandomDesign.make(room, age_tier, rng)
 	var found := _hide_a_pattern(design, state, rng)
-	var finders: Array = Data.people.get("finders", [])
+	var all_finders: Array = Data.people.get("finders", [])
+	var finders: Array = all_finders.filter(func(p: Dictionary) -> bool: return not used.has(p["id"]))
+	if finders.is_empty():
+		finders = all_finders
 	if finders.is_empty():
 		finders = [{"id": "finder", "who": "Workmen", "woman": false}]
 	var finder: Dictionary = finders[rng.randi() % finders.size()]
+	used[finder["id"]] = true
 	var who: String = finder["who"]
 	var budget := int(_area(room) * (Data.num("budget.per_tile", 0.038) + Data.num("budget.per_tile_per_chapter", 0.012) * chapter) * 0.9 * rng.randf_range(0.9, 1.1))
 	return {"kind": "restoration", "client": "", "client_name": who, "trade": "", "portrait": Data.face(finder), "woman": finder["woman"],
