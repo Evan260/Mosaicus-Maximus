@@ -115,6 +115,32 @@ def box(shape, x0, y0, x1, y1):
     return m
 
 
+def match_margins(wide, h, w, outer_dark=0.88, radius=7, fade=7.0):
+    """Pulls each margin row onto the tone of the room's own row at the join, then lets it fall gently into shadow,
+    so the margins read as the room carrying on rather than as pictures set beside it. The margins are painted
+    without the room as context, so without this their light, their wall tone and their dado all start afresh."""
+    out = wide.astype(np.float32).copy()
+    for left in (True, False):
+        seam = slice(SIDE, SIDE + 4) if left else slice(SIDE + w - 4, SIDE + w)
+        near = slice(SIDE - 4, SIDE) if left else slice(SIDE + w, SIDE + w + 4)
+        margin = slice(0, SIDE) if left else slice(SIDE + w, wide.shape[1])
+        edge = wide[:h, seam].astype(np.float32).mean(axis=1)
+        step = edge - wide[:h, near].astype(np.float32).mean(axis=1)
+        # Smoothed down the wall, so the correction carries the lighting and never chases the dado's own rows.
+        pad = np.pad(step, ((radius, radius), (0, 0)), mode="edge")
+        kernel = np.ones(2 * radius + 1) / (2 * radius + 1)
+        smooth = np.stack([np.convolve(pad[:, c], kernel, mode="valid") for c in range(3)], axis=1)
+        away = (np.arange(SIDE, 0, -1) if left else np.arange(1, SIDE + 1)).astype(np.float32)
+        t = np.clip(away / fade, 0, 1)
+        # Right at the join the room's own edge carries on, so nothing steps; the painted margin takes over
+        # across `fade` pixels, by which point its tone has been matched to the room's.
+        blend = (t * t * (3 - 2 * t))[None, :, None]
+        dark = (1.0 - (1.0 - outer_dark) * (away / SIDE) ** 1.5)[None, :, None]
+        painted = wide[:h, margin].astype(np.float32) + smooth[:, None, :]
+        out[:h, margin] = (edge[:, None, :] * (1 - blend) + painted * blend) * dark
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def widen(empty):
     """The empty room with its margins painted, cached in wide.png; the painting itself is always laid in again.
     The right margin and the floor below are painted a band at a time outwards, each tile reaching back over what is
@@ -148,7 +174,7 @@ def widen(empty):
         pixellab.record("inpaint", str(cached.relative_to(ROOT)), before, pixellab.balance())
     wide = np.array(Image.open(cached).convert("RGB"))
     wide[:h, SIDE:SIDE + w] = empty
-    return wide
+    return match_margins(wide, h, w)
 
 
 def flames_mask(painted, empty):
