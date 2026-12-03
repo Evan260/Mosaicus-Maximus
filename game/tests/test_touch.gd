@@ -55,6 +55,7 @@ func test_the_back_gesture_steps_back_one_place() -> void:
 
 func test_one_finger_brushes_only_once_it_moves_or_rests() -> void:
 	check(not Touch.brush_starts(0.03, 2.0, 30.0), "a finger just down waits, in case a second one follows for a pinch")
+	check(not Touch.brush_starts(0.2, 2.0, 30.0), "and still waits a fifth of a second in, where a second finger lands")
 	check(Touch.brush_starts(0.03, 40.0, 30.0), "a finger that sweeps away brushes at once")
 	check(Touch.brush_starts(Touch.BRUSH_WAIT, 0.0, 30.0), "a finger resting a moment brushes where it rests")
 

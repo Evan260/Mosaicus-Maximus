@@ -3,8 +3,9 @@ class_name Touch
 
 ## How long a finger rests on something before the game shows what it is rather than acting on it.
 const HOLD_SECONDS := 0.4
-## How long one finger on the floor waits before it lays, in case a second finger follows for a pinch.
-const BRUSH_WAIT := 0.1
+## How long one finger on the floor waits before it lays, in case a second finger follows for a pinch. A second finger
+## lands up to about a fifth of a second after the first, and laying cannot be undone, so the wait covers that gap.
+const BRUSH_WAIT := 0.25
 
 
 ## Whether a finger that has rested this long and wandered this far, in screen pixels, is holding rather than tapping.
