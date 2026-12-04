@@ -17,6 +17,10 @@ boot_splash/stretch_mode=4
 boot_splash/use_filter=false
 boot_splash/image="res://assets/loading_splash.png"
 
+[audio]
+
+general/ios/session_category=3
+
 [autoload]
 
 Dev="*res://scripts/autoload/dev.gd"

@@ -17,10 +17,10 @@ const PIECES := [
 	["table", "The design table", "table"],
 ]
 const UPGRADE_PIECES := ["plants", "amphorae", "lamps"]
-const DOOR := Rect2(4, 30, 88, 196)
-const BASKET := Vector2(326, 239)
+const DOOR := Rect2(80, 48, 84, 186)
+const BASKET := Vector2(318, 240)
 ## Where the lamps' flames are, and how far their light reaches into the room, once lamps are bought.
-const FLAMES := [[Vector2(108, 126), 175.0], [Vector2(324, 56), 145.0]]
+const FLAMES := [[Vector2(164, 28), 175.0], [Vector2(302, 34), 145.0]]
 
 var _root: Control
 ## The room and everything painted in it, on the picture layer.
