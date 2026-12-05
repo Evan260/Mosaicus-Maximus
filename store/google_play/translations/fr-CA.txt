@@ -1,0 +1,54 @@
+MOSAICUS MAXIMUS: GOOGLE PLAY LISTING TEXT, FRENCH (CANADA), fr-CA
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (28 of 30 characters)
+
+Mosaicus Maximus : Mosaïques
+
+
+SHORT DESCRIPTION (80 of 80 characters)
+
+Dessine des sols en mosaïque romaine, pose chaque pierre. Cosy, calme, sans pub.
+
+
+FULL DESCRIPTION (3,827 of 4,000 characters)
+
+Ton oncle t’a laissé son atelier. La ville se souvient encore de ses sols.
+
+Mosaicus Maximus est un jeu cosy d’artisanat et de gestion, dans un petit port de la baie de Naples en 72 apr. J.-C. Dessine des sols en mosaïque pour les habitants, pose-les pierre par pierre et restaure les sols oubliés enfouis sous la ville. Commence avec quelques sacs de pierres noires et blanches, et termine avec du verre et de l’or pour le temple de Vénus.
+
+Gratuit pour commencer, un seul achat pour tout le jeu
+Télécharge Mosaicus Maximus gratuitement et joue les deux premiers chapitres : la géométrie en noir et blanc, puis le marbre de couleur et la terre cuite. Un seul achat ouvre la suite de l’histoire : des figures détaillées en minuscules tesselles, puis le verre et l’or pour les murs, les fontaines et le temple, avec des pièces plus grandioses et toutes les pierres. Ton atelier continue tel quel. Aucune pub, jamais, et rien d’autre à acheter.
+
+Pensé pour le tactile
+Passe le doigt sur le sol pour poser les pierres, et pince à deux doigts pour zoomer et te déplacer. À la table à dessin, deux doigts règlent la taille d’un motif. Garde le doigt sur un bouton pour voir à quoi il sert. Chaque bouton est à la taille du doigt, sur téléphone comme sur tablette.
+
+Dessine, pose, révèle
+• Un client arrive avec un souhait : un chien de garde et « Cave Canem » près de la porte, deux colombes pour une future mariée, un poulpe pour les thermes. Fixe ton prix et tope là.
+• Compose le sol à la table à dessin avec les 31 motifs et figures romains du livre de modèles et ses 9 bordures. Déplace, redimensionne, inverse, apparie et recolore chaque élément, et vois en direct les étoiles que le sol obtiendra.
+• Pose chaque tesselle toi-même. Choisis une pierre dans le plateau, passe sur les endroits qui brillent, et des centaines de tesselles se mettent en place en une vague, épousant les courbes comme le faisaient les rangées romaines.
+• Fais pénétrer le mortier avec l’éponge, polis la pierre avec le chiffon, puis découvre le sol fini dans la pièce du client et écoute ce qu’il en pense.
+
+Des sols sous la ville
+De vieux sols refont surface sous les maisons en reconstruction. Gratte la terre avec la truelle, comble chaque trou avec une pierre assortie, et le motif perdu rejoint ton livre de modèles. Certains matins, ton chien rentre couvert de terre : il en a trouvé un chez le voisin. Les fouilles s’étendent jusqu’au grand sol sous le forum.
+
+Une ville pleine de vie
+• Dix clients réguliers, chacun avec une histoire qui se dévoile de commande en commande, et vingt habitants qui ont leur propre métier.
+• Chaque client a ses goûts. Découvre-les à travers ses paroles, et ton carnet les note.
+• Copie des sols célèbres pour des collectionneurs, affronte l’atelier rival tous les sept jours au concours de sols de la ville, et pose des sols à thème pour les fêtes romaines.
+• Achète des pierres rares aux navires marchands du port, fabrique de petits panneaux illustrés à l’établi, et retrouve tes sols sur la carte de la ville.
+
+Un atelier à toi
+• Choisis la race et le pelage de ton chien. Il dort dans son panier et remue la queue quand tu le caresses.
+• Ajoute des plantes en pot, des amphores de vin et des lampes en bronze, prends un apprenti, ouvre la cour et construis un four à verre.
+• Pendant que tu travailles, la journée passe de la lumière du matin à celle des lampes.
+• Garde tes sols préférés dans ta collection et revois-les se poser tesselle par tesselle.
+• Le dessin libre quand tu veux : pose le sol de ton choix, sans client à satisfaire.
+• Chaque pierre a son propre son, du claquement sec du marbre au tintement de l’or, sur une douce musique de harpe.
+• 31 succès, trois ateliers à gérer, et 14 langues au choix.
+
+Pas de minuteur, pas d’échec. Juste une paisible ville romaine qui veut de beaux sols.

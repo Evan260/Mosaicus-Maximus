@@ -1,0 +1,65 @@
+MOSAICUS MAXIMUS: APP STORE LISTING TEXT, SPANISH (SPAIN), es-ES
+
+For App Store Connect > Apps > Mosaicus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (30 of 30 characters)
+
+Mosaicus Maximus: Mosaicos zen
+
+
+SUBTITLE (30 of 30 characters)
+
+Diseña y coloca suelos romanos
+
+
+PROMOTIONAL TEXT (170 of 170 characters)
+
+Tu tío te ha dejado su taller. Diseña mosaicos para los vecinos, coloca cada piedra tú mismo y restaura suelos antiguos bajo la ciudad. Gratis para empezar, sin anuncios.
+
+
+DESCRIPTION (3,812 of 4,000 characters)
+
+Tu tío te ha dejado su taller. La ciudad aún recuerda sus suelos.
+
+Mosaicus Maximus es un juego acogedor de artesanía y gestión en una pequeña ciudad portuaria de la bahía de Nápoles, en el año 72 d. C. Diseña suelos de mosaico para los vecinos, colócalos piedra a piedra y restaura los suelos olvidados que yacen bajo la ciudad. Empieza con unos pocos sacos de piedra blanca y negra, y termina con vidrio y oro para el templo de Venus.
+
+Gratis para empezar, un solo pago por el juego completo
+Descarga Mosaicus Maximus gratis y juega los dos primeros capítulos: geometría en blanco y negro, y después mármol de colores y terracota. Un solo pago abre el resto de la historia: imágenes detalladas en teselas diminutas, y después vidrio y oro para paredes, fuentes y el templo, con estancias más grandiosas y todas las piedras. Tu taller sigue justo donde lo dejaste. Sin anuncios, jamás, y nada más a la venta.
+
+Hecho para pantallas táctiles
+Desliza el dedo por el suelo para colocar las piedras, y pellizca con dos dedos para hacer zoom y desplazarte. En la mesa de diseño, dos dedos ajustan el tamaño de un patrón. Mantén el dedo sobre un botón para ver qué hace. Cada botón tiene el tamaño de la yema de un dedo, tanto en iPhone como en iPad.
+
+Diséñalo, colócalo, descúbrelo
+• Llega un cliente con un deseo: un perro guardián y «Cave Canem» junto a la puerta, dos palomas para una futura novia, un pulpo para las termas. Pon tu precio y cierra el trato.
+• Compón el suelo en la mesa de diseño con los 31 patrones y figuras romanos del libro de patrones y sus 9 cenefas. Arrástralos, cambia su tamaño, refléjalos, emparéjalos y cambia sus colores, y mira las estrellas que ganará mientras trabajas.
+• Coloca cada tesela tú mismo. Elige una piedra de la bandeja, desliza el dedo sobre las zonas que brillan, y cientos de teselas caen en su sitio como una onda, curvándose como hacían las hileras romanas.
+• Extiende la lechada con una esponja, pule la piedra con un paño y luego mira el suelo terminado en la propia estancia del cliente y escucha lo que opina.
+
+Suelos bajo la ciudad
+Aparecen suelos antiguos bajo las casas en obras. Raspa la tierra con la paleta, rellena cada hueco con una piedra a juego, y el patrón perdido pasa a tu libro de patrones. Algunas mañanas tu perro vuelve cubierto de tierra porque ha encontrado uno en la casa de al lado. Las excavaciones llegan hasta el gran suelo que hay bajo el foro.
+
+Una ciudad llena de gente
+• Diez clientes habituales, cada uno con una historia que avanza con sus encargos, y veinte vecinos con sus propios oficios.
+• Cada cliente tiene sus gustos. Descúbrelos por lo que dice, y tu cuaderno los anota.
+• Copia suelos famosos para coleccionistas, participa cada siete días en el concurso de suelos de la ciudad contra el taller rival y coloca suelos temáticos para las fiestas romanas.
+• Compra piedra rara a los barcos mercantes del puerto, haz pequeños cuadros de mosaico en el banco de trabajo y visita tus suelos en el mapa de la ciudad.
+
+Un taller propio
+• Elige la raza y el pelaje de tu perro. Duerme en su cesta y mueve la cola cuando lo acaricias.
+• Añade plantas en maceta, jarras de vino y lámparas de bronce, contrata a un aprendiz, abre el patio y construye un horno de vidrio.
+• El día pasa de la luz de la mañana a la luz de las lámparas mientras trabajas.
+• Guarda tus suelos favoritos en tu colección y mira cómo se vuelven a colocar tesela a tesela.
+• Diseño libre cuando quieras: coloca el suelo que te apetezca, sin ningún cliente al que contentar.
+• Cada piedra tiene su propio sonido, del chasquido seco del mármol al tintineo del oro, sobre una relajante música de arpa.
+• 31 logros, tres talleres que cuidar y 14 idiomas para jugar.
+
+Sin temporizadores y sin fracasos. Solo una tranquila ciudad romana que quiere suelos preciosos.
+
+
+KEYWORDS (95 of 100 characters)
+
+teselas,arte,roma,antiguo,relajante,pixel,mármol,piedra,creativo,decorar,artesanía,sin conexión

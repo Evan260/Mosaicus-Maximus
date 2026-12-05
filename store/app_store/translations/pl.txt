@@ -1,0 +1,65 @@
+MOSAICUS MAXIMUS: APP STORE LISTING TEXT, POLISH, pl
+
+For App Store Connect > Apps > Mosaicus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (25 of 30 characters)
+
+Mosaicus Maximus: Mozaiki
+
+
+SUBTITLE (26 of 30 characters)
+
+Projektuj rzymskie podłogi
+
+
+PROMOTIONAL TEXT (162 of 170 characters)
+
+Wujek zostawił ci warsztat. Projektuj mozaikowe podłogi dla mieszkańców, układaj każdy kamień i odnawiaj stare podłogi pod miastem. Za darmo na start, bez reklam.
+
+
+DESCRIPTION (3,620 of 4,000 characters)
+
+Wujek zostawił ci swój warsztat. Miasto wciąż pamięta jego podłogi.
+
+Mosaicus Maximus to przytulna gra o rzemiośle i prowadzeniu interesu, osadzona w małym portowym miasteczku nad Zatoką Neapolitańską w 72 r. n.e. Projektuj mozaikowe podłogi dla mieszkańców, układaj je kamień po kamieniu i odnawiaj zapomniane podłogi ukryte pod miastem. Zaczynasz od kilku worków czarnych i białych kamieni, a kończysz na szkle i złocie dla świątyni Wenus.
+
+Za darmo na start, jeden zakup za całą grę
+Pobierz Mosaicus Maximus za darmo i zagraj w dwa pierwsze rozdziały: czarno-białą geometrię, a potem kolorowy marmur i terakotę. Jeden zakup otwiera resztę historii: szczegółowe obrazy z drobnych kostek, a potem szkło i złoto na ściany, fontanny i świątynię, z okazalszymi wnętrzami i wszystkimi kamieniami. Grasz dalej w tym samym warsztacie. Żadnych reklam, nigdy, i nic więcej na sprzedaż.
+
+Z myślą o dotyku
+Przesuwaj palcem po podłodze, by układać kamienie, a dwoma palcami przybliżaj i przesuwaj widok. Przy stole projektowym dwa palce zmieniają rozmiar wzoru. Przytrzymaj palec na przycisku, by zobaczyć, do czego służy. Każdy przycisk jest dopasowany do opuszka palca, zarówno na iPhonie, jak i na iPadzie.
+
+Zaprojektuj, ułóż, odsłoń
+• Klient przychodzi z życzeniem: pies stróżujący i „Cave Canem” przy drzwiach, dwie gołębice dla przyszłej panny młodej, ośmiornica do łaźni. Podaj cenę i dobij targu.
+• Skomponuj podłogę przy stole projektowym z 31 rzymskich wzorów i obrazów oraz 9 bordiur z księgi wzorów. Przeciągaj, zmieniaj rozmiar, odbijaj, łącz w pary i przemalowuj, a w trakcie pracy patrz, ile gwiazdek przyniesie podłoga.
+• Ułóż każdą kostkę samodzielnie. Wybierz kamień z tacy, przesuń palcem po świecących miejscach, a setki kostek falą wskoczą na miejsce, wyginając się na łukach tak jak rzymskie rzędy.
+• Wetrzyj fugę gąbką, wypoleruj kamień szmatką, a potem obejrzyj gotową podłogę w pomieszczeniu klienta i posłuchaj, co o niej sądzi.
+
+Podłogi pod miastem
+Pod przebudowywanymi domami wychodzą na jaw stare podłogi. Zeskrob ziemię kielnią, uzupełnij każdą lukę pasującym kamieniem, a utracony wzór trafi do twojej księgi wzorów. Czasem rano pies wraca cały w ziemi, bo znalazł taką podłogę u sąsiadów. Wykopaliska sięgają aż do wielkiej podłogi pod forum.
+
+Miasto pełne ludzi
+• Dziesięciu stałych klientów, każdy z historią, która rozwija się z kolejnymi zleceniami, i dwudziestu mieszkańców z własnymi zajęciami.
+• Każdy klient ma swój gust. Poznaj go z tego, co mówi, a twój notatnik go zapamięta.
+• Kopiuj słynne podłogi dla kolekcjonerów, co siódmy dzień stawaj do miejskiego konkursu na podłogę przeciw konkurencyjnemu warsztatowi i układaj tematyczne podłogi na rzymskie święta.
+• Kupuj rzadki kamień ze statków kupieckich w porcie, rób małe panele obrazkowe przy stole warsztatowym i odwiedzaj swoje podłogi na mapie miasta.
+
+Własny warsztat
+• Wybierz rasę i umaszczenie psa. Śpi w swoim koszyku i merda ogonem, gdy go głaszczesz.
+• Dodaj rośliny w donicach, dzbany na wino i lampy z brązu, przyjmij ucznia, otwórz dziedziniec i zbuduj piec szklarski.
+• Podczas pracy dzień przechodzi od porannego światła do blasku lamp.
+• Zachowuj ulubione podłogi w bibliotece i oglądaj, jak układają się na nowo, kostka po kostce.
+• Wolny projekt, kiedy tylko chcesz: ułóż dowolną podłogę, bez klienta, którego trzeba zadowolić.
+• Każdy kamień brzmi inaczej, od twardego stuku marmuru po dźwięczny brzęk złota, przy spokojnej muzyce harfy.
+• 31 osiągnięć, trzy warsztaty do prowadzenia i gra w 14 językach.
+
+Żadnych liczników czasu i żadnych porażek. Tylko spokojne rzymskie miasteczko, które pragnie pięknych podłóg.
+
+
+KEYWORDS (96 of 100 characters)
+
+płytki,sztuka,rzemiosło,wzory,rzym,starożytny,relaks,marmur,kamień,kreatywna,dekorowanie,offline

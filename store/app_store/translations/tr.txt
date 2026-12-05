@@ -1,0 +1,65 @@
+MOSAICUS MAXIMUS: APP STORE LISTING TEXT, TURKISH, tr
+
+For App Store Connect > Apps > Mosaicus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (30 of 30 characters)
+
+Mosaicus Maximus: Şirin Mozaik
+
+
+SUBTITLE (28 of 30 characters)
+
+Roma zeminleri tasarla, döşe
+
+
+PROMOTIONAL TEXT (168 of 170 characters)
+
+Amcan sana atölyesini bıraktı. Kasabalılar için mozaik zeminler tasarla, her taşı kendin döşe ve toprak altındaki eski zeminleri restore et. Ücretsiz başla, reklam yok.
+
+
+DESCRIPTION (3,454 of 4,000 characters)
+
+Amcan sana atölyesini bıraktı. Kasaba onun zeminlerini hâlâ hatırlıyor.
+
+Mosaicus Maximus, MS 72'de Napoli Körfezi'ndeki küçük bir liman kasabasında geçen huzurlu bir zanaat ve işletme oyunu. Kasaba halkı için mozaik zeminler tasarla, onları taş taş döşe ve kasabanın altına gömülmüş, unutulmuş zeminleri restore et. Birkaç çuval siyah ve beyaz taşla başla, Venüs tapınağı için cam ve altınla bitir.
+
+Ücretsiz başla, tek satın alımla oyunun tamamı
+Mosaicus Maximus'u ücretsiz indir ve ilk iki bölümü oyna: önce siyah beyaz geometri, sonra renkli mermer ve terakota. Tek bir satın alım hikâyenin geri kalanını açar: minicik taşlarla ayrıntılı resimler, ardından duvarlar, çeşmeler ve tapınak için cam ve altın; daha görkemli odalar ve bütün taşlar da cabası. Atölyen kaldığı yerden devam eder. Hiçbir zaman reklam yok, satılan başka hiçbir şey de yok.
+
+Dokunmatik ekran için tasarlandı
+Taşları döşemek için parmağını zeminin üzerinde gezdir, yakınlaştırmak ve kaydırmak için iki parmakla sıkıştır. Tasarım masasında bir desenin boyutunu iki parmakla ayarlarsın. Bir düğmenin ne yaptığını görmek için parmağını üzerinde basılı tut. Her düğme parmak ucuna göre boyutlandırıldı; iPhone'da da iPad'de de.
+
+Tasarla, döşe, gün yüzüne çıkar
+• Bir müşteri bir dilekle gelir: kapının yanına bir bekçi köpeği ve "Cave Canem", müstakbel bir gelin için iki güvercin, hamam için bir ahtapot. Fiyatını söyle ve el sıkış.
+• Zemini tasarım masasında, desen kitabındaki 31 Roma deseni ve resminden ve 9 bordürden oluştur. Onları sürükle, boyutlandır, yansıt, eşle ve yeniden renklendir; çalışırken zeminin kazanacağı yıldızları izle.
+• Her taşı kendin döşe. Tepsiden bir taş seç, parlayan yerlerin üzerinden parmağını geçir; yüzlerce taş dalga dalga yerine oturur ve tıpkı Roma sıralarında olduğu gibi kıvrımları izler.
+• Derzi süngerle sür, taşı bezle parlat, sonra bitmiş zemini müşterinin kendi odasında gör ve ne düşündüğünü dinle.
+
+Kasabanın altındaki zeminler
+Yeniden yapılan evlerin altından eski zeminler çıkar. Toprağı malayla kazı, her boşluğu uyan bir taşla onar; kayıp desen, desen kitabına eklenir. Bazı sabahlar köpeğin yan evde bir tane bulup üstü başı toprak içinde eve döner. Kazılar forumun altındaki büyük zemine kadar uzanır.
+
+İnsan dolu bir kasaba
+• Her birinin hikâyesi işler ilerledikçe açılan on müdavim müşteri ve kendi işleriyle uğraşan yirmi kasabalı.
+• Her müşterinin bir zevki var. Bunu söylediklerinden öğren; defterin not alır.
+• Koleksiyoncular için ünlü zeminleri kopyala, her yedinci gün rakip atölyeye karşı kasabanın zemin yarışmasına katıl ve Roma festivalleri için temalı zeminler döşe.
+• Limandaki ticaret gemilerinden nadir taş al, tezgâhta küçük resim panelleri yap ve zeminlerini kasaba haritasında ziyaret et.
+
+Sana ait bir atölye
+• Köpeğinin cinsini ve tüyünü seç. Sepetinde uyur, okşayınca kuyruk sallar.
+• Saksı çiçekleri, şarap küpleri ve bronz lambalar ekle, bir çırak al, avluyu aç ve bir cam fırını kur.
+• Sen çalışırken gün, sabah ışığından kandil ışığına döner.
+• En sevdiğin zeminleri arşivinde sakla ve taş taş yeniden döşenişlerini izle.
+• İstediğin zaman serbest tasarım: memnun edecek bir müşteri olmadan dilediğin zemini döşe.
+• Sakin arp müziği eşliğinde her taşın kendine has bir sesi var: mermerin sert tıkırtısından altının ince çınlamasına.
+• 31 başarı, ayrı ayrı yönetebileceğin üç atölye ve 14 dilde oynama imkânı.
+
+Zamanlayıcı yok, başarısızlık yok. Yalnızca güzel zeminler isteyen sakin bir Roma kasabası.
+
+
+KEYWORDS (97 of 100 characters)
+
+sanat,zanaat,karo,desen,antik,mermer,taş,rahatlatıcı,yaratıcı,dekorasyon,piksel,çevrimdışı,atölye

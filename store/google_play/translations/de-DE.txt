@@ -1,0 +1,54 @@
+MOSAICUS MAXIMUS: GOOGLE PLAY LISTING TEXT, GERMAN, de-DE
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (30 of 30 characters)
+
+Mosaicus Maximus: Mosaik-Idyll
+
+
+SHORT DESCRIPTION (78 of 80 characters)
+
+Entwirf römische Mosaikböden, leg jeden Stein selbst. Gemütlich und werbefrei.
+
+
+FULL DESCRIPTION (3,948 of 4,000 characters)
+
+Dein Onkel hat dir seine Werkstatt vererbt. Die Stadt erinnert sich noch an seine Böden.
+
+Mosaicus Maximus ist ein gemütliches Handwerks- und Wirtschaftsspiel in einem kleinen Hafenstädtchen am Golf von Neapel im Jahr 72 n. Chr. Entwirf Mosaikböden für die Leute der Stadt, lege sie Stein für Stein und restauriere vergessene Böden, die unter der Stadt begraben liegen. Du beginnst mit ein paar Säcken schwarzer und weißer Steine und endest mit Glas und Gold für den Venustempel.
+
+Kostenlos starten, ein Kauf für das ganze Spiel
+Lade Mosaicus Maximus kostenlos herunter und spiel die ersten beiden Kapitel: schwarz-weiße Geometrie, dann farbiger Marmor und Terrakotta. Ein Kauf öffnet den Rest der Geschichte: detailreiche Bilder aus winzigen Steinchen, dann Glas und Gold für Wände, Brunnen und den Tempel, mit prächtigeren Räumen und allen Steinen. Deine Werkstatt läuft nahtlos weiter. Niemals Werbung und sonst nichts zu kaufen.
+
+Für Touchscreens gemacht
+Streiche mit dem Finger über den Boden, um die Steine zu legen, und zoome und verschiebe die Ansicht mit zwei Fingern. Am Entwurfstisch bestimmen zwei Finger die Größe eines Musters. Halte den Finger auf eine Schaltfläche, um zu sehen, was sie tut. Jede Schaltfläche ist groß genug für eine Fingerspitze, auf Handy und Tablet gleichermaßen.
+
+Entwerfen, legen, enthüllen
+• Ein Kunde kommt mit einem Wunsch: ein Wachhund und „Cave Canem“ an der Tür, zwei Tauben für eine angehende Braut, ein Oktopus für die Thermen. Nenn deinen Preis und schlag ein.
+• Gestalte den Boden am Entwurfstisch aus den 31 römischen Mustern und Bildern und 9 Rändern des Musterbuchs. Verschiebe sie, ändere die Größe, spiegle sie, bilde Paare und färbe sie um, und sieh dabei, wie viele Sterne der Boden einbringen wird.
+• Lege jedes Steinchen selbst. Nimm einen Stein aus der Ablage, streiche über die leuchtenden Stellen, und Hunderte Steinchen fallen in einer Welle an ihren Platz und folgen den Kurven, wie es die römischen Reihen taten.
+• Wisch den Fugenmörtel mit dem Schwamm ein, polier den Stein mit dem Tuch, sieh dir dann den fertigen Boden im Raum des Kunden an und hör, was er dazu sagt.
+
+Böden unter der Stadt
+Unter Häusern, die neu gebaut werden, kommen alte Böden zum Vorschein. Kratz mit der Kelle den Dreck weg, füll jede Lücke mit einem passenden Stein, und das verlorene Muster wandert in dein Musterbuch. Manchmal kommt dein Hund morgens voller Erde nach Hause, weil er nebenan einen gefunden hat. Die Grabungen reichen bis zum großen Boden unter dem Forum.
+
+Eine Stadt voller Menschen
+• Zehn Stammkunden, jeder mit einer Geschichte, die sich über seine Aufträge entfaltet, und zwanzig Stadtbewohner mit eigenen Berufen.
+• Jeder Kunde hat seinen eigenen Geschmack. Erkenne ihn an dem, was er sagt, und dein Notizbuch hält ihn fest.
+• Kopiere berühmte Böden für Sammler, tritt jeden siebten Tag beim Bodenwettbewerb der Stadt gegen die Konkurrenzwerkstatt an und lege Themenböden für die römischen Feste.
+• Kauf seltenen Stein von den Handelsschiffen im Hafen, fertige kleine Bildtafeln an der Werkbank und besuche deine Böden auf der Stadtkarte.
+
+Eine eigene Werkstatt
+• Wähle Rasse und Fell deines Hundes. Er schläft in seinem Korb und wedelt, wenn du ihn streichelst.
+• Stell Topfpflanzen, Weinkrüge und Bronzelampen auf, nimm einen Lehrling auf, öffne den Innenhof und bau einen Glasofen.
+• Während du arbeitest, vergeht der Tag vom Morgenlicht bis zum Lampenschein.
+• Bewahre deine Lieblingsböden in deiner Sammlung auf und sieh zu, wie sie Steinchen für Steinchen neu gelegt werden.
+• Freier Entwurf, wann immer du willst: Leg jeden Boden, den du möchtest, ohne Kunden, dem du gefallen musst.
+• Jeder Stein hat seinen eigenen Klang, vom harten Klicken des Marmors bis zum hellen Klingen des Goldes, zu ruhiger Harfenmusik.
+• 31 Erfolge, drei Werkstätten zum Führen und spielbar in 14 Sprachen.
+
+Keine Timer und kein Scheitern. Nur eine stille römische Stadt, die sich schöne Böden wünscht.

@@ -1,0 +1,65 @@
+MOSAICUS MAXIMUS: APP STORE LISTING TEXT, ITALIAN, it
+
+For App Store Connect > Apps > Mosaicus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (30 of 30 characters)
+
+Mosaicus Maximus: Mosaici cozy
+
+
+SUBTITLE (28 of 30 characters)
+
+Crea e posa pavimenti romani
+
+
+PROMOTIONAL TEXT (167 of 170 characters)
+
+Tuo zio ti ha lasciato la sua bottega. Progetta mosaici per i cittadini, posa ogni pietra a mano e restaura i pavimenti sepolti. Gratis per iniziare, senza pubblicità.
+
+
+DESCRIPTION (3,743 of 4,000 characters)
+
+Tuo zio ti ha lasciato la sua bottega. La città ricorda ancora i suoi pavimenti.
+
+Mosaicus Maximus è un gioco cozy di artigianato e gestione ambientato in una piccola città portuale sul Golfo di Napoli, nel 72 d.C. Progetta pavimenti a mosaico per gli abitanti, posali pietra dopo pietra e restaura i pavimenti dimenticati sepolti sotto la città. Comincia con qualche sacco di pietre bianche e nere e finisci con vetro e oro per il tempio di Venere.
+
+Gratis per iniziare, un solo acquisto per il gioco completo
+Scarica Mosaicus Maximus gratis e gioca i primi due capitoli: geometrie in bianco e nero, poi marmi colorati e terracotta. Un solo acquisto apre il resto della storia: figure dettagliate in tessere minuscole, poi vetro e oro per pareti, fontane e il tempio, con stanze più sontuose e tutte le pietre. La tua bottega prosegue senza interruzioni. Niente pubblicità, mai, e nient'altro in vendita.
+
+Pensato per il touch
+Passa il dito sul pavimento per posare le pietre e pizzica con due dita per zoomare e spostarti. Al tavolo da disegno, due dita regolano le dimensioni di un motivo. Tieni il dito su un pulsante per scoprire a cosa serve. Ogni pulsante è a misura di dito, su iPhone e iPad.
+
+Progetta, posa, svela
+• Un cliente arriva con un desiderio: un cane da guardia e «Cave Canem» accanto alla porta, due colombe per una futura sposa, un polpo per le terme. Fai il tuo prezzo e suggella l'accordo con una stretta di mano.
+• Componi il pavimento al tavolo da disegno con i 31 motivi e figure romani e i 9 bordi del campionario. Trascinali, ridimensionali, specchiali, abbinali e ricolorali, e guarda in tempo reale le stelle che il pavimento otterrà.
+• Posa ogni tessera con le tue mani. Scegli una pietra dal vassoio, passa sui punti che brillano, e centinaia di tessere scendono al loro posto in un'onda, piegandosi lungo le curve come facevano le file romane.
+• Stendi lo stucco con la spugna, lucida la pietra con il panno, poi ammira il pavimento finito nella stanza del cliente e ascolta cosa ne pensa.
+
+Pavimenti sotto la città
+Sotto le case in ricostruzione riaffiorano vecchi pavimenti. Raschia via la terra con la cazzuola, ripara ogni buco con una pietra uguale, e il motivo perduto entra nel tuo campionario. Certe mattine il tuo cane torna a casa coperto di terra: ne ha trovato uno nella casa accanto. Gli scavi arrivano fino al grande pavimento sotto il foro.
+
+Una città piena di gente
+• Dieci clienti abituali, ognuno con una storia che si svela lavoro dopo lavoro, e venti abitanti con i loro mestieri.
+• Ogni cliente ha i suoi gusti. Scoprili da ciò che dice, e il tuo taccuino li annota.
+• Copia pavimenti famosi per i collezionisti, partecipa ogni sette giorni al concorso cittadino dei pavimenti contro la bottega rivale e posa pavimenti a tema per le feste romane.
+• Compra pietre rare dalle navi mercantili nel porto, crea piccoli pannelli figurati al banco da lavoro e visita i tuoi pavimenti sulla mappa della città.
+
+Una bottega tutta tua
+• Scegli razza e manto del tuo cane. Dorme nella sua cuccia e scodinzola quando lo accarezzi.
+• Aggiungi piante in vaso, anfore di vino e lampade in bronzo, prendi un apprendista, apri il cortile e costruisci una fornace per il vetro.
+• Mentre lavori, la giornata passa dalla luce del mattino a quella delle lampade.
+• Conserva i tuoi pavimenti preferiti nella tua raccolta e guardali ricomporsi tessera dopo tessera.
+• Disegno libero quando vuoi: posa qualsiasi pavimento, senza clienti da accontentare.
+• Ogni pietra ha il suo suono, dal clic secco del marmo al tintinnio dell'oro, su una calma musica d'arpa.
+• 31 traguardi, tre botteghe da gestire e 14 lingue.
+
+Niente timer e nessun fallimento. Solo una tranquilla città romana che vuole pavimenti bellissimi.
+
+
+KEYWORDS (95 of 100 characters)
+
+piastrelle,arte,artigianato,roma,antica,rilassante,pixel,marmo,pietra,creativo,decorare,offline

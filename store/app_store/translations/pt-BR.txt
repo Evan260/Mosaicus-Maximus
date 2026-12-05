@@ -1,0 +1,65 @@
+MOSAICUS MAXIMUS: APP STORE LISTING TEXT, PORTUGUESE (BRAZIL), pt-BR
+
+For App Store Connect > Apps > Mosaicus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (30 of 30 characters)
+
+Mosaicus Maximus: Mosaicos zen
+
+
+SUBTITLE (28 of 30 characters)
+
+Crie e assente pisos romanos
+
+
+PROMOTIONAL TEXT (164 of 170 characters)
+
+Seu tio deixou a oficina para você. Desenhe mosaicos para os moradores, assente cada pedra e restaure pisos antigos sob a cidade. Grátis para começar, sem anúncios.
+
+
+DESCRIPTION (3,647 of 4,000 characters)
+
+Seu tio deixou a oficina dele para você. A cidade ainda se lembra dos pisos dele.
+
+Mosaicus Maximus é um jogo aconchegante de artesanato e negócios numa pequena cidade portuária da Baía de Nápoles, em 72 d.C. Desenhe pisos de mosaico para os moradores, assente-os pedra por pedra e restaure os pisos esquecidos enterrados sob a cidade. Comece com alguns sacos de pedra preta e branca e termine com vidro e ouro para o templo de Vênus.
+
+Grátis para começar, uma única compra pelo jogo completo
+Baixe Mosaicus Maximus de graça e jogue os dois primeiros capítulos: geometria em preto e branco, depois mármore colorido e terracota. Uma única compra abre o resto da história: figuras detalhadas em peças minúsculas, depois vidro e ouro para paredes, fontes e o templo, com salões mais grandiosos e todas as pedras. Sua oficina continua de onde parou. Sem anúncios, nunca, e nada mais à venda.
+
+Feito para o toque
+Deslize o dedo pelo piso para assentar as pedras e faça pinça com dois dedos para dar zoom e mover a vista. Na mesa de desenho, dois dedos ajustam o tamanho de um padrão. Segure o dedo num botão para ver o que ele faz. Cada botão tem o tamanho da ponta do dedo, tanto no iPhone quanto no iPad.
+
+Desenhe, assente, revele
+• Um cliente chega com um desejo: um cão de guarda e "Cave Canem" junto à porta, duas pombas para uma noiva, um polvo para as termas. Diga seu preço e feche negócio.
+• Monte o piso na mesa de desenho com os 31 padrões e figuras romanos do livro de padrões e 9 bordas. Arraste, redimensione, espelhe, combine e mude as cores, e veja as estrelas que ele vai render enquanto você trabalha.
+• Assente cada peça você mesmo. Escolha uma pedra na bandeja, deslize sobre os pontos que brilham, e centenas de peças caem no lugar como uma onda, contornando as curvas como faziam as fileiras romanas.
+• Espalhe o rejunte com uma esponja, dê polimento à pedra com um pano e depois veja o piso pronto no próprio cômodo do cliente e ouça o que ele acha.
+
+Pisos sob a cidade
+Pisos antigos aparecem sob casas em reforma. Raspe a terra com a espátula, preencha cada falha com uma pedra que combine, e o padrão perdido entra no seu livro de padrões. Em algumas manhãs, seu cachorro volta para casa coberto de terra, depois de achar um na casa vizinha. As escavações vão até o grande piso sob o fórum.
+
+Uma cidade cheia de gente
+• Dez clientes fiéis, cada um com uma história que se desenrola ao longo dos trabalhos, e vinte moradores com ofícios próprios.
+• Cada cliente tem um gosto. Descubra-o pelo que ele diz, e seu caderno anota tudo.
+• Copie pisos famosos para colecionadores, dispute o concurso de pisos da cidade a cada sete dias contra a oficina rival e assente pisos temáticos para os festivais romanos.
+• Compre pedras raras dos navios mercantes no porto, faça pequenos painéis de figura na bancada e visite seus pisos no mapa da cidade.
+
+Uma oficina só sua
+• Escolha a raça e a pelagem do seu cachorro. Ele dorme na cesta e abana o rabo quando você faz carinho.
+• Coloque plantas em vasos, jarros de vinho e lamparinas de bronze, contrate um aprendiz, abra o pátio e construa um forno de vidro.
+• O dia passa da luz da manhã à luz das lamparinas enquanto você trabalha.
+• Guarde seus pisos favoritos na sua biblioteca e veja-os sendo assentados de novo, peça por peça.
+• Desenho livre quando quiser: assente o piso que quiser, sem nenhum cliente para agradar.
+• Cada pedra tem seu próprio som, do clique seco do mármore ao tinido do ouro, com uma música de harpa suave.
+• 31 conquistas, três oficinas para cuidar e 14 idiomas para jogar.
+
+Sem cronômetros e sem fracassos. Só uma tranquila cidade romana que quer pisos lindos.
+
+
+KEYWORDS (97 of 100 characters)
+
+azulejo,arte,artesanato,padrão,roma,antigo,relaxante,pixel,mármore,pedra,criativo,decorar,offline
