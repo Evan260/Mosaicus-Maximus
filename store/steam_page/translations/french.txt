@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, FRENCH, french
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to French.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (298 of 300 characters)
+
+Tiens un atelier de mosaïque romain sur la baie de Naples. Dessine des sols pour les habitants et pose chaque pierre toi-même : des centaines de tesselles se placent en vague. Jointoie, polis et révèle-les chez eux. Déterre des sols enfouis, répare-les et passe du noir et blanc au verre et à l’or.
+
+
+ABOUT THIS GAME
+
+[h2]Ton oncle t’a laissé son atelier. La ville se souvient encore de ses sols.[/h2]
+
+Mosaicus Maximus est un jeu cosy d’artisanat et de gestion, dans un petit port de la baie de Naples en 72 apr. J.-C. Dessine des sols en mosaïque pour les habitants, pose-les pierre par pierre et restaure les sols oubliés enfouis sous la ville. Commence avec quelques sacs de pierres noires et blanches, et termine avec du verre et de l’or pour le temple de Vénus.
+
+[h2]Dessine, pose, révèle[/h2]
+[list]
+[*]Un client arrive avec un souhait : un chien de garde et « Cave Canem » près de la porte, deux colombes pour une future mariée, un poulpe pour les thermes. Fixe ton prix et tope là.
+[*]Compose le sol à la table à dessin avec les 31 motifs et figures romains du livre de modèles et ses 9 bordures. Déplace, redimensionne, inverse, apparie et recolore chaque élément, et vois en direct les étoiles que le sol obtiendra.
+[*]Pose chaque tesselle toi-même. Choisis une pierre dans le plateau, passe le pinceau sur les endroits qui brillent, et des centaines de tesselles se mettent en place en une vague, épousant les courbes comme le faisaient les rangées romaines.
+[*]Fais pénétrer le mortier avec l’éponge, polis la pierre avec le chiffon, puis découvre le sol fini dans la pièce du client et écoute ce qu’il en pense.
+[/list]
+
+[h2]Des sols sous la ville[/h2]
+De vieux sols refont surface sous les maisons en reconstruction. Gratte la terre avec la truelle, comble chaque trou avec une pierre assortie, et le motif perdu rejoint ton livre de modèles. Certains matins, ton chien rentre couvert de terre : il en a trouvé un chez le voisin. Les fouilles s’étendent jusqu’au grand sol sous le forum.
+
+[h2]Quatre chapitres de mosaïque romaine[/h2]
+Chaque sol rapporte de la réputation, et la réputation ouvre le chapitre suivant : la géométrie en noir et blanc, puis le marbre de couleur et la terre cuite, puis des figures détaillées en minuscules tesselles, et enfin le verre et l’or pour les murs, les fontaines et le temple. Les pièces grandissent avec toi, d’un petit vestibule à la salle à manger d’une villa et au forum.
+
+[h2]Une ville pleine de vie[/h2]
+[list]
+[*]Dix clients réguliers, chacun avec une histoire qui se dévoile de commande en commande, de la veuve Cornelia et son chien de garde à Trimalchio et ses festins, et vingt habitants qui ont leur propre métier.
+[*]Chaque client a ses goûts. Découvre-les à travers ses paroles, et ton carnet les note.
+[*]Copie des sols célèbres pour des collectionneurs, affronte l’atelier rival tous les sept jours au concours de sols de la ville, et pose des sols à thème pour les Floralia, les Neptunalia, les Vinalia, les Consualia et les Saturnalia.
+[*]Achète des pierres rares aux navires marchands du port, fabrique de petits panneaux illustrés à l’établi, et retrouve tes sols sur la carte de la ville.
+[/list]
+
+[h2]Un atelier à toi[/h2]
+[list]
+[*]Choisis la race et le pelage de ton chien. Il dort dans son panier et remue la queue quand tu le caresses.
+[*]Ajoute des plantes en pot, des amphores de vin et des lampes en bronze, prends un apprenti, ouvre la cour et construis un four à verre.
+[*]Pendant que tu travailles, la journée passe de la lumière du matin à celle des lampes.
+[*]Garde tes sols préférés dans ta collection, revois-les se poser tesselle par tesselle, et enregistre une image ou un accéléré à partager.
+[*]Le dessin libre dès le départ : n’importe quelle pièce, toutes les pierres, aucun client.
+[*]Chaque pierre a son propre son, du claquement sec du marbre au tintement de l’or, sur une douce musique de harpe.
+[*]31 succès Steam, trois ateliers à gérer, et une prise en charge complète de la manette.
+[/list]
+
+Pas de minuteur, pas d’échec. Juste une paisible ville romaine qui veut de beaux sols.

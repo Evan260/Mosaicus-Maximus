@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, GERMAN, german
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to German.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (298 of 300 characters)
+
+Führe eine römische Mosaikwerkstatt am Golf von Neapel. Entwirf Böden für die Stadt, leg jeden Stein selbst, während Hunderte Steinchen wellenförmig einrasten, dann verfuge, polier und enthülle sie beim Kunden. Grab verschüttete Böden aus, flick sie und steig von Schwarz-Weiß zu Glas und Gold auf.
+
+
+ABOUT THIS GAME
+
+[h2]Dein Onkel hat dir seine Werkstatt vererbt. Die Stadt erinnert sich noch an seine Böden.[/h2]
+
+Mosaicus Maximus ist ein gemütliches Handwerks- und Wirtschaftsspiel in einem kleinen Hafenstädtchen am Golf von Neapel im Jahr 72 n. Chr. Entwirf Mosaikböden für die Leute der Stadt, lege sie Stein für Stein und restauriere vergessene Böden, die unter der Stadt begraben liegen. Du beginnst mit ein paar Säcken schwarzer und weißer Steine und endest mit Glas und Gold für den Venustempel.
+
+[h2]Entwerfen, legen, enthüllen[/h2]
+[list]
+[*]Ein Kunde kommt mit einem Wunsch: ein Wachhund und „Cave Canem“ an der Tür, zwei Tauben für eine angehende Braut, ein Oktopus für die Thermen. Nenn deinen Preis und schlag ein.
+[*]Gestalte den Boden am Entwurfstisch aus den 31 römischen Mustern und Bildern und 9 Rändern des Musterbuchs. Verschiebe sie, ändere die Größe, spiegle sie, bilde Paare und färbe sie um, und sieh dabei, wie viele Sterne der Boden einbringen wird.
+[*]Lege jedes Steinchen selbst. Nimm einen Stein aus der Ablage, streiche mit dem Pinsel über die leuchtenden Stellen, und Hunderte Steinchen fallen in einer Welle an ihren Platz und folgen den Kurven, wie es die römischen Reihen taten.
+[*]Wisch den Fugenmörtel mit dem Schwamm ein, polier den Stein mit dem Tuch, sieh dir dann den fertigen Boden im Raum des Kunden an und hör, was er dazu sagt.
+[/list]
+
+[h2]Böden unter der Stadt[/h2]
+Unter Häusern, die neu gebaut werden, kommen alte Böden zum Vorschein. Kratz mit der Kelle den Dreck weg, füll jede Lücke mit einem passenden Stein, und das verlorene Muster wandert in dein Musterbuch. Manchmal kommt dein Hund morgens voller Erde nach Hause, weil er nebenan einen gefunden hat. Die Grabungen reichen bis zum großen Boden unter dem Forum.
+
+[h2]Vier Kapitel römischer Mosaikkunst[/h2]
+Jeder Boden bringt dir Ruf, und der Ruf öffnet das nächste Kapitel: schwarz-weiße Geometrie, dann farbiger Marmor und Terrakotta, dann detailreiche Bilder aus winzigen Steinchen und schließlich Glas und Gold für Wände, Brunnen und den Tempel. Die Räume wachsen mit dir, von einer kleinen Eingangshalle bis zum Speisesaal einer Villa und zum Forum.
+
+[h2]Eine Stadt voller Menschen[/h2]
+[list]
+[*]Zehn Stammkunden, jeder mit einer Geschichte, die sich über seine Aufträge entfaltet, von Witwe Cornelia und ihrem Wachhund bis zu Trimalchio und seinen Gelagen, und zwanzig Stadtbewohner mit eigenen Berufen.
+[*]Jeder Kunde hat seinen eigenen Geschmack. Erkenne ihn an dem, was er sagt, und dein Notizbuch hält ihn fest.
+[*]Kopiere berühmte Böden für Sammler, tritt jeden siebten Tag beim Bodenwettbewerb der Stadt gegen die Konkurrenzwerkstatt an und lege Themenböden für die Floralia, Neptunalia, Vinalia, Consualia und Saturnalia.
+[*]Kauf seltenen Stein von den Handelsschiffen im Hafen, fertige kleine Bildtafeln an der Werkbank und besuche deine Böden auf der Stadtkarte.
+[/list]
+
+[h2]Eine eigene Werkstatt[/h2]
+[list]
+[*]Wähle Rasse und Fell deines Hundes. Er schläft in seinem Korb und wedelt, wenn du ihn streichelst.
+[*]Stell Topfpflanzen, Weinkrüge und Bronzelampen auf, nimm einen Lehrling auf, öffne den Innenhof und bau einen Glasofen.
+[*]Während du arbeitest, vergeht der Tag vom Morgenlicht bis zum Lampenschein.
+[*]Bewahre deine Lieblingsböden in deiner Sammlung auf, sieh zu, wie sie Steinchen für Steinchen neu gelegt werden, und speichere ein Bild oder einen Zeitraffer zum Teilen.
+[*]Freier Entwurf von Anfang an: jeder Raum, alle Steine, kein Kunde.
+[*]Jeder Stein hat seinen eigenen Klang, vom harten Klicken des Marmors bis zum hellen Klingen des Goldes, zu ruhiger Harfenmusik.
+[*]31 Steam-Erfolge, drei Werkstätten zum Führen und volle Controller-Unterstützung.
+[/list]
+
+Keine Timer und kein Scheitern. Nur eine stille römische Stadt, die sich schöne Böden wünscht.

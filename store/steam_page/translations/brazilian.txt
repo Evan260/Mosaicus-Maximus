@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, PORTUGUESE - BRAZIL, brazilian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Portuguese - Brazil.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (300 of 300 characters)
+
+Comande uma oficina de mosaicos romana na Baía de Nápoles. Desenhe pisos para os moradores, assente você mesmo cada pedra enquanto centenas de peças caem no lugar em onda, depois rejunte, dê brilho e revele-os nos cômodos. Escave pisos antigos, conserte-os e evolua do preto e branco ao vidro e ouro.
+
+
+ABOUT THIS GAME
+
+[h2]Seu tio deixou a oficina dele para você. A cidade ainda se lembra dos pisos dele.[/h2]
+
+Mosaicus Maximus é um jogo aconchegante de artesanato e negócios numa pequena cidade portuária da Baía de Nápoles, em 72 d.C. Desenhe pisos de mosaico para os moradores, assente-os pedra por pedra e restaure os pisos esquecidos enterrados sob a cidade. Comece com alguns sacos de pedra preta e branca e termine com vidro e ouro para o templo de Vênus.
+
+[h2]Desenhe, assente, revele[/h2]
+[list]
+[*]Um cliente chega com um desejo: um cão de guarda e "Cave Canem" junto à porta, duas pombas para uma noiva, um polvo para as termas. Diga seu preço e feche negócio.
+[*]Monte o piso na mesa de desenho com os 31 padrões e figuras romanos do livro de padrões e 9 bordas. Arraste, redimensione, espelhe, combine e mude as cores, e veja as estrelas que ele vai render enquanto você trabalha.
+[*]Assente cada peça você mesmo. Escolha uma pedra na bandeja, passe o pincel sobre os pontos que brilham, e centenas de peças caem no lugar como uma onda, contornando as curvas como faziam as fileiras romanas.
+[*]Espalhe o rejunte com uma esponja, dê polimento à pedra com um pano e depois veja o piso pronto no próprio cômodo do cliente e ouça o que ele acha.
+[/list]
+
+[h2]Pisos sob a cidade[/h2]
+Pisos antigos aparecem sob casas em reforma. Raspe a terra com a espátula, preencha cada falha com uma pedra que combine, e o padrão perdido entra no seu livro de padrões. Em algumas manhãs, seu cachorro volta para casa coberto de terra, depois de achar um na casa vizinha. As escavações vão até o grande piso sob o fórum.
+
+[h2]Quatro capítulos de mosaico romano[/h2]
+Cada piso rende reputação, e a reputação abre o próximo capítulo: geometria em preto e branco, depois mármore colorido e terracota, depois figuras detalhadas em peças minúsculas e, por fim, vidro e ouro para paredes, fontes e o templo. Os cômodos crescem com você, de um pequeno hall de entrada à sala de jantar de uma vila e ao fórum.
+
+[h2]Uma cidade cheia de gente[/h2]
+[list]
+[*]Dez clientes fiéis, cada um com uma história que se desenrola ao longo dos trabalhos, da Viúva Cornelia e seu cão de guarda a Trimalchio e seus banquetes, e vinte moradores com ofícios próprios.
+[*]Cada cliente tem um gosto. Descubra-o pelo que ele diz, e seu caderno anota tudo.
+[*]Copie pisos famosos para colecionadores, dispute o concurso de pisos da cidade a cada sete dias contra a oficina rival e assente pisos temáticos para a Florália, a Netunália, a Vinália, a Consuália e a Saturnália.
+[*]Compre pedras raras dos navios mercantes no porto, faça pequenos painéis de figura na bancada e visite seus pisos no mapa da cidade.
+[/list]
+
+[h2]Uma oficina só sua[/h2]
+[list]
+[*]Escolha a raça e a pelagem do seu cachorro. Ele dorme na cesta e abana o rabo quando você faz carinho.
+[*]Coloque plantas em vasos, jarros de vinho e lamparinas de bronze, contrate um aprendiz, abra o pátio e construa um forno de vidro.
+[*]O dia passa da luz da manhã à luz das lamparinas enquanto você trabalha.
+[*]Guarde seus pisos favoritos na sua biblioteca, veja-os sendo assentados de novo, peça por peça, e salve uma imagem ou um time-lapse para compartilhar.
+[*]Desenho livre desde o início: qualquer cômodo, todas as pedras, nenhum cliente.
+[*]Cada pedra tem seu próprio som, do clique seco do mármore ao tinido do ouro, com uma música de harpa suave.
+[*]31 conquistas Steam, três oficinas para cuidar e suporte total a controle.
+[/list]
+
+Sem cronômetros e sem fracassos. Só uma tranquila cidade romana que quer pisos lindos.

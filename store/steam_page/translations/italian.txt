@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, ITALIAN, italian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Italian.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (300 of 300 characters)
+
+Gestisci una bottega di mosaici romana sul Golfo di Napoli. Progetta pavimenti per gli abitanti, posa tu ogni pietra mentre centinaia di tessere si posano in un'onda, poi stucca, lucida e svelali nelle loro stanze. Dissotterra pavimenti sepolti, riparali e passa dal bianco e nero al vetro e all'oro.
+
+
+ABOUT THIS GAME
+
+[h2]Tuo zio ti ha lasciato la sua bottega. La città ricorda ancora i suoi pavimenti.[/h2]
+
+Mosaicus Maximus è un gioco cozy di artigianato e gestione ambientato in una piccola città portuale sul Golfo di Napoli, nel 72 d.C. Progetta pavimenti a mosaico per gli abitanti, posali pietra dopo pietra e restaura i pavimenti dimenticati sepolti sotto la città. Comincia con qualche sacco di pietre bianche e nere e finisci con vetro e oro per il tempio di Venere.
+
+[h2]Progetta, posa, svela[/h2]
+[list]
+[*]Un cliente arriva con un desiderio: un cane da guardia e «Cave Canem» accanto alla porta, due colombe per una futura sposa, un polpo per le terme. Fai il tuo prezzo e suggella l'accordo con una stretta di mano.
+[*]Componi il pavimento al tavolo da disegno con i 31 motivi e figure romani e i 9 bordi del campionario. Trascinali, ridimensionali, specchiali, abbinali e ricolorali, e guarda in tempo reale le stelle che il pavimento otterrà.
+[*]Posa ogni tessera con le tue mani. Scegli una pietra dal vassoio, passa il pennello sui punti che brillano, e centinaia di tessere scendono al loro posto in un'onda, piegandosi lungo le curve come facevano le file romane.
+[*]Stendi lo stucco con la spugna, lucida la pietra con il panno, poi ammira il pavimento finito nella stanza del cliente e ascolta cosa ne pensa.
+[/list]
+
+[h2]Pavimenti sotto la città[/h2]
+Sotto le case in ricostruzione riaffiorano vecchi pavimenti. Raschia via la terra con la cazzuola, ripara ogni buco con una pietra uguale, e il motivo perduto entra nel tuo campionario. Certe mattine il tuo cane torna a casa coperto di terra: ne ha trovato uno nella casa accanto. Gli scavi arrivano fino al grande pavimento sotto il foro.
+
+[h2]Quattro capitoli di mosaico romano[/h2]
+Ogni pavimento ti porta reputazione, e la reputazione apre il capitolo successivo: geometrie in bianco e nero, poi marmi colorati e terracotta, poi figure dettagliate in tessere minuscole e infine vetro e oro per pareti, fontane e il tempio. Le stanze crescono con te, da un piccolo ingresso alla sala da pranzo di una villa e al foro.
+
+[h2]Una città piena di gente[/h2]
+[list]
+[*]Dieci clienti abituali, ognuno con una storia che si svela lavoro dopo lavoro, dalla vedova Cornelia e il suo cane da guardia a Trimalchio e i suoi banchetti, e venti abitanti con i loro mestieri.
+[*]Ogni cliente ha i suoi gusti. Scoprili da ciò che dice, e il tuo taccuino li annota.
+[*]Copia pavimenti famosi per i collezionisti, partecipa ogni sette giorni al concorso cittadino dei pavimenti contro la bottega rivale e posa pavimenti a tema per le feste di Floralia, Neptunalia, Vinalia, Consualia e Saturnalia.
+[*]Compra pietre rare dalle navi mercantili nel porto, crea piccoli pannelli figurati al banco da lavoro e visita i tuoi pavimenti sulla mappa della città.
+[/list]
+
+[h2]Una bottega tutta tua[/h2]
+[list]
+[*]Scegli razza e manto del tuo cane. Dorme nella sua cuccia e scodinzola quando lo accarezzi.
+[*]Aggiungi piante in vaso, anfore di vino e lampade in bronzo, prendi un apprendista, apri il cortile e costruisci una fornace per il vetro.
+[*]Mentre lavori, la giornata passa dalla luce del mattino a quella delle lampade.
+[*]Conserva i tuoi pavimenti preferiti nella tua raccolta, guardali ricomporsi tessera dopo tessera e salva un'immagine o un time-lapse da condividere.
+[*]Disegno libero fin dall'inizio: qualsiasi stanza, tutte le pietre, nessun cliente.
+[*]Ogni pietra ha il suo suono, dal clic secco del marmo al tintinnio dell'oro, su una calma musica d'arpa.
+[*]31 obiettivi di Steam, tre botteghe da gestire e pieno supporto ai controller.
+[/list]
+
+Niente timer e nessun fallimento. Solo una tranquilla città romana che vuole pavimenti bellissimi.

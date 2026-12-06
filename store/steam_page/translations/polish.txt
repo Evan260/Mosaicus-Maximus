@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, POLISH, polish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Polish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (297 of 300 characters)
+
+Prowadź rzymski warsztat mozaiki nad Zatoką Neapolitańską. Projektuj podłogi dla mieszkańców, układaj każdy kamień sam, gdy setki kostek falą wskakują na miejsce, potem fuguj, poleruj i odsłaniaj je we wnętrzach. Odkopuj zasypane podłogi, naprawiaj je i przejdź od czerni i bieli do szkła i złota.
+
+
+ABOUT THIS GAME
+
+[h2]Wujek zostawił ci swój warsztat. Miasto wciąż pamięta jego podłogi.[/h2]
+
+Mosaicus Maximus to przytulna gra o rzemiośle i prowadzeniu interesu, osadzona w małym portowym miasteczku nad Zatoką Neapolitańską w 72 r. n.e. Projektuj mozaikowe podłogi dla mieszkańców, układaj je kamień po kamieniu i odnawiaj zapomniane podłogi ukryte pod miastem. Zaczynasz od kilku worków czarnych i białych kamieni, a kończysz na szkle i złocie dla świątyni Wenus.
+
+[h2]Zaprojektuj, ułóż, odsłoń[/h2]
+[list]
+[*]Klient przychodzi z życzeniem: pies stróżujący i „Cave Canem” przy drzwiach, dwie gołębice dla przyszłej panny młodej, ośmiornica do łaźni. Podaj cenę i dobij targu.
+[*]Skomponuj podłogę przy stole projektowym z 31 rzymskich wzorów i obrazów oraz 9 bordiur z księgi wzorów. Przeciągaj, zmieniaj rozmiar, odbijaj, łącz w pary i przemalowuj, a w trakcie pracy patrz, ile gwiazdek przyniesie podłoga.
+[*]Ułóż każdą kostkę samodzielnie. Wybierz kamień z tacy, przesuń pędzlem po świecących miejscach, a setki kostek falą wskoczą na miejsce, wyginając się na łukach tak jak rzymskie rzędy.
+[*]Wetrzyj fugę gąbką, wypoleruj kamień szmatką, a potem obejrzyj gotową podłogę w pomieszczeniu klienta i posłuchaj, co o niej sądzi.
+[/list]
+
+[h2]Podłogi pod miastem[/h2]
+Pod przebudowywanymi domami wychodzą na jaw stare podłogi. Zeskrob ziemię kielnią, uzupełnij każdą lukę pasującym kamieniem, a utracony wzór trafi do twojej księgi wzorów. Czasem rano pies wraca cały w ziemi, bo znalazł taką podłogę u sąsiadów. Wykopaliska sięgają aż do wielkiej podłogi pod forum.
+
+[h2]Cztery rozdziały rzymskiej mozaiki[/h2]
+Każda podłoga przynosi reputację, a reputacja otwiera kolejny rozdział: czarno-biała geometria, potem kolorowy marmur i terakota, potem szczegółowe obrazy z drobnych kostek, a na koniec szkło i złoto na ściany, fontanny i świątynię. Wnętrza rosną razem z tobą, od małego przedsionka po jadalnię w willi i forum.
+
+[h2]Miasto pełne ludzi[/h2]
+[list]
+[*]Dziesięciu stałych klientów, każdy z historią, która rozwija się z kolejnymi zleceniami, a wśród nich wdowa Cornelia ze swoim psem stróżującym i Trimalchio ze swoimi ucztami. Do tego dwudziestu mieszkańców z własnymi zajęciami.
+[*]Każdy klient ma swój gust. Poznaj go z tego, co mówi, a twój notatnik go zapamięta.
+[*]Kopiuj słynne podłogi dla kolekcjonerów, co siódmy dzień stawaj do miejskiego konkursu na podłogę przeciw konkurencyjnemu warsztatowi i układaj tematyczne podłogi na Floralia, Neptunalia, Vinalia, Consualia i Saturnalia.
+[*]Kupuj rzadki kamień ze statków kupieckich w porcie, rób małe panele obrazkowe przy stole warsztatowym i odwiedzaj swoje podłogi na mapie miasta.
+[/list]
+
+[h2]Własny warsztat[/h2]
+[list]
+[*]Wybierz rasę i umaszczenie psa. Śpi w swoim koszyku i merda ogonem, gdy go głaszczesz.
+[*]Dodaj rośliny w donicach, dzbany na wino i lampy z brązu, przyjmij ucznia, otwórz dziedziniec i zbuduj piec szklarski.
+[*]Podczas pracy dzień przechodzi od porannego światła do blasku lamp.
+[*]Zachowuj ulubione podłogi w bibliotece, oglądaj, jak układają się na nowo, kostka po kostce, i zapisz obraz lub film poklatkowy, by się nim podzielić.
+[*]Wolny projekt od samego początku: dowolne pomieszczenie, wszystkie kamienie, żadnego klienta.
+[*]Każdy kamień brzmi inaczej, od twardego stuku marmuru po dźwięczny brzęk złota, przy spokojnej muzyce harfy.
+[*]31 osiągnięć Steam, trzy warsztaty do prowadzenia i pełna obsługa kontrolera.
+[/list]
+
+Żadnych liczników czasu i żadnych porażek. Tylko spokojne rzymskie miasteczko, które pragnie pięknych podłóg.

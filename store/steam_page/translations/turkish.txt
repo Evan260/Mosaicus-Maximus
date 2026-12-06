@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, TURKISH, turkish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Turkish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (280 of 300 characters)
+
+Napoli Körfezi'nde bir Roma mozaik atölyesi işlet. Kasaba halkı için zeminler tasarla, yüzlerce taş dalga dalga yerine otururken her taşı kendin döşe, sonra derzle, parlat ve zeminleri odalarında gün yüzüne çıkar. Gömülü zeminleri kazıp onar, siyah beyazdan cama ve altına yüksel.
+
+
+ABOUT THIS GAME
+
+[h2]Amcan sana atölyesini bıraktı. Kasaba onun zeminlerini hâlâ hatırlıyor.[/h2]
+
+Mosaicus Maximus, MS 72'de Napoli Körfezi'ndeki küçük bir liman kasabasında geçen huzurlu bir zanaat ve işletme oyunu. Kasaba halkı için mozaik zeminler tasarla, onları taş taş döşe ve kasabanın altına gömülmüş, unutulmuş zeminleri restore et. Birkaç çuval siyah ve beyaz taşla başla, Venüs tapınağı için cam ve altınla bitir.
+
+[h2]Tasarla, döşe, gün yüzüne çıkar[/h2]
+[list]
+[*]Bir müşteri bir dilekle gelir: kapının yanına bir bekçi köpeği ve "Cave Canem", müstakbel bir gelin için iki güvercin, hamam için bir ahtapot. Fiyatını söyle ve el sıkış.
+[*]Zemini tasarım masasında, desen kitabındaki 31 Roma deseni ve resminden ve 9 bordürden oluştur. Onları sürükle, boyutlandır, yansıt, eşle ve yeniden renklendir; çalışırken zeminin kazanacağı yıldızları izle.
+[*]Her taşı kendin döşe. Tepsiden bir taş seç, fırçayı parlayan yerlerin üzerinden geçir; yüzlerce taş dalga dalga yerine oturur ve tıpkı Roma sıralarında olduğu gibi kıvrımları izler.
+[*]Derzi süngerle sür, taşı bezle parlat, sonra bitmiş zemini müşterinin kendi odasında gör ve ne düşündüğünü dinle.
+[/list]
+
+[h2]Kasabanın altındaki zeminler[/h2]
+Yeniden yapılan evlerin altından eski zeminler çıkar. Toprağı malayla kazı, her boşluğu uyan bir taşla onar; kayıp desen, desen kitabına eklenir. Bazı sabahlar köpeğin yan evde bir tane bulup üstü başı toprak içinde eve döner. Kazılar forumun altındaki büyük zemine kadar uzanır.
+
+[h2]Roma mozaiğinin dört bölümü[/h2]
+Her zemin sana ün kazandırır, ün de bir sonraki bölümü açar: siyah beyaz geometri, sonra renkli mermer ve terakota, sonra minicik taşlarla ayrıntılı resimler ve en sonunda duvarlar, çeşmeler ve tapınak için cam ve altın. Odalar da seninle birlikte büyür: küçük bir giriş holünden bir villa yemek salonuna ve foruma kadar.
+
+[h2]İnsan dolu bir kasaba[/h2]
+[list]
+[*]Bekçi köpeğiyle Dul Cornelia'dan ziyafetleriyle Trimalchio'ya kadar, her birinin hikâyesi işler ilerledikçe açılan on müdavim müşteri ve kendi işleriyle uğraşan yirmi kasabalı.
+[*]Her müşterinin bir zevki var. Bunu söylediklerinden öğren; defterin not alır.
+[*]Koleksiyoncular için ünlü zeminleri kopyala, her yedinci gün rakip atölyeye karşı kasabanın zemin yarışmasına katıl ve Floralia, Neptunalia, Vinalia, Consualia ve Saturnalia için temalı zeminler döşe.
+[*]Limandaki ticaret gemilerinden nadir taş al, tezgâhta küçük resim panelleri yap ve zeminlerini kasaba haritasında ziyaret et.
+[/list]
+
+[h2]Sana ait bir atölye[/h2]
+[list]
+[*]Köpeğinin cinsini ve tüyünü seç. Sepetinde uyur, okşayınca kuyruk sallar.
+[*]Saksı çiçekleri, şarap küpleri ve bronz lambalar ekle, bir çırak al, avluyu aç ve bir cam fırını kur.
+[*]Sen çalışırken gün, sabah ışığından kandil ışığına döner.
+[*]En sevdiğin zeminleri arşivinde sakla, taş taş yeniden döşenişlerini izle ve paylaşmak için bir resim ya da hızlandırılmış video kaydet.
+[*]Baştan itibaren serbest tasarım: istediğin oda, bütün taşlar, müşteri yok.
+[*]Sakin arp müziği eşliğinde her taşın kendine has bir sesi var: mermerin sert tıkırtısından altının ince çınlamasına.
+[*]31 Steam başarımı, ayrı ayrı yönetebileceğin üç atölye ve tam oyun kumandası desteği.
+[/list]
+
+Zamanlayıcı yok, başarısızlık yok. Yalnızca güzel zeminler isteyen sakin bir Roma kasabası.

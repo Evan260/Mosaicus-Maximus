@@ -1,0 +1,52 @@
+MOSAICUS MAXIMUS: STEAM STORE PAGE TEXT, SPANISH - LATIN AMERICA, latam
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Spanish - Latin America.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (300 of 300 characters)
+
+Dirige un taller de mosaico romano en la bahía de Nápoles. Diseña suelos para los vecinos, coloca cada piedra tú mismo mientras cientos de teselas encajan en oleada, luego rejunta, pule y descúbrelos en sus habitaciones. Excava suelos perdidos, repáralos y pasa del blanco y negro al vidrio y el oro.
+
+
+ABOUT THIS GAME
+
+[h2]Tu tío te dejó su taller. La ciudad aún recuerda sus suelos.[/h2]
+
+Mosaicus Maximus es un juego acogedor de artesanía y gestión en una pequeña ciudad portuaria de la bahía de Nápoles, en el año 72 d. C. Diseña suelos de mosaico para los vecinos, colócalos piedra a piedra y restaura los suelos olvidados que yacen bajo la ciudad. Empieza con unos pocos sacos de piedra blanca y negra, y termina con vidrio y oro para el templo de Venus.
+
+[h2]Diséñalo, colócalo, descúbrelo[/h2]
+[list]
+[*]Llega un cliente con un deseo: un perro guardián y «Cave Canem» junto a la puerta, dos palomas para una futura novia, un pulpo para las termas. Pon tu precio y cierra el trato.
+[*]Compón el suelo en la mesa de diseño con los 31 patrones y figuras romanos del libro de patrones y sus 9 cenefas. Arrástralos, cambia su tamaño, refléjalos, emparéjalos y cambia sus colores, y mira las estrellas que ganará mientras trabajas.
+[*]Coloca cada tesela tú mismo. Elige una piedra de la bandeja, pasa el pincel sobre las zonas que brillan, y cientos de teselas caen en su lugar como una onda, curvándose como hacían las hileras romanas.
+[*]Extiende la lechada con una esponja, pule la piedra con un paño y luego mira el suelo terminado en la propia habitación del cliente y escucha lo que opina.
+[/list]
+
+[h2]Suelos bajo la ciudad[/h2]
+Aparecen suelos antiguos bajo las casas en remodelación. Raspa la tierra con la paleta, rellena cada hueco con una piedra que combine, y el patrón perdido pasa a tu libro de patrones. Algunas mañanas tu perro vuelve cubierto de tierra porque encontró uno en la casa de al lado. Las excavaciones llegan hasta el gran suelo que hay bajo el foro.
+
+[h2]Cuatro capítulos de mosaico romano[/h2]
+Cada suelo te da reputación, y la reputación abre el siguiente capítulo: geometría en blanco y negro, después mármol de colores y terracota, luego imágenes detalladas en teselas diminutas y, por último, vidrio y oro para paredes, fuentes y el templo. Las habitaciones crecen contigo, desde un pequeño vestíbulo hasta el comedor de una villa y el foro.
+
+[h2]Una ciudad llena de gente[/h2]
+[list]
+[*]Diez clientes habituales, cada uno con una historia que avanza con sus encargos, desde la viuda Cornelia y su perro guardián hasta Trimalchio y sus banquetes, y veinte vecinos con sus propios oficios.
+[*]Cada cliente tiene sus gustos. Descúbrelos por lo que dice, y tu cuaderno los anota.
+[*]Copia suelos famosos para coleccionistas, participa cada siete días en el concurso de suelos de la ciudad contra el taller rival y coloca suelos temáticos para las Floralia, Neptunalia, Vinalia, Consualia y Saturnalia.
+[*]Compra piedra rara a los barcos mercantes del puerto, haz pequeños cuadros de mosaico en el banco de trabajo y visita tus suelos en el mapa de la ciudad.
+[/list]
+
+[h2]Un taller propio[/h2]
+[list]
+[*]Elige la raza y el pelaje de tu perro. Duerme en su canasta y mueve la cola cuando lo acaricias.
+[*]Agrega plantas en maceta, jarras de vino y lámparas de bronce, contrata a un aprendiz, abre el patio y construye un horno de vidrio.
+[*]El día pasa de la luz de la mañana a la luz de las lámparas mientras trabajas.
+[*]Guarda tus suelos favoritos en tu colección, mira cómo se vuelven a colocar tesela a tesela y crea una imagen o un timelapse para compartir.
+[*]Diseño libre desde el principio: cualquier habitación, todas las piedras, ningún cliente.
+[*]Cada piedra tiene su propio sonido, del chasquido seco del mármol al tintineo del oro, sobre una relajante música de arpa.
+[*]31 logros de Steam, tres talleres que cuidar y compatibilidad total con control.
+[/list]
+
+Sin temporizadores y sin fracasos. Solo una tranquila ciudad romana que quiere suelos preciosos.
