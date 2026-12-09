@@ -11,8 +11,8 @@ Usage:
   1080x1920 frame, or --cut=play_store for the Google Play video, recorded at 1920x1080 with the phone's interface
   (--phone), its touches shown as a fingertip.
 
-Finished videos go to their own folders in marketing/recordings/videos/, beside each one's title, description and
-thumbnail; the shot frames they are cut from are kept in marketing/recordings/content/, so a change to an edit renders
+Finished videos go to their own folders in marketing/recordings/videos/, the shorts' in its ads/ folder, beside each
+one's title, description and thumbnail; the shot frames they are cut from are kept in marketing/recordings/content/, so a change to an edit renders
 again in a minute or two. The shots are scripted in game/tools/trailer/shots.gd and the edits, with their cards,
 captions and music, in game/tools/trailer/edit.gd. Every shot plays a fresh workshop that is never saved.
 """
@@ -90,7 +90,7 @@ SHORTS = {
 }
 for _cut, (_folder, _shots) in SHORTS.items():
     CUTS[_cut] = {"shots": _shots, "size": (1080, 1920), "dir": WORK / "short_shots",
-                  "out": VIDEOS / f"short_{_folder}" / f"short_{_folder}.avi"}
+                  "out": VIDEOS / "ads" / f"short_{_folder}" / f"short_{_folder}.avi"}
 
 
 def godot(args, size):
