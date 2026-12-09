@@ -8,6 +8,33 @@ const INK := Color(0.29, 0.18, 0.14)
 const DOVE_SIZE := 13.0
 const DOVE_FLOWER := 15.0
 const CREAM := Color(0.99, 0.95, 0.86)
+const DevlogPlan := preload("res://tools/trailer/devlog_plan.gd")
+## The grey an empty Godot project shows.
+const EMPTY := Color(0.3, 0.3, 0.3)
+## The food scraps on the rich client's dining room floor: each motif, where it lies in tiles, its size and its turn.
+const SCRAPS := [
+	["fish", 16, 14, 17, 0, false], ["lobster", 36, 13, 19, 1, false], ["grapes", 55, 14, 14, 0, false],
+	["loaves", 19, 34, 15, 0, false], ["fish", 38, 30, 14, 2, true], ["amphora", 54, 33, 16, 1, false],
+	["shell", 37, 42, 9, 0, false], ["shell", 58, 43, 7, 1, false],
+]
+## Letters for words laid in stone, in the blocky capitals of the CAVE CANEM motif, five rows each.
+const GLYPHS := {
+	"S": [".###", "#...", ".##.", "...#", "###."],
+	"A": [".##.", "#..#", "####", "#..#", "#..#"],
+	"L": ["#..", "#..", "#..", "#..", "###"],
+	"V": ["#...#", "#...#", ".#.#.", ".#.#.", "..#.."],
+	"E": ["###", "#..", "###", "#..", "###"],
+	"C": [".##.", "#..#", "#...", "#..#", ".##."],
+	"R": ["###.", "#..#", "###.", "#.#.", "#..#"],
+}
+## The left half of a Roman face in a laurel wreath, mirrored for the right, one letter for each colour.
+const FACE := [
+	"......hhhh", "....hhhhhh", "...hhhhhhh", "..ghhhhhhh", ".gghhhhhhh", ".ghhhhhhhh", ".gghsshshs", "..hsssssss",
+	"..hkkkksss", ".sssssssss", ".sswkwssss", ".sssssssss", "..ssssssss", "..ssssssks", "..ssssssss", "...ssssssr",
+	"....ssssrr", "....ssssss", ".....sssss", ".......sss",
+]
+## The colours a motif's picture marks its areas with, in the order of their numbers.
+const ROLE_COLOURS := [Color(1, 0, 0), Color(0, 1, 0), Color(0, 0, 1), Color(1, 1, 0), Color(1, 0, 1), Color(0, 1, 1)]
 
 var shot := ""
 var _pointer: Sprite2D
@@ -19,6 +46,9 @@ var _touch := Nav.phone and Engine.get_write_movie_path() != ""
 ## The ring spreading from a touch on a phone, one picture for each whole pixel it grows.
 var _ripples: Array[Texture2D] = []
 var _fade: Tween
+## A dev log's narration, which a dev log's shot acts on, and the floor whose laid stones it counts for the edit.
+var _plan: DevlogPlan
+var _counted: FloorView
 
 
 func _ready() -> void:
@@ -679,6 +709,388 @@ func _zoom_ui(k: float, at: Vector2) -> void:
 	Nav.pictures_layer.transform = Transform2D(0.0, Vector2(k * p, k * p), 0.0, shift + Nav.picture_origin() / Nav.scale_factor() * k)
 	_scale = k
 	_pointer.scale = Vector2.ONE * k
+
+
+# Dev logs ---------------------------------------------------------------------
+
+## Starts a dev log's shot: reads when each word is said, and ends the recording once the edit has all it uses.
+func _dev_begin() -> void:
+	_plan = DevlogPlan.new(Dev.get_arg("episode"), Dev.get_arg("voice"))
+	_end_recording(int(ceil(_plan.shot_length(shot) * 30.0)))
+
+
+## Quits just after the edit's last frame, writing the frame count and each frame's laid stones for make_devlog.py.
+func _end_recording(frames: int) -> void:
+	var laid := []
+	while Engine.get_frames_drawn() < frames + 6:
+		while laid.size() <= Engine.get_frames_drawn():
+			laid.append(_counted.laid if is_instance_valid(_counted) else 0)
+		await get_tree().process_frame
+	var dir := Engine.get_write_movie_path().get_base_dir()
+	if dir != "":
+		FileAccess.open(dir.path_join("frames.txt"), FileAccess.WRITE).store_string(str(frames))
+		if is_instance_valid(_counted):
+			var counts := {"total": _counted.layout.tile_count(), "laid": laid}
+			FileAccess.open(dir.path_join("counts.json"), FileAccess.WRITE).store_string(JSON.stringify(counts))
+	get_tree().quit()
+
+
+## Seconds into the video this frame shows; the movie writer draws one frame per step, so frames are the clock.
+func _video_now() -> float:
+	return _plan.video_time(shot, Engine.get_frames_drawn() / 30.0)
+
+
+## Waits until the narrator says a cue's word, or the given seconds after it.
+func _until(cue: String, after := 0.0) -> void:
+	while _video_now() < _plan.cue(cue) + after:
+		await get_tree().process_frame
+
+
+## A floor to act on as the narrator speaks: no tray or buttons, and a brush that lays every stone under it.
+func _dev_floor(design: FloorDesign) -> Node:
+	Dev.args.merge({"no-hud": "", "auto-lay": "", "auto-lay-start": "99999"}, true)
+	Nav.go("floor", {"design": design})
+	await _hide_brush()
+	_counted = Nav.current.floor_view
+	return Nav.current
+
+
+## A doorstep or shop front of the given size in tiles, edged with a plain band.
+func _doorstep(w: int, h: int) -> FloorDesign:
+	var d := FloorDesign.for_room("vestibule")
+	d.w = w
+	d.h = h
+	d.ground = "white_marble"
+	d.set_border("plain")
+	return d
+
+
+## Points the camera at a floor spot in tiles, that many tiles across, low enough to clear the captions.
+func _aim(screen: Node, at: Vector2, across: float, y: float, seconds := 0.0) -> void:
+	var tw: float = screen.floor_view.tile_world()
+	var frame := get_viewport().get_visible_rect().size
+	var zoom := frame.x / (across * tw)
+	var pos := at * tw - Vector2(0, y - frame.y / 2.0) / zoom
+	if seconds <= 0.0:
+		screen.cam.zoom = Vector2.ONE * zoom
+		screen.cam.position = pos
+		return
+	var glide := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	glide.tween_property(screen.cam, "zoom", Vector2.ONE * zoom, seconds)
+	glide.parallel().tween_property(screen.cam, "position", pos, seconds)
+
+
+## Moves the brush along a path at a steady pace, laying the given stone, or every stone, under it as it goes.
+func _brush_along(screen: Node, path: PackedVector2Array, seconds: float, stone := -1) -> void:
+	var view: FloorView = screen.floor_view
+	var length := 0.0
+	for k in range(1, path.size()):
+		length += path[k - 1].distance_to(path[k])
+	var pace := length / maxf(seconds * 30.0, 1.0)
+	var at := path[0]
+	var leg := 1
+	screen.cursor.visible = true
+	screen._demo_prev = at
+	while leg < path.size():
+		await get_tree().process_frame
+		var step := pace
+		while step > 0.0 and leg < path.size():
+			var next: Vector2 = path[leg]
+			var dist := at.distance_to(next)
+			if dist <= step:
+				step -= dist
+				leg += 1
+			else:
+				next = at.move_toward(next, step)
+				step = 0.0
+			view.brush(at, next, screen.brush_radius(), stone)
+			at = next
+		screen._demo_prev = at
+	screen.cursor.visible = false
+	screen._demo_prev = Vector2.INF
+
+
+## A thicker ring round the brush, so it still shows when the floor is seen whole and the brush's own thin ring is lost.
+func _bold_ring(screen: Node) -> void:
+	var ring := Node2D.new()
+	ring.draw.connect(func() -> void:
+		if screen._demo_prev != Vector2.INF:
+			ring.draw_arc(screen._demo_prev, screen.brush_radius(), 0.0, TAU, 96, Color(1.0, 0.96, 0.85, 0.9), 6.0 / screen.cam.zoom.x))
+	Nav.world.add_child(ring)
+	while is_instance_valid(ring) and is_instance_valid(screen):
+		ring.queue_redraw()
+		await get_tree().process_frame
+
+
+## A back-and-forth path over a tile area, in world pixels, with rows close enough for the brush to miss nothing.
+func _zigzag(screen: Node, area: Rect2, radius: float) -> PackedVector2Array:
+	var tw: float = screen.floor_view.tile_world()
+	var path := PackedVector2Array()
+	var rows := maxi(1, int(ceil(area.size.y * tw / (radius * 1.5))))
+	for row in rows:
+		var y := (area.position.y + area.size.y * (row + 0.5) / rows) * tw
+		var a := Vector2(area.position.x * tw, y)
+		var b := Vector2(area.end.x * tw, y)
+		path.append(b if row % 2 == 1 else a)
+		path.append(a if row % 2 == 1 else b)
+	return path
+
+
+## Adds a motif drawn here as rows of letters, each of `keys` laid in the stone at the same place in `stones`.
+func _add_motif(id: String, rows: Array, keys: String, stones: Array, outline := "") -> void:
+	var img := Image.create((rows[0] as String).length() * 4, rows.size() * 4, false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		for x in (rows[y] as String).length():
+			var role := keys.find(rows[y][x])
+			if role >= 0:
+				img.fill_rect(Rect2i(x * 4, y * 4, 4, 4), ROLE_COLOURS[role])
+	var by_role := {}
+	for k in stones.size():
+		by_role[str(k + 1)] = stones[k]
+	MotifLibrary._cache[id] = img
+	Data.motifs[id] = {"id": id, "name": id, "kind": "picture", "file": "", "tier": 1, "tags": [], "stones": by_role,
+		"cost": 1.2, "aspect": float(img.get_width()) / img.get_height(), "min": 6, "max": 80, "outline": outline,
+		"lower": id, "a": id}
+
+
+## The words SALVE LVCRV, as on a real doorstep in Pompeii, in one line of the CAVE CANEM letters.
+func _add_salve_lucru() -> void:
+	var rows := ["", "", "", "", ""]
+	for c in "SALVE LVCRV":
+		for y in 5:
+			rows[y] += "...." if c == " " else GLYPHS[c][y] + ".."
+	for y in 5:
+		rows[y] = (rows[y] as String).left(-2)
+	_add_motif("salve_lucru", rows, "#", ["black_stone"])
+
+
+## Day 1: the grey of a new project, then the floor, a few tiles, the brush, the chalk food scraps and one sweep.
+func _shot_dev_unswept() -> void:
+	_dev_begin()
+	var d := FloorDesign.for_room("dining_room")
+	d.ground = "white_marble"
+	d.set_border("dentil")
+	for s in SCRAPS:
+		d.add(s[0], s[1], s[2], s[3], s[4], s[5])
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	var grey := ColorRect.new()
+	grey.color = EMPTY
+	grey.size = get_viewport().get_visible_rect().size
+	layer.add_child(grey)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var tw := view.tile_world()
+	view.chalk_visible = false
+	_bold_ring(screen)
+	# Close on the middle of the bare floor, so the first few tiles can be seen landing.
+	_aim(screen, Vector2(d.w, d.h) * 0.5, 24.0, 1200.0)
+	await _until("0:floor")
+	grey.visible = false
+	await _until("0:Tiles")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for k in 9:
+		var p := (Vector2(d.w, d.h) * 0.5 + Vector2(rng.randf_range(-7.0, 7.0), rng.randf_range(-5.0, 5.0))) * tw
+		view.brush(p, p, tw * 0.6)
+	await _until("0:brush", -0.3)
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 10.0, 1200.0, 0.6)
+	screen.brush_tiles = 2.5
+	var ring := PackedVector2Array([Vector2(3, 3), Vector2(d.w - 3, 3), Vector2(d.w - 3, d.h - 3), Vector2(3, d.h - 3), Vector2(3, 3.5)])
+	for k in ring.size():
+		ring[k] *= tw
+	await _brush_along(screen, ring, 2.7)
+	await _until("0:food")
+	view.chalk_visible = true
+	# The chalk is drawn faint for a player; here it is shown at full strength, and closer, so the scraps' outlines read.
+	view._chalk.modulate = Color(1.2, 1.2, 1.2, 2.0)
+	_aim(screen, Vector2(d.w, d.h) * 0.5, 54.0, 1200.0, 0.8)
+	await _until("0:sweep", -0.75)
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 10.0, 1200.0, 0.5)
+	await _until("0:sweep", -0.15)
+	screen.brush_tiles = 9.0
+	await _brush_along(screen, _zigzag(screen, Rect2(5, 5, d.w - 10, d.h - 10), screen.brush_radius()), 1.8)
+	view.lay_rest(0.4)
+	await _until("gap:0", 0.8)
+	_aim(screen, Vector2(d.w * 0.5, d.h * 0.45), 50.0, 1200.0, 1.4)
+
+
+## Day 2: a doorstep whose CAVE CANEM glows and is laid as the narrator says it, then its plain ground.
+func _shot_dev_cave() -> void:
+	_dev_begin()
+	var d := _doorstep(44, 26)
+	d.add("cave_canem", d.w * 0.5, d.h * 0.5, 34)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 8.0, 1170.0)
+	var st := Stones.index("black_stone")
+	await _until("0:words")
+	screen.select_stone(st)
+	await _until("0:kah-vay", -0.15)
+	screen.brush_tiles = 2.0
+	await _brush_along(screen, _sweep(view, st, Rect2(Vector2.ZERO, view.size_world()), screen.brush_radius()), 1.6, st)
+	screen.select_stone(-1)
+	await _until("0:Beware", 0.1)
+	view.lay_rest(1.0)
+
+
+## Day 2: the real doorstep's SALVE LVCRV laid left to right as the narrator reads it, then its ground on "profit".
+func _shot_dev_profit() -> void:
+	_dev_begin()
+	_add_salve_lucru()
+	var d := _doorstep(68, 13)
+	d.add("salve_lucru", d.w * 0.5, d.h * 0.5, 58)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var tw := view.tile_world()
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 4.0, 1170.0)
+	var st := Stones.index("black_stone")
+	await _until("0:It")
+	screen.select_stone(st)
+	await _until("0:sal-vay", -0.1)
+	screen.brush_tiles = 3.2
+	var y := d.h * 0.5 * tw
+	await _brush_along(screen, PackedVector2Array([Vector2(6 * tw, y), Vector2((d.w - 6) * tw, y)]), 1.3, st)
+	screen.select_stone(-1)
+	await _until("0:Hello", -0.05)
+	view.lay_rest(0.8)
+
+
+## Day 2: the baker's shop front with SALVE LVCRV three times over, laid at once.
+func _shot_dev_baker() -> void:
+	_dev_begin()
+	_add_salve_lucru()
+	var d := _doorstep(68, 29)
+	d.ground = "limestone"
+	d.set_border("dentil")
+	for k in 3:
+		d.add("salve_lucru", d.w * 0.5, 8.5 + k * 6.0, 54)
+	var screen: Node = await _dev_floor(d)
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 4.0, 1170.0)
+	await _until("1:The", 0.15)
+	screen.floor_view.lay_rest(1.2)
+
+
+## Day 3: a small Roman face in ordinary tiles, too coarse to make out, then the same face in half-size tiles.
+func _shot_dev_worms() -> void:
+	_dev_begin()
+	var rows := []
+	for half in FACE:
+		rows.append(half + (half as String).reverse())
+	_add_motif("roman_face", rows, "shkwrg", ["pink_marble", "brown_stone", "black_stone", "white_marble", "red_marble", "green_marble"], "black_stone")
+	var d := FloorDesign.for_room("study")
+	d.w = 36
+	d.h = 19
+	d.ground = "white_marble"
+	d.set_border("plain")
+	d.add("roman_face", 9, 9.5, 11)
+	var fine := d.add("roman_face", 27, 9.5, 11)
+	fine["fine"] = true
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var tw := view.tile_world()
+	# The ordinary face is down before the video starts.
+	view.brush(Vector2(9, 9.5) * tw, Vector2(9, 9.5) * tw, 8.5 * tw)
+	_aim(screen, Vector2(9, 9.5), 22.0, 1250.0)
+	await _until("0:half", -0.2)
+	_aim(screen, Vector2(27, 9.5), 22.0, 1250.0, 0.7)
+	await _until("0:size", -0.1)
+	screen.brush_tiles = 1.6
+	await _brush_along(screen, _zigzag(screen, Rect2(21, 3.5, 12, 12), screen.brush_radius()), 1.2)
+	await _until("0:Romans")
+	_aim(screen, Vector2(27, 9.0), 12.0, 1180.0, 3.5)
+	await _until("1:So", -0.4)
+	_aim(screen, Vector2(18, 9.5), d.w + 4.0, 1180.0, 1.0)
+	view.lay_rest(1.0)
+
+
+## Day 4: the dog in its basket, patted as the narrator mentions him and each time the edit comes back to him.
+func _shot_dev_good_boy() -> void:
+	_dev_begin()
+	Game.state["dog"] = {"breed": "hound", "coat": "golden", "name": "Rufus"}
+	Dev.args["hour"] = "11"
+	Nav.go("workshop")
+	await _screen_open("workshop")
+	await get_tree().process_frame
+	var workshop: Node = Nav.current
+	var bed: Control = workshop._layers["bed"]
+	# The room is drawn eight times its size with the basket below the captions, and the workshop's bar is hidden.
+	var frame := get_viewport().get_visible_rect().size
+	var at := bed.get_global_rect().get_center()
+	Nav.pictures_layer.transform = Transform2D(0.0, Vector2(8, 8), 0.0, (Vector2(frame.x * 0.5, 1290.0) - at * 8.0).round())
+	Nav.ui_layer.visible = false
+	# The wall behind the title and captions is pale, so the top of the frame is shaded for them to read.
+	var shade := CanvasLayer.new()
+	shade.layer = Nav.pictures_layer.layer + 1
+	var tint := GradientTexture2D.new()
+	tint.gradient = Gradient.new()
+	tint.gradient.set_color(0, Color(0.1, 0.07, 0.06, 0.6))
+	tint.gradient.set_color(1, Color(0.1, 0.07, 0.06, 0.0))
+	tint.gradient.add_point(0.7, Color(0.1, 0.07, 0.06, 0.4))
+	tint.fill_to = Vector2(0, 1)
+	var fade := TextureRect.new()
+	fade.texture = tint
+	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.size = Vector2(frame.x, frame.y * 0.55)
+	shade.add_child(fade)
+	add_child(shade)
+	_scale = 6.0
+	_pointer.scale = Vector2.ONE * _scale
+	_pointer.position = (frame * Vector2(0.85, 0.8)).round()
+	_pointer.visible = true
+	for word in ["0:dog", "0:Good", "1:So"]:
+		await _until(word, -0.75)
+		await _glide(_centre(bed) + Vector2(40, -40), 0.6)
+		await _wait(0.15)
+		_tap()
+		workshop._pet()
+		_glide(_pointer.position + Vector2(200, 150), 0.6)
+
+
+## Day 4: an old floor next door, its dirt scraped away with the trowel to show the dog mosaic under it.
+func _shot_dev_dig() -> void:
+	_dev_begin()
+	Dev.args.merge({"sample": "cave", "restore": "0.3", "no-hud": "", "auto-lay": "", "auto-lay-start": "99999"}, true)
+	Nav.go("floor", {})
+	await _hide_brush()
+	var screen: Node = Nav.current
+	var view: FloorView = screen.floor_view
+	var size := view.size_world() / view.tile_world()
+	_aim(screen, size * 0.5, size.x + 6.0, 1170.0)
+	screen.select_tool("trowel")
+	screen.brush_tiles = 4.0
+	await _until("0:digs")
+	await _drag_brush(screen, [_zigzag(screen, Rect2(Vector2.ZERO, size), screen.brush_radius())], 1.4)
+	view._finish_channel(2)
+
+
+## Day 5: the forum floor laid with the small brush as the view pulls back, then a huge brush sweeps the rest.
+func _shot_dev_forum() -> void:
+	_dev_begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var d := RandomDesign.make("forum", 4, rng)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var tw := view.tile_world()
+	_bold_ring(screen)
+	_aim(screen, Vector2(14, 12), 40.0, 1170.0)
+	screen.brush_tiles = 4.0
+	# The small brush works along the top rows until the big one takes over, and never gets far.
+	var rows := _zigzag(screen, Rect2(3, 3, 40, 24), screen.brush_radius())
+	_brush_along(screen, rows, _plan.cue("1:So") - 0.2 - _video_now())
+	await _until("0:forum")
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 10.0, 1170.0, 1.6)
+	await _until("1:So", -0.1)
+	var grow := create_tween()
+	grow.tween_property(screen, "brush_tiles", 45.0, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	screen._demo_prev = Vector2(0, d.h * 0.5) * tw
+	screen.cursor.visible = true
+	await _until("1:brush")
+	await _brush_along(screen, PackedVector2Array([Vector2(-20, 26) * tw, Vector2(d.w + 20, 26) * tw, Vector2(d.w + 20, 74) * tw, Vector2(-20, 74) * tw]), 1.0)
+	view.lay_rest(0.3)
 
 
 # The pointer ------------------------------------------------------------------
