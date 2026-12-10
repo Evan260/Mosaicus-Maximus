@@ -144,6 +144,7 @@ a bigger floor", "caption_at": 0.0},
 ## text and logo sit in overlay pixels, where in the music it starts, and optionally the end card's line.
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 44, "scroll_y": 158, "music_from": 0.0},
+	"website": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 44, "scroll_y": 158, "music_from": 0.0, "line": "Free to try at slowsundaygames.com", "line_size": 10},
 	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 23, "scroll_y": 137, "music_from": 53.148, "line": "Make Roman mosaics"},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 44, "scroll_y": 158, "music_from": 41.143, "line": "Make Roman mosaics"},
 	"one_stone": {"edit": SHORT, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 41.1},
@@ -254,7 +255,7 @@ func _build() -> void:
 	_scroll.texture = load("res://tools/trailer/scroll.png")
 	_scroll.position = Vector2(roundf((area.x - _scroll.texture.get_width()) / 2.0), float(_cut["scroll_y"]))
 	_overlay.add_child(_scroll)
-	_line = _label(_scroll.position + Vector2(0, SCROLL_TEXT_TOP), _scroll.texture.get_width(), SCROLL_TEXT_HEIGHT, 20)
+	_line = _label(_scroll.position + Vector2(0, SCROLL_TEXT_TOP), _scroll.texture.get_width(), SCROLL_TEXT_HEIGHT, int(_cut.get("line_size", 20)))
 	_line.text = String(_cut.get("line", "Wishlist now on Steam"))
 	_line.add_theme_color_override("font_color", INK)
 

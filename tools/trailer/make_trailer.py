@@ -9,7 +9,7 @@ Usage:
   python tools/trailer/make_trailer.py render 40    renders a preview from 40 seconds in, into recordings/content/
   Add --cut=NAME to any of these for one of the shorts, named in SHORTS below, whose shots are recorded in a tall
   1080x1920 frame, or --cut=play_store for the Google Play video, recorded at 1920x1080 with the phone's interface
-  (--phone), its touches shown as a fingertip.
+  (--phone), its touches shown as a fingertip, or --cut=website for the trailer with an end card for slowsundaygames.com.
 
 Finished videos go to their own folders in marketing/recordings/videos/, the shorts' in its ads/ folder, beside each
 one's title, description and thumbnail; the shot frames they are cut from are kept in marketing/recordings/content/, so a change to an edit renders
@@ -66,6 +66,8 @@ SHOTS = {
 CUTS = {
     "trailer": {"shots": ["dawn", "client", "design", "floor", "sea", "villa", "apse", "dig", "dog", "night", "endcard"],
                 "size": (1920, 1080), "dir": WORK / "trailer_shots", "out": VIDEOS / "steam_trailer" / "steam_trailer.avi"},
+    # The trailer again for slowsundaygames.com, whose end card sends people to the website instead of Steam.
+    "website": {"size": (1920, 1080), "dir": WORK / "trailer_shots", "out": VIDEOS / "website_trailer" / "website_trailer.avi"},
     # The Google Play listing's video shows the game as a phone gives it, and nothing a phone does not have.
     "play_store": {"shots": ["floor", "client", "design", "sea", "villa", "dig", "dog", "endcard"],
                    "size": (1920, 1080), "dir": WORK / "phone_shots", "flags": ["--phone"],
@@ -78,6 +80,7 @@ CUTS = {
                   "size": (1920, 888), "dir": WORK / "app_store_shots", "flags": ["--phone"],
                   "out": VIDEOS / "app_store_preview" / "app_store_preview.png"},
 }
+CUTS["website"]["shots"] = CUTS["trailer"]["shots"]
 # The shorts are all recorded in the tall frame and share their shots.
 SHORTS = {
     "one_stone": ("one_stone_at_a_time", ["floor", "dig", "endcard"]),
