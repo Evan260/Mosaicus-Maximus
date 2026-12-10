@@ -148,12 +148,19 @@ func _gameplay() -> void:
 		Ui.setting(_page, tr("Your dog"), tr("Change"), func() -> void:
 			queue_free()
 			DogPanel.open(get_parent()), WIDTH)
-	# A new phone, or the game installed again, learns of the purchase from the store.
+	# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 	if FullGame.locked():
-		Ui.setting(_page, tr("Already bought the full game?"), tr("Restore purchase"), FullGame.restore, WIDTH)
+		Ui.setting(_page, tr("Already bought the full game?"), tr("Restore purchase"), _restore, WIDTH)
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Nav.phone:
 		Ui.setting(_page, tr("Privacy policy"), tr("Open"), func() -> void: open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)
+
+
+func _restore() -> void:
+	if FullGame.website():
+		RestoreBox.open(get_parent())
+	else:
+		FullGame.restore()
 
 
 ## Each key in a chip, with the controller button that does the same beside it while a controller is plugged in.

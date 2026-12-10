@@ -45,6 +45,9 @@ func enter(_args: Dictionary) -> void:
 			open_settings()
 		"more-games":
 			MoreGamesPanel.open(Nav.ui)
+		"restore":
+			if FullGame.website():
+				RestoreBox.open(Nav.ui)
 		"delete":
 			var kept := Saves.slots()
 			if not kept[0].is_empty():

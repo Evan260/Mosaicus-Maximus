@@ -35,6 +35,9 @@ func _ready() -> void:
 	if args.has("drag"):
 		var d: PackedStringArray = args["drag"].split(",")
 		get_tree().create_timer(float(args.get("drag-at", "1.5"))).timeout.connect(_drag.bind(Vector2(float(d[0]), float(d[1])), Vector2(float(d[2]), float(d[3]))))
+	# --type=TEXT types into the focused field at --type-at seconds, each | pressing Enter and waiting --type-gap seconds.
+	if args.has("type"):
+		get_tree().create_timer(float(args.get("type-at", "2.0"))).timeout.connect(_type.bind(args["type"]))
 	# --resize-at=SECONDS changes the window's size once, as dragging or maximising it would.
 	if args.has("resize-at"):
 		get_tree().create_timer(float(args["resize-at"])).timeout.connect(func() -> void:
@@ -130,6 +133,26 @@ func _point(ui_at: Vector2, click: bool) -> void:
 			b.position = at
 			b.global_position = at
 			Input.parse_input_event(b)
+
+
+func _type(text: String) -> void:
+	var parts := text.split("|")
+	for i in parts.size():
+		for c in parts[i]:
+			_key(KEY_NONE, c.unicode_at(0))
+		if i < parts.size() - 1:
+			_key(KEY_ENTER, 0)
+			await get_tree().create_timer(float(args.get("type-gap", "1.5"))).timeout
+
+
+func _key(code: Key, unicode: int) -> void:
+	for pressed in [true, false]:
+		var k := InputEventKey.new()
+		k.keycode = code
+		k.physical_keycode = code
+		k.unicode = unicode
+		k.pressed = pressed
+		Input.parse_input_event(k)
 
 
 ## A job of one kind for checking a screen alone: commission, copy, contest or restoration.

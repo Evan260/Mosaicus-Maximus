@@ -1,7 +1,8 @@
 class_name StoreCard
 extends PanelContainer
 ## What the store said about the full game, over whichever screen is open: thanks once it is bought, and a short line
-## when it is found again, waits for its payment, does not go through or the store cannot be reached.
+## when it is found again, waits for its payment, does not go through or the store cannot be reached, and on the website
+## when a restore code is wrong or the email never bought the game.
 
 const WIDTH := 250.0
 ## The line for each of FullGame's results but a purchase, which gets the thank-you; closing the store's sheet says nothing.
@@ -11,6 +12,9 @@ const LINES := {
 	"error": "The purchase did not go through. Please try again later.",
 	"unavailable": "The store cannot be reached right now. Please try again later.",
 	"not_found": "No purchase of the full game was found for this account.",
+	"busy": "That was a lot of tries in a short time. Please wait a few minutes and try again.",
+	"wrong_code": "That code isn't right, or it has run out. Please check it, or send a new one.",
+	"not_bought": "That email address hasn't bought the full game. Please use the address you paid with.",
 }
 
 

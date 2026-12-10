@@ -1,7 +1,7 @@
 class_name DemoEnd
 extends PanelContainer
 ## The demo's end card, shown once when the workshop's reputation reaches the first chapter past the demo: thanks, a
-## look at what the full game brings next, and a button to wishlist it on Steam, or on a phone to buy it. Carry on plays on.
+## look at what the full game brings next, and a button to wishlist it on Steam, or to buy it where it is sold. Carry on plays on.
 
 ## Pictures from the full game's chapters, in their own stones, as a glimpse of what comes next.
 const TEASE := ["lion", "octopus", "peacock", "medusa"]
@@ -65,18 +65,26 @@ static func full_game_button(parent: Node) -> Button:
 	return unlock_button(parent) if FullGame.sold_here() else wishlist_button(parent)
 
 
-## A phone's button that buys the full game, or nothing once it is owned or where nothing is for sale.
+## A phone's or the website build's button that buys the full game, or nothing once it is owned or where nothing is for sale.
 static func unlock_button(parent: Node) -> Button:
 	if not FullGame.locked():
 		return null
 	var b := Ui.button(parent, unlock_text(), FullGame.buy, "star", true)
 	b.name = "UnlockButton"
-	b.disabled = FullGame.buying()
+	b.disabled = waits()
 	return b
+
+
+## Whether the unlock waits for the store, which a click cannot hurry; the website's waits for a page in the browser,
+## which a click opens again.
+static func waits() -> bool:
+	return FullGame.buying() and not FullGame.website()
 
 
 ## The unlock's words, with the store's own price once it has said it.
 static func unlock_text() -> String:
+	if FullGame.buying() and FullGame.website():
+		return TranslationServer.translate("Finishing the payment in your browser...")
 	if FullGame.buying():
 		return TranslationServer.translate("Buying...")
 	if FullGame.price() == "":
@@ -90,7 +98,7 @@ func _on_store_changed() -> void:
 		_carry_on.call()
 	elif is_instance_valid(_unlock):
 		Ui.relabel(_unlock, unlock_text())
-		_unlock.disabled = FullGame.buying()
+		_unlock.disabled = waits()
 
 
 ## Opens the full game's store page: in the Steam client when it is running, else in the browser.
