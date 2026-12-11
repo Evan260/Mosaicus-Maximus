@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Installs the pinned Godot for Linux from the official GitHub release, checking each download against its checksum:
 #   bash .github/scripts/install_godot.sh editor      the headless-capable editor, as ~/godot/godot
-#   bash .github/scripts/install_godot.sh templates   the Linux, macOS and iOS export templates this game exports with
-# The Windows export uses the trimmed template in the repository, so no stock Windows template is installed.
+#   bash .github/scripts/install_godot.sh templates   the Linux, Windows, macOS and iOS export templates this game exports with
+# The Steam Windows export uses the trimmed template in the repository. The website edition uses the stock one, as it needs
+# the HTTPS and zip modules that the trimmed template leaves out for its store and its updates.
 set -euo pipefail
 
 VERSION=4.7.2
@@ -37,7 +38,7 @@ case "${1:-}" in
     rm -rf "$TEMPLATE_DIR"
     mkdir -p "$TEMPLATE_DIR"
     unzip -q -j "$DOWNLOADS/Godot_v$VERSION-stable_export_templates.tpz" -d "$TEMPLATE_DIR" \
-      templates/version.txt templates/icudt_godot.dat templates/linux_release.x86_64 templates/macos.zip templates/ios.zip
+      templates/version.txt templates/icudt_godot.dat templates/linux_release.x86_64 templates/windows_release_x86_64.exe templates/macos.zip templates/ios.zip
     rm -f "$DOWNLOADS/Godot_v$VERSION-stable_export_templates.tpz"
     ls -l "$TEMPLATE_DIR"
     ;;
