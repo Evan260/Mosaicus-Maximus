@@ -2,7 +2,8 @@ class_name StoreCard
 extends PanelContainer
 ## What the store said about the full game, over whichever screen is open: thanks once it is bought, and a short line
 ## when it is found again, waits for its payment, does not go through or the store cannot be reached, and on the website
-## when a restore code is wrong or the email never bought the game.
+## when a restore code is wrong or the email never bought the game. The website's copy also says here when an update
+## could not be installed at once.
 
 const WIDTH := 250.0
 ## The line for each of FullGame's results but a purchase, which gets the thank-you; closing the store's sheet says nothing.
@@ -27,7 +28,8 @@ static func answer(result: String) -> void:
 	open(result)
 
 
-static func open(result: String) -> StoreCard:
+## Shows the card for one of FullGame's results, or with `words` given, those words, already in the player's language.
+static func open(result: String, words: String = "") -> StoreCard:
 	var card := StoreCard.new()
 	card.theme_type_variation = "PagePanel"
 	Nav.ui.add_child(card)
@@ -43,7 +45,7 @@ static func open(result: String) -> StoreCard:
 		Ui.button(col, "Lovely", card.queue_free, "tick", true).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		Audio.glissando()
 	else:
-		var line := Ui.label(col, LINES[result], "", width)
+		var line := Ui.label(col, words if words != "" else LINES[result], "", width)
 		line.add_theme_font_size_override("font_size", UiTheme.text_size() * big)
 		Ui.button(col, "Got it", card.queue_free, "tick", true).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		Audio.play("page_turn", -6.0)

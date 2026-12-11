@@ -84,6 +84,7 @@ func enter(_args: Dictionary) -> void:
 	_edges = EdgeFade.make()
 	_pictures.add_child(_edges)
 	_build_bar()
+	UpdateCard.add(_root, _update_card_at)
 	_tip = Ui.panel(_root, "TipPanel")
 	_tip_label = Ui.label(_tip, "", "LightLabel")
 	_tip.visible = false
@@ -150,6 +151,11 @@ func enter(_args: Dictionary) -> void:
 
 func open_settings() -> void:
 	_show_panel(SettingsPanel.open(_root, true))
+
+
+## The update's card sits under the top bar at the left, clear of the achievements that slide in at the right.
+func _update_card_at(_card_size: Vector2) -> Vector2:
+	return Vector2(4, (_bar.get_rect().end.y if _bar.visible else 0.0) + 4)
 
 
 func _layout() -> void:

@@ -126,8 +126,18 @@ func _show_menu() -> void:
 		var demo := Ui.label(col, "Demo", "Heading")
 		demo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		demo.add_theme_color_override("font_color", UiTheme.RED)
-	Ui.label(col, "A town of floors, waiting to be laid", "MutedLabel").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Ui.label(col, "The Bay of Naples, AD 72", "MutedLabel").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var lines: Array[Label] = [Ui.label(col, "A town of floors, waiting to be laid", "MutedLabel")]
+	lines.append(Ui.label(col, "The Bay of Naples, AD 72", "MutedLabel"))
+	for line in lines:
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# A new version takes the place of the two lines under the name, so the menu still fits the largest interface.
+	var card := UpdateCard.add(col)
+	col.move_child(card, lines[0].get_index())
+	var show_lines := func() -> void:
+		for line in lines:
+			line.visible = not card.visible
+	card.visibility_changed.connect(show_lines)
+	show_lines.call()
 	var info := Saves.slots()
 	for n in range(1, Saves.SLOTS + 1):
 		var s: Dictionary = info[n - 1]
@@ -294,6 +304,7 @@ func _show_new() -> void:
 ## Quitting here does what closing the window does, so the window's size and the settings are kept.
 func quit_game() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	Audio.quit()
 
 
 ## Escape steps back from a new workshop or a deletion to the menu, and never quits from the title.

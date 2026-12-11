@@ -23,6 +23,7 @@ general/ios/session_category=3
 
 [autoload]
 
+Updater="*res://scripts/autoload/updater.gd"
 Dev="*res://scripts/autoload/dev.gd"
 Data="*res://scripts/autoload/data.gd"
 Audio="*res://scripts/autoload/audio.gd"

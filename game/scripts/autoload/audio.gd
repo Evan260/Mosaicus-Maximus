@@ -82,6 +82,8 @@ func _ready() -> void:
 			AudioServer.set_bus_name(b, bus_name)
 			AudioServer.set_bus_send(b, "Master")
 	get_tree().auto_accept_quit = false
+	# Only the window's own close quits here, after every node has saved on the close notification, which an update's restart sends alone.
+	get_tree().root.close_requested.connect(quit)
 	_music = AudioStreamPlayer.new()
 	_music.bus = "Music"
 	_music.finished.connect(func() -> void: _music_wait = _rng.randf_range(MUSIC_GAP.x, MUSIC_GAP.y))
@@ -92,11 +94,6 @@ func _ready() -> void:
 		add_child(p)
 		_players.append(p)
 		_melody.append(false)
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		quit()
 
 
 ## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit.

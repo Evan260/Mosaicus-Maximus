@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## The game's first frames repeat the loading screen where Godot drew it, then fade once the title's floor is out, so
-## the start never shows the empty window while that floor is set out.
+## the start never shows the empty window while that floor is set out. Any other screen, such as the one an update's
+## restart opens, has no such wait, so the picture fades as soon as that screen is up.
 
 const PICTURE := preload("res://assets/loading_screen.png")
 const FADE := 0.5
@@ -39,7 +40,7 @@ func _process(delta: float) -> void:
 	_waited += delta
 	if _fading:
 		return
-	if _waited >= LONGEST or Nav.world.get_children().any(func(c): return c is FloorView):
+	if _waited >= LONGEST or Nav.world.get_children().any(func(c): return c is FloorView) or not Nav.current_name in ["", "title"]:
 		_fading = true
 		var fade := create_tween()
 		fade.tween_property(_cover, "modulate:a", 0.0, FADE)

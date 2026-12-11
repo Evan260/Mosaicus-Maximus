@@ -1,6 +1,7 @@
 extends Node
 ## The floor at the client's house: pick a stone and sweep it into the places it goes, then one wipe grouts and polishes.
-## Opened with {design: FloorDesign, job: Dictionary}, or with nothing (or --sample=NAME) to lay a sample floor.
+## Opened with {design: FloorDesign, job: Dictionary}, or with nothing (or --sample=NAME) to lay a sample floor; a
+## `view` from where() puts the camera, the brush and the tray back as an update's restart found them.
 
 const TILE_PX := Composer.TILE_PX
 const ZOOM_MIN := 0.2
@@ -47,10 +48,13 @@ var _touch_msec := 0
 var _touch_from := Vector2.ZERO
 ## Where the laying finger is on the screen, for the brush's ring, or INF with no finger down.
 var _finger_at := Vector2.INF
+## The camera, brush and tray to put back once the floor is set out, from where().
+var _view := {}
 
 
 func enter(args: Dictionary) -> void:
 	job = args.get("job", {})
+	_view = args.get("view", {})
 	design = args.get("design", null)
 	if design == null and job.has("design"):
 		design = FloorDesign.from_dict(job["design"])
@@ -115,6 +119,7 @@ func _ready_floor() -> void:
 	_hud.setup(self)
 	Nav.ui.add_child(_hud)
 	_resume()
+	_put_view()
 	_hud.visible = not Dev.has("no-hud")
 	_started_msec = Time.get_ticks_msec()
 	_time = 0.0
@@ -264,9 +269,14 @@ func go_back() -> bool:
 	return true
 
 
+## Whether this floor is the job on the table, which every save keeps as far as it has got; a free design is not kept.
+func saved() -> bool:
+	return not job.is_empty() and not job.get("free", false) and is_same(job, Game.state["active_job"])
+
+
 ## Keeps the floor as far as it has got in the job, so it is waiting as it was after a save, a close or a crash.
 func before_save() -> void:
-	if floor_view == null or job.is_empty() or job.get("free", false) or not is_same(job, Game.state["active_job"]):
+	if floor_view == null or not saved():
 		return
 	var progress := floor_view.snapshot()
 	progress["design"] = _design_key()
@@ -283,6 +293,32 @@ func _resume() -> void:
 
 func _design_key() -> String:
 	return str(JSON.stringify(design.to_dict()).hash())
+
+
+## The camera, the brush and what is picked in the tray, which an update's restart puts back; empty on a floor no save keeps.
+func where() -> Dictionary:
+	if floor_view == null or not saved():
+		return {}
+	return {"x": cam.position.x, "y": cam.position.y, "zoom": cam.zoom.x, "stone": stone, "tool": tool, "repair": floor_view.repair_stone,
+		"brush": brush_tiles, "mend": mend_tiles, "chalk": floor_view.chalk_visible}
+
+
+func _put_view() -> void:
+	if _view.is_empty():
+		return
+	cam.position = Vector2(float(_view.get("x", cam.position.x)), float(_view.get("y", cam.position.y)))
+	cam.zoom = Vector2.ONE * clampf(float(_view.get("zoom", cam.zoom.x)), ZOOM_MIN, ZOOM_MAX)
+	brush_tiles = float(_view.get("brush", brush_tiles))
+	mend_tiles = float(_view.get("mend", mend_tiles))
+	floor_view.chalk_visible = bool(_view.get("chalk", true))
+	var st := int(_view.get("stone", -1))
+	if floor_view.phase == FloorView.Phase.LAY and st >= 0 and floor_view.stone_unplaced(st) > 0:
+		select_stone(st)
+	var picked := str(_view.get("tool", ""))
+	if picked == "stone" and floor_view.phase == FloorView.Phase.REPAIR:
+		select_repair_stone(int(_view.get("repair", -1)))
+	elif picked != "":
+		select_tool(picked)
 
 
 ## Leaving a floor half done keeps the job, the stone already paid for and the tiles laid, for later.

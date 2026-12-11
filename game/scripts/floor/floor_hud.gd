@@ -25,6 +25,10 @@ var _digits: Array[Label] = []
 func setup(s: Node) -> void:
 	screen = s
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Only a job's floor is saved as far as it has got, so only there can an update's restart open it again as it was;
+	# --update-card shows the card on a sample floor too, for screenshots.
+	if screen.saved() or Dev.has("update-card"):
+		UpdateCard.add(self, _update_card_at)
 	_top = PanelContainer.new()
 	_top.theme_type_variation = "PagePanel"
 	add_child(_top)
@@ -254,6 +258,15 @@ func _place() -> void:
 	_tools.position = Vector2(s.x - _tools.size.x - 6, floorf((s.y - _tools.size.y) * 0.5))
 	_hint.reset_size()
 	_hint.position = Vector2(floorf((s.x - _hint.size.x) * 0.5), _top.position.y + _top.size.y + 3)
+
+
+## The update's card sits in the bottom left corner, clear of the hint under the top panel and the guide's note, and
+## just above the tray when the tray reaches that far.
+func _update_card_at(card_size: Vector2) -> Vector2:
+	var bottom := size.y
+	if _tray_panel.visible and _tray_panel.position.x < card_size.x + 8.0:
+		bottom -= _tray_panel.size.y + 4.0
+	return Vector2(4, bottom - card_size.y - 4)
 
 
 func _icon_button(icon_name: String, tip: String, action: Callable) -> Button:
