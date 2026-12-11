@@ -536,6 +536,7 @@ func _show_next_event() -> void:
 		return
 	if pending.is_empty():
 		_guide.call_deferred()
+		_ask_review.call_deferred()
 		return
 	var e: Dictionary = pending[0]
 	if e.get("kind", "") == "demo_end":
@@ -598,6 +599,17 @@ func _show_demo_end(e: Dictionary) -> void:
 	_popup = DemoEnd.open(_root, carry_on)
 	card.append(_popup)
 	_layout.call_deferred()
+
+
+## Asks for a rating once the letters are read and nothing is open, so the card never lands on a letter, the demo's end card or a note.
+func _ask_review() -> void:
+	if is_instance_valid(_popup) or _panel_open() or Nav.window_open() or Guide.active() or not (Game.state.get("pending_events", []) as Array).is_empty():
+		return
+	if not Awards.may_send():
+		return
+	var moment := Story.review_moment(Game.state)
+	if moment != "":
+		PhoneReview.ask(moment)
 
 
 ## The guide's note for the workshop: find a client, carry on with the job on the table, and after the first floor, end the day.

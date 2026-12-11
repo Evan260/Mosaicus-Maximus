@@ -232,6 +232,16 @@ static func check_chapters(state: Dictionary) -> Array:
 	return events
 
 
+## The happy moment the workshop is in, for Google Play's rating card: chapter 2's opening once the early floors are
+## done, then the tenth floor. Both come before the demo's end, so a free player reaches them too.
+static func review_moment(state: Dictionary) -> String:
+	if (state.get("floors", []) as Array).size() >= 10:
+		return "floors_10"
+	if int(state.get("chapter", 1)) >= 2:
+		return "chapter_2"
+	return ""
+
+
 ## What opening chapter n adds to the workshop, one line for each kind of thing, in the player's language.
 static func chapter_unlocks(n: int) -> Array:
 	var lines := []
