@@ -140,7 +140,8 @@ func test_a_checkout_left_unpaid_for_30_minutes_is_given_up() -> void:
 	_clock += 60.0
 	web.poll()
 	check(not _full().buying() and _full().locked() and _heard == ["cancelled"], "after 30 the purchase counts as cancelled (%s)" % str(_heard))
-	check(_shown(Nav.ui, "StoreCard") == null, "which says nothing, as closing a store's sheet does")
+	check(_cards_saying("The payment wasn't finished, so the full game is still locked. If you did pay, it unlocks the next time you start the game.") == 1, "which says the game is still locked")
+	Nav.close_top()
 	var holder := Control.new()
 	var b := DemoEnd.unlock_button(holder)
 	check(b.text == tr("Unlock the full game") and not b.disabled, "and the button is back (%s)" % b.text)
