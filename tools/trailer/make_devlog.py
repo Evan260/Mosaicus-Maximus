@@ -29,7 +29,7 @@ VOICE_LUFS = -22.0
 SIZE = (1080, 1920)
 SHOTS = trailer.WORK / "devlog_shots"
 DEV_LOGS = trailer.VIDEOS / "dev_logs"
-GAME_LINE = "Mosaicus Maximus is a cozy Roman mosaic game coming to Steam."
+GAME_LINE = "Mosaicus Maximus is a cozy Roman mosaic game, out now and free to try at slowsundaygames.com."
 EPISODES = {
     "day_1": {
         "folder": "dev_day_1",

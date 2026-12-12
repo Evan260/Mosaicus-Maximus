@@ -24,6 +24,8 @@ const END_DIM := 0.5
 const POP_Y := 168.0
 const LOGO_Y := 118.0
 const SCROLL_Y := 226.0
+## The address sits on the end card as well, since most viewers never open the description.
+const WEB_LINE := "Free to try at slowsundaygames.com"
 
 var _plan: DevlogPlan
 var _ep: Dictionary
@@ -51,6 +53,7 @@ var _caption: RichTextLabel
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
+var _web: Label
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 
@@ -186,6 +189,8 @@ func _build() -> void:
 	_line.add_theme_font_override("font", UiTheme.body_font())
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
+	_web = _label(WEB_LINE, 10, Vector2(0, SCROLL_Y + _scroll.texture.get_height()), area.x)
+	_web.add_theme_font_override("font", UiTheme.body_font())
 
 
 ## Cream letters outlined in ink, in the game's blocky heading font.
@@ -424,6 +429,7 @@ func _draw_overlay(t: float) -> void:
 	_logo.visible = ending
 	_scroll.visible = ending
 	_line.visible = ending
+	_web.visible = ending
 	var local := t - end_at
 	_shade.color.a = clampf(local / 0.6, 0.0, 1.0) * END_DIM if ending else 0.0
 	if ending:
@@ -432,6 +438,7 @@ func _draw_overlay(t: float) -> void:
 		var s := clampf((local - 0.5) / 0.5, 0.0, 1.0)
 		_scroll.modulate.a = s
 		_line.modulate.a = s
+		_web.modulate.a = s
 
 
 func _draw_pop(p: Dictionary, t: float) -> void:
