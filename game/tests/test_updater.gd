@@ -36,6 +36,13 @@ func test_versions() -> void:
 	check(U.platform_key("Android") == "", "phones never update themselves")
 
 
+func test_installer_setup_steps() -> void:
+	check(U.setup_step(PackedStringArray(["--veloapp-install", "1.0.1"])), "the installer's step after installing")
+	check(U.setup_step(PackedStringArray(["--veloapp-uninstall", "1.0.1"])), "the installer's step before removing")
+	check(not U.setup_step(PackedStringArray()), "a normal start")
+	check(not U.setup_step(PackedStringArray(["--no-update"])), "a start with other arguments")
+
+
 func test_signed_version_file() -> void:
 	var crypto := Crypto.new()
 	var key := crypto.generate_rsa(2048)
