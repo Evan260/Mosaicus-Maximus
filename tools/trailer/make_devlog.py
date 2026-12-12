@@ -30,6 +30,7 @@ SIZE = (1080, 1920)
 SHOTS = trailer.WORK / "devlog_shots"
 DEV_LOGS = trailer.VIDEOS / "dev_logs"
 GAME_LINE = "Mosaicus Maximus is a cozy Roman mosaic game, out now and free to try at slowsundaygames.com."
+LINK = "https://slowsundaygames.com/mosaicus-maximus/"
 EPISODES = {
     "day_1": {
         "folder": "dev_day_1",
@@ -222,7 +223,7 @@ def main():
         folder = DEV_LOGS / episode["folder"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
-        (folder / "description.txt").write_text(episode["description"] + "\n", encoding="utf-8")
+        (folder / "description.txt").write_text(episode["description"] + "\n\n" + LINK + "\n", encoding="utf-8")
         for music in (True, False):
             mp4 = render(name, episode, voice_dir, music)
             if music:
