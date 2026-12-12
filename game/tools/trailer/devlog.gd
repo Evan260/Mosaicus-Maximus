@@ -25,7 +25,9 @@ const POP_Y := 168.0
 const LOGO_Y := 118.0
 const SCROLL_Y := 226.0
 ## The address sits on the end card as well, since most viewers never open the description.
-const WEB_LINE := "Free to try at slowsundaygames.com"
+const WEB_LINES := ["Free to try at", "slowsundaygames.com"]
+## The thin brown rule inside the scroll's edge, which the address's plate repeats.
+const RULE := Color8(170, 120, 76)
 
 var _plan: DevlogPlan
 var _ep: Dictionary
@@ -53,7 +55,7 @@ var _caption: RichTextLabel
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
-var _web: Label
+var _web: Control
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 
@@ -189,8 +191,7 @@ func _build() -> void:
 	_line.add_theme_font_override("font", UiTheme.body_font())
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
-	_web = _label(WEB_LINE, 10, Vector2(0, SCROLL_Y + _scroll.texture.get_height()), area.x)
-	_web.add_theme_font_override("font", UiTheme.body_font())
+	_web = _plate(WEB_LINES, SCROLL_Y + _scroll.texture.get_height() + 4.0)
 
 
 ## Cream letters outlined in ink, in the game's blocky heading font.
@@ -208,6 +209,32 @@ func _label(text: String, size: int, at: Vector2, width: float, height := 0.0, p
 	l.size = Vector2(width, height if height > 0.0 else size + 8)
 	(parent if parent else _overlay).add_child(l)
 	return l
+
+
+## Cream lines on an ink plate edged like the scroll, centred across the frame below a given height.
+func _plate(lines: Array, top: float) -> Control:
+	# The lines are as big as the follow line, the smallest size the body font stays crisp at that still reads on a phone.
+	var size := 20
+	var width := 0.0
+	for text in lines:
+		width = maxf(width, UiTheme.body_font().get_string_size(String(text), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x)
+	var plate := Control.new()
+	plate.size = Vector2(width + 24.0, 18.0 + lines.size() * 26.0)
+	plate.position = Vector2(roundf((SIZE.x / PIXEL - plate.size.x) / 2.0), top)
+	plate.draw.connect(func() -> void:
+		var edge := Rect2(Vector2.ZERO, plate.size)
+		plate.draw_rect(Rect2(Vector2(0, plate.size.y), Vector2(plate.size.x, 1)), Color8(40, 24, 18, 90))
+		plate.draw_rect(Rect2(Vector2(0, plate.size.y + 1), Vector2(plate.size.x, 1)), Color8(40, 24, 18, 40))
+		plate.draw_rect(edge, INK.darkened(0.2))
+		plate.draw_rect(edge.grow(-1), INK)
+		plate.draw_rect(edge.grow(-4), RULE)
+		plate.draw_rect(edge.grow(-5), INK))
+	_overlay.add_child(plate)
+	for i in lines.size():
+		var l := _label(String(lines[i]), size, Vector2(0, 7.0 + i * 26.0), plate.size.x, 28, plate)
+		l.add_theme_font_override("font", UiTheme.body_font())
+		l.add_theme_constant_override("outline_size", 0)
+	return plate
 
 
 ## Ink letters with no outline, for words printed on a card.
