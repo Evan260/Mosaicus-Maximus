@@ -6,8 +6,8 @@
   builds/linux/     Mosaicus Maximus.x86_64 and the GodotSteam libraries
 With --demo it builds the free demo instead, from the demo presets, into builds/windows-demo/, builds/macos-demo/ and
 builds/linux-demo/, without the launcher. With --website it builds the copy sold on slowsundaygames.com, which plays
-as the demo until it is bought there, from the website presets, into builds/windows-website/, builds/macos-website/ and
-builds/linux-website/, without the launcher; its Windows build uses Godot's own engine, since the trimmed one has no TLS for the store's HTTPS.
+as the demo until it is bought there, from the website presets, into builds/website/windows/, builds/website/macos/ and
+builds/website/linux/, without the launcher; its Windows build uses Godot's own engine, since the trimmed one has no TLS for the store's HTTPS.
 
 Usage:
   python tools/export.py                      every platform
@@ -15,7 +15,7 @@ Usage:
   python tools/export.py --demo               the demo for every platform
   python tools/export.py --website            the website's copy for Windows, macOS and Linux
   python tools/export.py macos --mac-share    the Mac build straight into ~/MacShare/Mosaicus Maximus for testing on a Mac
-  python tools/export.py --out DIR            into DIR/<platform> (or -demo, -website) instead of builds/
+  python tools/export.py --out DIR            into DIR/<platform> (DIR/<platform>-demo, DIR/website/<platform>) instead of builds/
 GODOT may name the Godot console exe; the WinGet install is used otherwise.
 """
 import argparse
@@ -95,9 +95,10 @@ def main():
     if unknown:
         parser.error(f"unknown platform {', '.join(unknown)}; choose from {', '.join(presets)}")
     godot("--import")
-    suffix = "-demo" if args.demo else "-website" if args.website else ""
+    suffix = "-demo" if args.demo else ""
+    out = args.out.resolve() / ("website" if args.website else "")
     for platform in args.platforms or presets:
-        folder = args.out.resolve() / f"{platform}{suffix}"
+        folder = out / f"{platform}{suffix}"
         if platform == "macos" and args.mac_share:
             folder = MAC_SHARE.with_name(f"{GAME} Demo") if args.demo else MAC_SHARE.with_name(f"{GAME} Website") if args.website else MAC_SHARE
         export(platform, folder, args.demo, args.website)
