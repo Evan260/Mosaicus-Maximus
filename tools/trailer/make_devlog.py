@@ -8,8 +8,8 @@ Usage:
   python tools/trailer/make_devlog.py day_1 shots    records the shots again
   python tools/trailer/make_devlog.py day_1 render   renders from the voice and shots already made
 
-The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders twice into its own folder in
-marketing/recordings/videos/dev_logs/: with the game's music, and with no music for posting under a trending sound.
+The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders into its own folder in
+marketing/recordings/videos/dev_logs/, with the game's music.
 """
 import base64
 import json
@@ -224,10 +224,8 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
         (folder / "description.txt").write_text(episode["description"] + "\n\n" + LINK + "\n", encoding="utf-8")
-        for music in (True, False):
-            mp4 = render(name, episode, voice_dir, music)
-            if music:
-                cover(mp4, folder, voice_dir)
+        mp4 = render(name, episode, voice_dir, True)
+        cover(mp4, folder, voice_dir)
 
 
 if __name__ == "__main__":
