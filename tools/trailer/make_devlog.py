@@ -48,7 +48,7 @@ EPISODES = {
                        "unswept floor, and one is in the Vatican Museums. " + GAME_LINE + " Follow for day 2.",
     },
     "day_2": {
-        "folder": "dev_hello_profit",
+        "folder": "dev_day_2",
         # The Latin is spelled as it sounds, so the narrator says it right; the captions spell it the Roman way.
         "takes": [
             "Day 2 of making a Roman mosaic game. Today I added words. So your doorstep can say kah-vay kah-nem. "
@@ -61,7 +61,7 @@ EPISODES = {
                        + GAME_LINE + " Follow for day 3.",
     },
     "day_3": {
-        "folder": "dev_worm_work",
+        "folder": "dev_day_3",
         "takes": [
             "Day 3 of making a Roman mosaic game. Today I made the tiles half the size, so you can do faces. Romans "
             "had a name for their finest mosaics. Opus vermiculatum. Sounds fancy. It means worm work.",
@@ -73,7 +73,7 @@ EPISODES = {
                        "Latin for little worm. " + GAME_LINE + " Follow for day 4.",
     },
     "day_4": {
-        "folder": "dev_good_boy",
+        "folder": "dev_day_4",
         "takes": [
             "Day 4 of making a Roman mosaic game. Today I added a dog who finds old floors. He digs next door, and "
             "finds a mosaic. Good boy. In real life, workers dug a canal right under Pompeii, and nobody realised "
@@ -86,7 +86,7 @@ EPISODES = {
                        "in 1748. " + GAME_LINE + " Follow for day 5.",
     },
     "day_5": {
-        "folder": "dev_bigger_brush",
+        "folder": "dev_day_5",
         "takes": [
             "Day 5 of making a Roman mosaic game. Today I added the forum. The biggest floor in the game. Almost "
             "eighteen thousand stones. Then I read about a floor in Pompeii with over a million. In someone's house.",
