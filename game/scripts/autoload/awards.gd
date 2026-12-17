@@ -146,14 +146,14 @@ func reach_saved(stats: PlayStats) -> void:
 	if not Saves.enabled:
 		return
 	for n in range(1, Saves.SLOTS + 1):
-		for m in PlayStats.milestones_of(Saves.saved(n), PlayStats.channel()):
+		for m in PlayStats.milestones_of(Saves.saved(n), stats.channel()):
 			stats.reach(m)
 
 
 ## Hands play stats the milestones of the workshop being played, if it is a real one, and the website's purchase.
 func track_play(stats: PlayStats) -> void:
 	if may_send():
-		for m in PlayStats.milestones_of(Game.state, PlayStats.channel()):
+		for m in PlayStats.milestones_of(Game.state, stats.channel()):
 			stats.reach(m)
 	if FullGame.website() and FullGame.owned():
 		stats.reach("bought")

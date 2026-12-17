@@ -29,6 +29,10 @@ var send: Callable = _post
 var allowed := func() -> bool: return Settings.play_stats
 ## Microseconds from some fixed moment; the tests move it on by hand.
 var ticks := func() -> int: return Time.get_ticks_usec()
+## The export features the channel is read from; the tests give their own.
+var features := func() -> Array: return ["web_store", "demo"].filter(func(f: String) -> bool: return OS.has_feature(f))
+## Whether the itch.io download's itch.txt lies beside the game; the tests replace it.
+var itch_marked := func() -> bool: return itch_marker_here()
 
 var _seconds := 0.0
 var _focused := 0.0
@@ -40,6 +44,7 @@ var _pending: Array[String] = []
 ## The milestones the server has accepted, read from play.cfg when first needed.
 var _sent_list: Array = []
 var _sent_read := false
+var _channel := ""
 var _timer := Timer.new()
 
 
@@ -75,7 +80,7 @@ func _notification(what: int) -> void:
 ## Whether this copy reports: a desktop export, or an editor or debug run given --play-stats-url, and only with TLS.
 static func active_here() -> bool:
 	var features := ["android", "ios", "web", "editor", "debug"].filter(func(f: String) -> bool: return OS.has_feature(f))
-	# The trimmed Windows engine has no TLS, so it could neither make the key nor reach the server.
+	# An engine built without TLS could neither make the key nor reach the server.
 	return reports_on(features, override_url()) and ClassDB.instantiate("StreamPeerTLS") != null
 
 
@@ -103,19 +108,38 @@ static func url() -> String:
 	return address if address.ends_with("/") else address + "/"
 
 
-## Where this copy came from, by its export's features.
-static func channel() -> String:
-	return channel_of(["itch", "web_store", "demo"].filter(func(f: String) -> bool: return OS.has_feature(f)))
+## Where this copy came from, worked out once a run: itch, website, steam_demo or steam.
+func channel() -> String:
+	if _channel == "":
+		_channel = channel_of(features.call(), itch_marked.call(), cache_path)
+	return _channel
 
 
-static func channel_of(features: Array) -> String:
-	if "itch" in features:
-		return "itch"
-	if "web_store" in features:
+## The channel rule. Only a website build can be itch.io's, which its download marks with itch.txt; once seen, the mark
+## is kept in play.cfg, since an update that replaces the game's files may take the marker with them.
+static func channel_of(found: Array, marked: bool, cache: String) -> String:
+	if "web_store" in found:
+		var cfg := ConfigFile.new()
+		cfg.load(cache)
+		if str(cfg.get_value("play", "channel", "")) == "itch":
+			return "itch"
+		if marked:
+			cfg.set_value("play", "channel", "itch")
+			cfg.save(cache)
+			return "itch"
 		return "website"
-	if "demo" in features:
+	if "demo" in found:
 		return "steam_demo"
 	return "steam"
+
+
+## Whether itch.txt lies beside the executable, or on a Mac beside the .app, as the itch.io download puts it.
+static func itch_marker_here() -> bool:
+	var folder := OS.get_executable_path().get_base_dir()
+	if FileAccess.file_exists(folder.path_join("itch.txt")):
+		return true
+	# A Mac app's executable is in Name.app/Contents/MacOS, three folders inside the one holding the app.
+	return OS.has_feature("macos") and FileAccess.file_exists(folder.get_base_dir().get_base_dir().get_base_dir().path_join("itch.txt"))
 
 
 ## Every milestone a workshop has reached: its achievements, the stages it has passed, and the end of the free part.
@@ -268,6 +292,7 @@ func _post(body: Dictionary, done: Callable) -> void:
 	http.timeout = REQUEST_SECONDS
 	add_child(http)
 	var finish := func(result: int, code: int, _headers: PackedStringArray, _data: PackedByteArray) -> void:
+		print_verbose("Play stats: result %d, HTTP %d" % [result, code])
 		http.queue_free()
 		done.call(code if result == HTTPRequest.RESULT_SUCCESS else 0)
 	http.request_completed.connect(finish)

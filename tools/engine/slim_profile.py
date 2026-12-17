@@ -24,6 +24,9 @@ d3d12 = "no"
 use_volk = "no"
 opengl3 = "yes"
 
+# TLS stays, since the play stats go to slowsundaygames.com over HTTPS.
+module_mbedtls_enabled = "yes"
+
 # Screen-reader support for engine interfaces, which this pixel-art interface does not use.
 accesskit = "no"
 
@@ -54,7 +57,6 @@ module_jpg_enabled = "no"
 module_jsonrpc_enabled = "no"
 module_ktx_enabled = "no"
 module_lightmapper_rd_enabled = "no"
-module_mbedtls_enabled = "no"
 module_meshoptimizer_enabled = "no"
 module_mobile_vr_enabled = "no"
 module_msdfgen_enabled = "no"

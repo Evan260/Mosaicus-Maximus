@@ -57,11 +57,30 @@ func _sent_in_file() -> String:
 
 
 func test_the_channel_follows_the_exports_features() -> void:
-	check(PlayStats.channel_of([]) == "steam", "a plain desktop export is the Steam copy")
-	check(PlayStats.channel_of(["demo"]) == "steam_demo", "the demo feature is the Steam demo")
-	check(PlayStats.channel_of(["web_store"]) == "website", "the web_store feature is the website's copy")
-	check(PlayStats.channel_of(["web_store", "itch"]) == "itch", "and with the itch feature as well, the itch.io copy")
-	check(PlayStats.channel() == "steam", "the tests, with none of those features, count as Steam (%s)" % PlayStats.channel())
+	_forget()
+	check(PlayStats.channel_of([], false, CACHE) == "steam", "a plain desktop export is the Steam copy")
+	check(PlayStats.channel_of(["demo"], false, CACHE) == "steam_demo", "the demo feature is the Steam demo")
+	check(PlayStats.channel_of(["web_store"], false, CACHE) == "website", "the web_store feature is the website's copy")
+	check(PlayStats.channel_of([], true, CACHE) == "steam" and PlayStats.channel_of(["demo"], true, CACHE) == "steam_demo",
+		"an itch.txt beside a Steam copy changes nothing, since only a website build can be itch.io's")
+	var play := _stats()
+	var code := play.player()
+	check(PlayStats.channel_of(["web_store"], true, CACHE) == "itch", "a website build with itch.txt beside it is the itch.io copy")
+	var cfg := ConfigFile.new()
+	cfg.load(CACHE)
+	check(str(cfg.get_value("play", "channel", "")) == "itch" and play.player() == code, "which play.cfg remembers, keeping the player's key")
+	check(PlayStats.channel_of(["web_store"], false, CACHE) == "itch", "so it stays itch.io's after an update has replaced its files")
+	check(PlayStats.channel_of([], false, CACHE) == "steam", "but play.cfg alone never makes a Steam copy itch.io's")
+	play.features = func() -> Array: return ["web_store"]
+	check(play.channel() == "itch", "a copy's own channel follows the same rule")
+	play.free()
+	_forget()
+	var real := _another()
+	real.itch_marked = func() -> bool: return true
+	check(real.channel() == "steam", "the tests, without the web_store feature, count as Steam (%s)" % real.channel())
+	check(not PlayStats.itch_marker_here(), "and no itch.txt lies beside the editor")
+	real.free()
+	_forget()
 
 
 func test_only_a_desktop_export_reports_by_itself() -> void:
