@@ -120,14 +120,22 @@ func _candidates(n: int) -> Array:
 
 ## Loads a slot, falling back to its backups when the main file is missing or unreadable. False if none works.
 func load_slot(n: int) -> bool:
+	var d := saved(n)
+	if d.is_empty():
+		return false
+	Game.from_dict(d)
+	slot = n
+	_timer = 0.0
+	return true
+
+
+## The workshop kept in a slot, from the first of its files that reads, or an empty dictionary for a free slot.
+func saved(n: int) -> Dictionary:
 	for path in _candidates(n):
 		var d := _read(path)
 		if not d.is_empty():
-			Game.from_dict(d)
-			slot = n
-			_timer = 0.0
-			return true
-	return false
+			return d
+	return {}
 
 
 ## The first slot with no workshop in it, or 0 when all three are taken.
@@ -151,11 +159,7 @@ func delete(n: int) -> void:
 func slots() -> Array:
 	var out := []
 	for n in range(1, SLOTS + 1):
-		var d := {}
-		for path in _candidates(n):
-			d = _read(path)
-			if not d.is_empty():
-				break
+		var d := saved(n)
 		out.append({} if d.is_empty() else {"name": d.get("name", ""), "day": d.get("day", 1), "chapter": d.get("chapter", 1), "floors": (d.get("floors", []) as Array).size(), "dog": d.get("dog", {})})
 	return out
 

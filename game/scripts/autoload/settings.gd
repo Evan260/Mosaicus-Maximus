@@ -20,6 +20,8 @@ var tooltips := true
 var large_text := false
 ## Keeps the screen still: no drifting title floor, sliding cards, turning pages or flickering lamps.
 var reduced_motion := false
+## Whether the game sends slowsundaygames.com anonymous play stats: how long it is played and how far it gets.
+var play_stats := true
 ## How loud the game stays while another window has the focus: "full", "quieter" or "muted".
 var background_sound := "full"
 ## How much larger or smaller than usual the interface is drawn: Smaller -1, Normal 0, Larger 1 or Largest 2 scale steps.
@@ -52,6 +54,7 @@ func _ready() -> void:
 		tooltips = cfg.get_value("play", "tooltips", tooltips)
 		large_text = cfg.get_value("play", "large_text", large_text)
 		reduced_motion = cfg.get_value("play", "reduced_motion", reduced_motion)
+		play_stats = bool(cfg.get_value("play", "play_stats", play_stats))
 		background_sound = str(cfg.get_value("sound", "background_sound", background_sound))
 		ui_scale_step = clampi(int(cfg.get_value("display", "ui_scale_step", ui_scale_step)), -1, 2)
 		language = str(cfg.get_value("play", "language", language))
@@ -189,6 +192,7 @@ func save(announce: bool = true) -> void:
 	cfg.set_value("play", "tooltips", tooltips)
 	cfg.set_value("play", "large_text", large_text)
 	cfg.set_value("play", "reduced_motion", reduced_motion)
+	cfg.set_value("play", "play_stats", play_stats)
 	cfg.set_value("sound", "background_sound", background_sound)
 	cfg.set_value("play", "language", language)
 	cfg.save(PATH)

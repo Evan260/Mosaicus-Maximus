@@ -96,7 +96,8 @@ func _ready() -> void:
 		_melody.append(false)
 
 
-## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit.
+## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit, and
+## once the last play stats report is answered, which every way out of the game waits for here, at most two seconds.
 func quit(code: int = 0) -> void:
 	if _quitting:
 		return
@@ -107,6 +108,8 @@ func quit(code: int = 0) -> void:
 		p.stop()
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	await Nav.close()
+	if Awards.play:
+		await Awards.play.last_report()
 	get_tree().quit(code)
 
 

@@ -144,6 +144,10 @@ func _gameplay() -> void:
 	Ui.on_off(_page, tr("Larger text for messages"), Settings.large_text, func() -> void: Settings.set_value("large_text", not Settings.large_text), WIDTH)
 	Ui.on_off(_page, tr("Reduced motion"), Settings.reduced_motion, func() -> void: Settings.set_value("reduced_motion", not Settings.reduced_motion), WIDTH)
 	Ui.on_off(_page, tr("Show hints on the floor"), Settings.hints, func() -> void: Settings.set_value("hints", not Settings.hints), WIDTH)
+	# A phone sends no play stats, so it has nothing to turn off.
+	if not Nav.phone:
+		Ui.on_off(_page, tr("Share anonymous play stats"), Settings.play_stats, func() -> void: Settings.set_value("play_stats", not Settings.play_stats), WIDTH)
+		Ui.label(_page, tr("Sends how long you play and how far you get, with nothing about who you are."), "MutedLabel", WIDTH)
 	if _in_game:
 		Ui.setting(_page, tr("Your dog"), tr("Change"), func() -> void:
 			queue_free()

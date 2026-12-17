@@ -3,7 +3,8 @@ extends CanvasLayer
 ## another and only once no window is open, stays five seconds unless clicked away, and each is handed to Steam when the
 ## game runs through Steam, and on a phone to Google Play Games or Game Center. Earned ones live in the save, so ones
 ## earned without either are sent the next time it is there.
-## It also keeps the player's Steam rich presence, what friends see they are doing, from tools/steam/rich_presence.vdf.
+## It also keeps the player's Steam rich presence, what friends see they are doing, from tools/steam/rich_presence.vdf,
+## and in a copy that sends anonymous play stats hands PlayStats every milestone the player reaches.
 
 const HOLD := 5.0
 const CHECK_EVERY := 1.0
@@ -20,6 +21,8 @@ var _held := false
 var _presence := {}
 ## The phone's achievement services this build reaches, by plugin name; the tests put fakes here.
 var phone := PhoneAchievements.found()
+## The play stats this copy sends, or null where it sends none.
+var play: PlayStats = null
 
 
 func _ready() -> void:
@@ -41,6 +44,11 @@ func _ready() -> void:
 			print_verbose("Steam is not available: ", started.get("verbal", ""))
 	PhoneAchievements.start(phone)
 	Nav.screen_changed.connect(func(_s: String) -> void: _sync())
+	if PlayStats.active_here():
+		play = PlayStats.new()
+		reach_saved(play)
+		track_play(play)
+		add_child(play)
 
 
 func _fit() -> void:
@@ -57,6 +65,8 @@ func _process(delta: float) -> void:
 		return
 	_wait = 0.0
 	_update_presence()
+	if play:
+		track_play(play)
 	if str(Game.state.get("name", "")) == "" or Dev.has("run-tests") or Dev.has("achievement"):
 		return
 	for a in Achievements.check(Game.state):
@@ -129,6 +139,24 @@ static func first_name(job: Dictionary) -> String:
 ## Whether the Steam client is running and answered, as the demo's wishlist button asks before opening the store in it.
 func steam_running() -> bool:
 	return _steam != null
+
+
+## Hands play stats every milestone the saved workshops have reached, so progress made before it existed counts too.
+func reach_saved(stats: PlayStats) -> void:
+	if not Saves.enabled:
+		return
+	for n in range(1, Saves.SLOTS + 1):
+		for m in PlayStats.milestones_of(Saves.saved(n), PlayStats.channel()):
+			stats.reach(m)
+
+
+## Hands play stats the milestones of the workshop being played, if it is a real one, and the website's purchase.
+func track_play(stats: PlayStats) -> void:
+	if may_send():
+		for m in PlayStats.milestones_of(Game.state, PlayStats.channel()):
+			stats.reach(m)
+	if FullGame.website() and FullGame.owned():
+		stats.reach("bought")
 
 
 ## Only a real workshop sends achievements: never one made up by a test or a dev option such as --max-state.
