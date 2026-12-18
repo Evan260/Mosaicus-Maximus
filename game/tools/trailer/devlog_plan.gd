@@ -103,11 +103,84 @@ const DAY_5 := {
 	"cover": "1:bigger",
 	"cover_after": 0.3,
 }
-const EPISODES := {"day_1": DAY_1, "day_2": DAY_2, "day_3": DAY_3, "day_4": DAY_4, "day_5": DAY_5}
+## Cut by devlog_cuts.gd like a solo developer's "Day 1" short; it ends mid-sentence with no hold, so it loops into its start.
+## Each shot's segment is where its recording is first used, and every later cut to it carries on from there.
+const AAA := {
+	"lead_in": 0.1,
+	"end_hold": 0.1,
+	"gaps": [-0.15, -0.15, 0.05, 1.0, -0.15, -0.15, -0.15],
+	"segments": [
+		{"shot": "dev_aaa_room", "at": "1:the#2", "from": LOAD},
+		{"shot": "dev_aaa_forum", "at": "1:and", "from": LOAD},
+		{"shot": "dev_aaa_medusa", "at": "2:may", "from": LOAD},
+		{"shot": "dev_aaa_workshop", "at": "gap:3", "from": LOAD},
+		{"shot": "dev_aaa_lay", "at": "4:and", "from": LOAD},
+		{"shot": "dev_aaa_visit", "at": "5:and", "from": LOAD},
+		{"shot": "dev_aaa_reveal", "at": "5:just", "from": LOAD},
+		{"shot": "dev_aaa_polish", "at": "6:Huh", "from": LOAD},
+		{"shot": "dev_aaa_tease", "at": "7:Nevertheless", "from": LOAD},
+	],
+	"cuts": [
+		{"at": "start", "kind": "grain"},
+		{"at": "1:To", "kind": "editor"},
+		{"at": "1:the#2", "kind": "shot", "shot": "dev_aaa_room"},
+		{"at": "1:and", "kind": "shot", "shot": "dev_aaa_forum", "punches": ["1:moment", "1:fifteen"]},
+		{"at": "2:Either", "kind": "grain"},
+		{"at": "2:may", "kind": "shot", "shot": "dev_aaa_medusa", "punches": ["2:potato"]},
+		{"at": "3:Next", "kind": "room"},
+		{"at": "3:And", "kind": "steps", "draw": ["3:painting", "3:PixelLab"], "pops": ["3:PixelLab", "3:time"]},
+		{"at": "gap:3", "kind": "shot", "shot": "dev_aaa_workshop"},
+		{"at": "4:Just", "kind": "grain"},
+		{"at": "4:Since", "kind": "code", "code": "code_brush"},
+		{"at": "4:you", "kind": "code", "code": "code_lay"},
+		{"at": "4:and", "kind": "shot", "shot": "dev_aaa_lay"},
+		{"at": "4:But", "kind": "shot", "shot": "dev_aaa_lay"},
+		{"at": "5:So", "kind": "map", "zoom": ["5:So", "5:and"]},
+		{"at": "5:and", "kind": "shot", "shot": "dev_aaa_visit"},
+		{"at": "5:just", "kind": "shot", "shot": "dev_aaa_reveal"},
+		{"at": "5:So#2", "kind": "shot", "shot": "dev_aaa_reveal"},
+		{"at": "6:Huh", "kind": "shot", "shot": "dev_aaa_polish"},
+		{"at": "7:Nevertheless", "kind": "shot", "shot": "dev_aaa_tease", "blur": 1.0, "punches": ["7:interesting"]},
+		{"at": "7:Follow", "kind": "grain"},
+	],
+	"cards": [
+		{"layer": "this", "at": "0:This", "until": "0:Roman"},
+		{"layer": "day1", "at": "0:day", "until": "0:Roman"},
+		{"layer": "roman", "at": "0:Roman", "until": "1:To"},
+		{"layer": "mosaic", "at": "0:mosaic", "until": "1:To"},
+		{"layer": "game", "at": "0:game", "until": "1:To"},
+		{"layer": "either", "at": "2:Either", "until": "2:may"},
+		{"layer": "way", "at": "2:way", "until": "2:may"},
+		{"layer": "just", "at": "4:Just", "until": "4:Since"},
+		{"layer": "like", "at": "4:like", "until": "4:Since"},
+		{"layer": "a", "at": "4:a", "until": "4:Since"},
+		{"layer": "pro", "at": "4:pro", "until": "4:Since"},
+		{"layer": "to", "at": "6:to", "until": "7:Nevertheless"},
+		{"layer": "make", "at": "6:make", "until": "7:Nevertheless"},
+		{"layer": "interesting", "at": "7:interesting", "until": "7:Follow"},
+		{"layer": "ideas", "at": "7:ideas", "until": "7:Follow"},
+		{"layer": "ideas_arrow_1", "at": "7:ideas", "until": "7:Follow", "after": 0.15},
+		{"layer": "ideas_arrow_2", "at": "7:ideas", "until": "7:Follow", "after": 0.35},
+		{"layer": "ideas_arrow_3", "at": "7:ideas", "until": "7:Follow", "after": 0.55},
+		{"layer": "handle", "at": "7:Follow", "until": "end"},
+		{"layer": "handle_red", "at": "7:Follow", "until": "end"},
+		{"layer": "follow", "at": "7:see", "until": "end"},
+		{"layer": "more", "at": "7:what", "until": "end"},
+		{"layer": "follow_arrow", "at": "7:build", "until": "end"},
+	],
+	"counter": {"at": "1:time", "from": "1:ticking", "to": "1:stones", "red": "1:fifteen", "until": "2:Either"},
+	"sounds": [{"at": "2:potato", "name": "tiles/stone_3", "db": 4.0, "pitch": 0.5}, {"at": "2:potato", "name": "harp/chord", "db": 0.0}],
+	"flash": "2:potato",
+	"cover": "0:day",
+	"cover_after": 0.4,
+}
+const EPISODES := {"day_1": DAY_1, "day_2": DAY_2, "day_3": DAY_3, "day_4": DAY_4, "day_5": DAY_5, "aaa": AAA}
 
 var ep: Dictionary
 ## The episode's segments, each with when it starts and how far into its shot.
 var segments: Array = []
+## An episode cut by devlog_cuts.gd: each cut with when it starts and ends, in seconds into the video.
+var cuts: Array = []
 ## Each take's words, with their times in the take.
 var words: Array = []
 var take_start: Array[float] = []
@@ -120,7 +193,7 @@ func _init(name: String, voice_dir: String) -> void:
 	ep = EPISODES[name]
 	while FileAccess.file_exists(voice_dir.path_join("take_%d.json" % words.size())):
 		words.append(JSON.parse_string(FileAccess.get_file_as_string(voice_dir.path_join("take_%d.json" % words.size()))))
-	var at := LEAD_IN
+	var at := float(ep.get("lead_in", LEAD_IN))
 	for i in words.size():
 		take_start.append(at)
 		var end := at + float(words[i][-1]["end"])
@@ -128,7 +201,7 @@ func _init(name: String, voice_dir: String) -> void:
 			gap_start.append(end + GAP_LEAD)
 			at = gap_start[-1] + float(ep["gaps"][i]) + GAP_TAIL
 		else:
-			total = end + END_HOLD
+			total = end + float(ep.get("end_hold", END_HOLD))
 	var first := {}
 	for seg in ep["segments"]:
 		var s: Dictionary = seg.duplicate()
@@ -138,6 +211,10 @@ func _init(name: String, voice_dir: String) -> void:
 		elif not first.has(seg["shot"]):
 			first[seg["shot"]] = s
 		segments.append(s)
+	for c in ep.get("cuts", []):
+		cuts.append({"cut": c, "at": cue(String(c["at"]))})
+	for i in cuts.size():
+		cuts[i]["end"] = cuts[i + 1]["at"] if i + 1 < cuts.size() else total
 
 
 ## When a cue falls, in seconds into the video.
@@ -179,10 +256,23 @@ func segment_end(k: int) -> float:
 ## How many seconds of a shot the edit uses, counted from the start of its recording.
 func shot_length(shot: String) -> float:
 	var longest := 0.0
+	if not cuts.is_empty():
+		for c in cuts:
+			if String(c["cut"].get("shot", "")) == shot:
+				longest = maxf(longest, shot_time(shot, float(c["end"])))
+		return longest
 	for k in segments.size():
 		if segments[k]["shot"] == shot:
 			longest = maxf(longest, float(segments[k]["from"]) + segment_end(k) - float(segments[k]["time"]))
 	return longest
+
+
+## How far into a shot's recording a moment of the video falls, when each cut to a shot carries on from its first.
+func shot_time(shot: String, video: float) -> float:
+	for seg in segments:
+		if seg["shot"] == shot:
+			return video - float(seg["time"]) + float(seg["from"])
+	return video
 
 
 ## Where a moment of a shot's recording falls in the video, so the shot can act on the narrator's words.

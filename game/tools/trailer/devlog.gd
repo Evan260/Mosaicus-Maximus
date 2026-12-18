@@ -79,6 +79,11 @@ func _ready() -> void:
 			_music_on = false
 	_plan = DevlogPlan.new(episode, voice_dir)
 	_ep = _plan.ep
+	if _ep.has("cuts"):
+		_write_cover(voice_dir)
+		add_child(load("res://tools/trailer/devlog_cuts.gd").new(_plan, _shots_dir, voice_dir, _music_on))
+		set_process(false)
+		return
 	for i in _plan.words.size():
 		var p := AudioStreamPlayer.new()
 		p.stream = AudioStreamWAV.load_from_file(voice_dir.path_join("take_%d.wav" % i))
@@ -95,7 +100,11 @@ func _ready() -> void:
 		_music.play()
 	_sound = AudioStreamPlayer.new()
 	add_child(_sound)
-	# The thumbnail is taken where the episode marks it, so make_devlog.py is told when that is.
+	_write_cover(voice_dir)
+
+
+## The thumbnail is taken where the episode marks it, so make_devlog.py is told when that is.
+func _write_cover(voice_dir: String) -> void:
 	var cover := FileAccess.open(voice_dir.path_join("cover.txt"), FileAccess.WRITE)
 	cover.store_string(str(_plan.cue(String(_ep["cover"])) + float(_ep.get("cover_after", 0.0))))
 

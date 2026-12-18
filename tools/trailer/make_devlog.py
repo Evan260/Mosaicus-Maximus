@@ -17,10 +17,13 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import devlog_cards  # noqa: E402
 import make_trailer as trailer  # noqa: E402
 
 VOICE_ID = "iP95p4xoKVk53GoZ742B"
@@ -96,6 +99,33 @@ EPISODES = {
         "title": "Day 5 of making a Roman mosaic game",
         "description": "The Alexander Mosaic, from a house in Pompeii, has over a million stones. " + GAME_LINE
                        + " Follow for day 6.",
+    },
+    "aaa": {
+        "folder": "dev_aaa",
+        "takes": [
+            "This is my day one of making a Roman mosaic game all alone.",
+            "To start things out, I created the project in Godot, the free little engine that runs on anything, and a "
+            "time bomb that starts ticking the moment you ask it to draw fifteen thousand tiny stones.",
+            "Either way, may Medusa protect my potato.",
+            "Next, I needed a workshop. And instead of painting it pixel by pixel, I had PixelLab paint it, one piece of "
+            "furniture at a time.",
+            "Just like a pro, I wrote the rules. Since a Roman never cuts corners, you lay every single stone yourself, "
+            "and voila, now I can lay a floor. But I needed someone to lay it for.",
+            "So I quickly painted a town on the Bay of Naples and moved in a few clients, just enough to test the floors "
+            "and my systems. So far so good.",
+            "Huh, seems like it's not that hard to make a Roman mosaic game.",
+            "Nevertheless, I've got some interesting ideas to try next. Follow to see what I build. But for now,",
+        ],
+        "shots": ["dev_aaa_room", "dev_aaa_forum", "dev_aaa_medusa", "dev_aaa_workshop", "dev_aaa_lay", "dev_aaa_visit",
+                  "dev_aaa_reveal", "dev_aaa_polish", "dev_aaa_tease"],
+        "cards": devlog_cards.aaa,
+        "editor": True,
+        "title": "Day 1 of Making a Roman Mosaic Game Alone… How Hard Can It Be?",
+        "description": "Decided to casually make a Roman mosaic game by myself.\n"
+                       "Started with Godot, had PixelLab paint the workshop, laid a floor or two.\n"
+                       "So far, nothing's cracked.\n\n"
+                       "Mosaicus Maximus is out now and free to try at slowsundaygames.com.\n\n"
+                       "#gamedev #solodev #godot #indiegame #pixelart",
     },
 }
 
@@ -205,6 +235,25 @@ def cover(mp4, folder, voice_dir):
                     str(folder / "cover.png")], check=True)
 
 
+def editor_still(out):
+    """A still of the real Godot editor on an empty project, through Windows Graphics Capture, which sees GPU drawing."""
+    editor = trailer.GODOT.with_name(trailer.GODOT.name.replace("_console", ""))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "project.godot").write_text('config_version=5\n\n[application]\n\nconfig/name="Mosaicus Maximus"\n'
+                                                 'config/features=PackedStringArray("4.7", "GL Compatibility")\n\n'
+                                                 '[rendering]\n\nrenderer/rendering_method="gl_compatibility"\n')
+        run = subprocess.Popen([str(editor), "-e", "--path", tmp])
+        try:
+            # The editor takes a few seconds to open and import the empty project.
+            time.sleep(15)
+            subprocess.run([str(trailer.FFMPEG), "-y", "-loglevel", "error", "-filter_complex",
+                            "gfxcapture=window_title='^Mosaicus Maximus - Godot Engine$':capture_cursor=0,hwdownload,"
+                            "format=bgra", "-frames:v", "1", "-update", "1", str(out)], check=True, timeout=60)
+        finally:
+            run.terminate()
+            run.wait()
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in EPISODES:
         sys.exit(f"name an episode: {', '.join(EPISODES)}")
@@ -220,6 +269,10 @@ def main():
         if step == "shots" or voiced or (step == "" and not (SHOTS / shot / "frames.txt").exists()):
             record(shot, name, voice_dir)
     if step in ("", "render", "voice"):
+        if "cards" in episode:
+            episode["cards"](voice_dir / "cards")
+        if episode.get("editor") and not (voice_dir / "editor.png").exists():
+            editor_still(voice_dir / "editor.png")
         folder = DEV_LOGS / episode["folder"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")

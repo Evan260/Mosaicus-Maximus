@@ -35,6 +35,8 @@ const FACE := [
 ]
 ## The colours a motif's picture marks its areas with, in the order of their numbers.
 const ROLE_COLOURS := [Color(1, 0, 0), Color(0, 1, 0), Color(0, 0, 1), Color(1, 1, 0), Color(1, 0, 1), Color(0, 1, 1)]
+## How far the AAA short's shots zoom the interface for a client's room to fill the tall frame's height.
+const AAA_ROOM_ZOOM := 8.0
 
 var shot := ""
 var _pointer: Sprite2D
@@ -93,7 +95,7 @@ func _new_workshop() -> void:
 	Game.new_game("Marcus")
 	Game.state["story_seen"].append("intro")
 	Game.state["guide_off"] = true
-	if shot in ["client", "design", "floor"] or shot.begins_with("react_"):
+	if shot in ["client", "design", "floor", "dev_aaa_lay", "dev_aaa_reveal"] or shot.begins_with("react_"):
 		Story.unlock(Game.state, 2)
 	# The same seed every time, so every shot shows the same board and the same clients.
 	Game.state["seed"] = 72
@@ -1091,6 +1093,205 @@ func _shot_dev_forum() -> void:
 	await _until("1:brush")
 	await _brush_along(screen, PackedVector2Array([Vector2(-20, 26) * tw, Vector2(d.w + 20, 26) * tw, Vector2(d.w + 20, 74) * tw, Vector2(-20, 74) * tw]), 1.0)
 	view.lay_rest(0.3)
+
+
+# The AAA short --------------------------------------------------------------
+
+## The calm before the time bomb: the sea floor finished in the baths' changing room, filling the frame as it drifts closer.
+func _shot_dev_aaa_room() -> void:
+	_dev_begin()
+	await _react("gaius", Samples.make("sea"))
+	var at := _room_middle("changing_room")
+	var from := _video_now()
+	var shone := false
+	while true:
+		if not shone and _video_now() >= _plan.cue("1:the#2") - 0.3:
+			shone = true
+			Nav.current._floor.shine(0.0, 1.8)
+		var u := clampf((_video_now() - from) / (_plan.cue("1:and") - from), 0.0, 1.0)
+		await _zoom_ui(lerpf(AAA_ROOM_ZOOM, AAA_ROOM_ZOOM * 1.08, u), at)
+
+
+## The forum's floor of nearly eighteen thousand stones rained in from its middle out, the view drawing back over it.
+func _shot_dev_aaa_forum() -> void:
+	_dev_begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var d := RandomDesign.make("forum", 4, rng)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var middle := Vector2(d.w, d.h) * 0.5
+	var tall := d.h * get_viewport().get_visible_rect().size.x / get_viewport().get_visible_rect().size.y
+	_aim(screen, middle, tall * 0.55, 960.0)
+	await _until("1:ticking", -0.3)
+	_aim(screen, middle, tall, 960.0, _plan.cue("1:stones") - _video_now())
+	_rain(view, middle, _plan.cue("1:stones") - 0.2 - _video_now())
+
+
+## Lays every stone of a floor over the given seconds, from a point in tiles outwards, each ring a moment after the last.
+func _rain(view: FloorView, tiles: Vector2, seconds: float) -> void:
+	var from := tiles * view.layout.px
+	var far := 0.0
+	for i in view.layout.tile_count():
+		far = maxf(far, view.layout.pos[i].distance_to(from))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in view.layout.tile_count():
+		if view._start[i] >= FloorView.UNSET:
+			view._schedule(i, view.now + view.layout.pos[i].distance_to(from) / far * seconds + rng.randf() * 0.12)
+
+
+## Medusa's head on a villa floor, rained in as the narrator calls on her, and gleaming at the sting.
+func _shot_dev_aaa_medusa() -> void:
+	_dev_begin()
+	var d := FloorDesign.for_room("villa_dining")
+	d.w = 44
+	# As tall as the frame, so the floor fills it from top to bottom.
+	d.h = 60
+	d.ground = "white_marble"
+	d.set_border("braid")
+	d.add("roundel", d.w * 0.5, d.h * 0.5, 32)
+	var face := d.add("medusa", d.w * 0.5, d.h * 0.5, 26)
+	face["fine"] = true
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	_aim(screen, Vector2(d.w, d.h) * 0.5, 34.0, 960.0)
+	await _until("2:Medusa", -0.1)
+	_rain(view, Vector2(d.w, d.h) * 0.5, _plan.cue("2:potato") - 0.15 - _video_now())
+	_aim(screen, Vector2(d.w, d.h) * 0.5, 30.0, 960.0, _plan.cue("2:potato") - _video_now())
+	await _until("2:potato")
+	view.wash(0.25)
+	view.shine(0.0, 0.7)
+
+
+## The workshop as the game shows it, framed as the edit frames PixelLab's paintings of it, the dog woken with a pat.
+func _shot_dev_aaa_workshop() -> void:
+	_dev_begin()
+	Game.state["dog"] = {"breed": "hound", "coat": "golden", "name": "Rufus"}
+	Dev.args["hour"] = "11"
+	Nav.go("workshop")
+	await _screen_open("workshop")
+	await get_tree().process_frame
+	var workshop: Node = Nav.current
+	Nav.ui_layer.visible = false
+	# Six screen pixels to the game's, which paints the room at twice PixelLab's pixels: the edit's twelve to theirs.
+	Nav.pictures_layer.transform = Transform2D(0.0, Vector2(6, 6), 0.0, Vector2(540 - 318 * 6, 1700 - 272 * 6))
+	await _until("gap:3", -0.2)
+	workshop._pet()
+
+
+## The first job's doves laid by hand: the white stone picked, glowing where it goes, and swept in, then the rest at once.
+func _shot_dev_aaa_lay() -> void:
+	_dev_begin()
+	var design := _first_floor()
+	var screen: Node = await _dev_floor(design)
+	var view: FloorView = screen.floor_view
+	var dove := _tiles_rect(design.placements[2])
+	_aim(screen, dove.get_center(), dove.size.x * 1.3, 900.0)
+	var st := Stones.index("white_marble")
+	await _until("4:and", -0.4)
+	screen.select_stone(st)
+	await _until("4:voila", 0.1)
+	screen.brush_tiles = 2.2
+	var tw := view.tile_world()
+	await _brush_along(screen, _sweep(view, st, Rect2(dove.grow(1.0).position * tw, dove.grow(1.0).size * tw), screen.brush_radius()), _plan.cue("4:But") - 0.2 - _video_now(), st)
+	screen.select_stone(-1)
+	await _until("4:But")
+	view.lay_rest(0.9)
+	# Framed by the floor's height, so the room fills the tall frame with no dark edge above or below.
+	_aim(screen, Vector2(design.w, design.h) * 0.5, design.h * 0.75, 930.0, 1.4)
+
+
+## A client come to the workshop to ask for a floor: his portrait and what he says, close.
+func _shot_dev_aaa_visit() -> void:
+	_dev_begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 72
+	var job := JobFactory._named("gaius", Game.state, rng)
+	Nav.go("client_visit", {"job": job})
+	await _screen_open("client_visit")
+	await get_tree().process_frame
+	var r: Rect2 = (Nav.current._card as Control).get_global_rect()
+	await _zoom_ui(get_viewport().get_visible_rect().size.x / r.size.x * 0.96, r.get_center())
+
+
+## Her bedroom floor revealed to the bride-to-be with the light running over it, then her card with her verdict.
+func _shot_dev_aaa_reveal() -> void:
+	_dev_begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 72
+	var job := JobFactory._named("livia", Game.state, rng)
+	job["asked"] = job["budget"]
+	job["expected"] = 0.5
+	_job = job
+	Nav.go("reveal", {"design": _first_floor(), "job": job})
+	await _screen_open("reveal")
+	for k in 120:
+		if Nav.current._room != null:
+			break
+		await get_tree().process_frame
+	await _zoom_ui(AAA_ROOM_ZOOM, _room_middle(job["room"]))
+	Nav.current._card.visible = false
+	await _until("5:just", -0.3)
+	Nav.current._floor.shine(0.0, 1.8)
+	await _until("5:So#2", -0.05)
+	Nav.current._card.visible = true
+	var r: Rect2 = (Nav.current._card as Control).get_global_rect()
+	await _zoom_ui(get_viewport().get_visible_rect().size.x / r.size.x * 0.96, r.get_center())
+
+
+## The middle of the painted part of the screen's room in interface pixels, which start at the pictures' own origin.
+func _room_middle(room: String) -> Vector2:
+	var at: Vector2 = (Nav.current._room as Control).get_global_rect().position
+	return at + _painted_rect("res://assets/art/rooms/%s.png" % room).get_center() + Nav.picture_origin() / Nav.scale_factor()
+
+
+## A Cave Canem floor grouted with the sponge and polished with the cloth, close, as the card says there is still a lot to make.
+func _shot_dev_aaa_polish() -> void:
+	_dev_begin()
+	var d := FloorDesign.for_room("vestibule")
+	d.w = 44
+	d.h = 60
+	d.ground = "white_marble"
+	d.set_border("double")
+	var dog := d.add("dog", d.w * 0.5, 20.0, 32)
+	# A black dog like the one at Pompeii, so the white card over it reads.
+	dog["stones"] = {"1": "black_stone", "2": "black_stone", "3": "white_marble", "4": "red_marble", "5": "red_marble"}
+	dog["fine"] = true
+	d.add("cave_canem", d.w * 0.5, 45.5, 34)
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	view.lay_rest(0.01)
+	_aim(screen, Vector2(d.w * 0.5, 19.0), 36.0, 600.0)
+	while view.phase != FloorView.Phase.GROUT:
+		await get_tree().process_frame
+	_bold_ring(screen)
+	await _until("6:Huh", 0.2)
+	screen.select_tool("sponge")
+	screen.brush_tiles = 7.0
+	var gap: float = screen.brush_radius() * 1.6
+	await _drag_brush(screen, [_zigzag(screen, Rect2(4.0, 0, d.w - 8.0, d.h), gap)], _plan.cue("6:not") - _video_now())
+	view._finish_channel(0)
+	screen.select_tool("cloth")
+	# The dog is polished first, so it is dark by the time the card goes over it.
+	await _drag_brush(screen, [_zigzag(screen, Rect2(4.0, 0, d.w - 8.0, 33.0), gap)], _plan.cue("6:to") - _video_now())
+	await _drag_brush(screen, [_zigzag(screen, Rect2(4.0, 33.0, d.w - 8.0, d.h - 33.0), gap)], _plan.cue("7:Nevertheless") - 0.1 - _video_now())
+
+
+## A big old floor dug out from under the dirt with the trowel, a glimpse of the later game under the closing ideas.
+func _shot_dev_aaa_tease() -> void:
+	_dev_begin()
+	Dev.args.merge({"sample": "villa", "restore": "0.3", "no-hud": "", "auto-lay": "", "auto-lay-start": "99999"}, true)
+	Nav.go("floor", {})
+	await _hide_brush()
+	var screen: Node = Nav.current
+	var view: FloorView = screen.floor_view
+	var size := view.size_world() / view.tile_world()
+	_aim(screen, size * 0.5, size.y * 0.6, 960.0)
+	screen.select_tool("trowel")
+	screen.brush_tiles = 6.0
+	await _until("7:Nevertheless")
+	await _drag_brush(screen, [_zigzag(screen, Rect2(Vector2(size.x * 0.2, 0), Vector2(size.x * 0.6, size.y)), screen.brush_radius())], 3.2)
 
 
 # The pointer ------------------------------------------------------------------
