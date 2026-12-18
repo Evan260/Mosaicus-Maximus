@@ -48,6 +48,9 @@ func enter(_args: Dictionary) -> void:
 		"restore":
 			if FullGame.website():
 				RestoreBox.open(Nav.ui)
+		"redeem":
+			if FullGame.website():
+				RedeemBox.open(Nav.ui)
 		"delete":
 			var kept := Saves.slots()
 			if not kept[0].is_empty():

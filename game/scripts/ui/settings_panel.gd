@@ -155,6 +155,8 @@ func _gameplay() -> void:
 	# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 	if FullGame.locked():
 		Ui.setting(_page, tr("Already bought the full game?"), tr("Restore purchase"), _restore, WIDTH)
+	if FullGame.locked() and FullGame.website():
+		Ui.setting(_page, tr("Have a code for the full game?"), tr("Redeem a code"), func() -> void: RedeemBox.open(get_parent()), WIDTH)
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Nav.phone:
 		Ui.setting(_page, tr("Privacy policy"), tr("Open"), func() -> void: open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)

@@ -2,8 +2,9 @@ class_name StoreCard
 extends PanelContainer
 ## What the store said about the full game, over whichever screen is open: thanks once it is bought, and a short line
 ## when it is found again, waits for its payment, does not go through or the store cannot be reached, and on the website
-## when a checkout runs out, a restore code is wrong or the email never bought the game. The website's copy also says
-## here when an update could not be installed at once.
+## when a checkout runs out, a restore code is wrong, the email never bought the game, or a giveaway code opens the game
+## or is turned down, in the server's own words. The website's copy also says here when an update could not be installed
+## at once.
 
 const WIDTH := 250.0
 ## The line for each of FullGame's results but a purchase, which gets the thank-you. Cancelled has a line only on the
@@ -18,18 +19,19 @@ const LINES := {
 	"cancelled": "The payment wasn't finished, so the full game is still locked. If you did pay, it unlocks the next time you start the game.",
 	"wrong_code": "That code isn't right, or it has run out. Please check it, or send a new one.",
 	"not_bought": "That email address hasn't bought the full game. Please use the address you paid with.",
+	"redeemed": "Your code worked, and the full game is unlocked. Enjoy!",
 }
 
 
 ## Shows the card for one of FullGame's results once any change of screen under way is done, so it lands on the new one.
 static func answer(result: String) -> void:
-	if result != "purchased" and not LINES.has(result):
+	if result != "purchased" and result != "refused" and not LINES.has(result):
 		return
 	if result == "cancelled" and not FullGame.website():
 		return
 	while Nav._busy:
 		await Nav.get_tree().process_frame
-	open(result)
+	open(result, FullGame.refusal if result == "refused" else "")
 
 
 ## Shows the card for one of FullGame's results, or with `words` given, those words, already in the player's language.
