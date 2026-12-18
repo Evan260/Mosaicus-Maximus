@@ -9,6 +9,8 @@ const SELF := "mosaicus"
 const CARD_W := 100.0
 ## Room between a card's edge and its words.
 const PAD := 6
+## The studio's news signup, tagged with where the player came from.
+const NEWS := "https://slowsundaygames.com/news/?from=mosaicus-game"
 
 ## The games shown: the others on this copy's store. The tests replace it with lists of their own.
 static var listed := func() -> Array: return MoreGames.others(SELF)
@@ -58,6 +60,9 @@ func _build() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for game in listed.call():
 		_cards.append(_card(row, game))
+	var news := Ui.button(col, "Get an email when a new game comes out", func() -> void: open_url.call(NEWS))
+	news.name = "News"
+	news.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	Nav.resized.connect(_place)
 	_place.call_deferred()
 
