@@ -10,7 +10,7 @@ var _t := 0.0
 var _name_edit: LineEdit
 var _chooser: DogChooser
 var _begun := false
-## Which page the menu shows: "menu", "new", "delete" or "review".
+## Which page the menu shows: "menu", "new", "delete", "review" or "quit".
 var _page := "menu"
 var _version: Label
 
@@ -51,6 +51,8 @@ func enter(_args: Dictionary) -> void:
 		"redeem":
 			if FullGame.website():
 				RedeemBox.open(Nav.ui)
+		"quit":
+			ask_quit()
 		"delete":
 			var kept := Saves.slots()
 			if not kept[0].is_empty():
@@ -302,6 +304,20 @@ func _show_new() -> void:
 	# A phone's keyboard would cover the dog and the button, and the name has a default, so it waits to be tapped.
 	if not Nav.phone:
 		_name_edit.grab_focus.call_deferred()
+
+
+## A phone's back gesture on the title asks first, since a stray swipe would otherwise end the game.
+func ask_quit() -> void:
+	Audio.play("click")
+	_page = "quit"
+	var col := _swap_menu()
+	var title := Ui.label(col, "Quit the game?", "Heading")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row := Ui.hbox(col, 4)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	Ui.button(row, "Quit", quit_game)
+	Ui.button(row, "Keep playing", _show_menu, "", true)
+	Ui.closes_with(_menu, _show_menu)
 
 
 ## Quitting here does what closing the window does, so the window's size and the settings are kept.

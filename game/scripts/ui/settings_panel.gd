@@ -157,9 +157,20 @@ func _gameplay() -> void:
 		Ui.setting(_page, tr("Already bought the full game?"), tr("Restore purchase"), _restore, WIDTH)
 	if FullGame.locked() and FullGame.website():
 		Ui.setting(_page, tr("Have a code for the full game?"), tr("Redeem a code"), func() -> void: RedeemBox.open(get_parent()), WIDTH)
+	# Android phones and the phone preview come from Google Play, whose page the rating opens.
+	if Nav.phone and not OS.has_feature("ios"):
+		Ui.setting(_page, tr("Enjoying the game?"), tr("Rate the game"), rate_game, WIDTH)
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Nav.phone:
 		Ui.setting(_page, tr("Privacy policy"), tr("Open"), func() -> void: open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)
+
+
+## Opens the game's page in the Play Store app, or in the browser where that app is missing, as on a computer.
+static func rate_game() -> void:
+	var id: String = ProjectSettings.get_setting("slowsunday/package_name", "")
+	if OS.has_feature("android") and OS.shell_open("market://details?id=" + id) == OK:
+		return
+	open_url.call("https://play.google.com/store/apps/details?id=" + id)
 
 
 func _restore() -> void:

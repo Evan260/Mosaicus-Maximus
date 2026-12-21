@@ -47,7 +47,7 @@ func test_a_tip_on_a_phone_leaves_out_its_key() -> void:
 
 
 func test_the_back_gesture_steps_back_one_place() -> void:
-	check(Touch.back_from("title") == "background", "on the title the game is put away")
+	check(Touch.back_from("title") == "ask_quit", "on the title it asks whether to quit")
 	check(Touch.back_from("workshop") == "title", "the workshop goes back to the title")
 	check(Touch.back_from("client_visit") == "job_board", "a client's visit goes back to the job board, without turning the job down")
 	check(Touch.back_from("reveal") == "carry_on" and Touch.back_from("day_end") == "carry_on", "the reveal and the day's end carry on, as their one button does")
@@ -222,6 +222,46 @@ func test_a_phone_links_the_privacy_policy_in_the_settings() -> void:
 	settings.queue_free()
 	SettingsPanel.open_url = opener
 	SettingsPanel.tab = tab
+	await _back_from_phone(was)
+
+
+func test_google_play_settings_offer_to_rate_the_game() -> void:
+	var tab: String = SettingsPanel.tab
+	var opener: Callable = SettingsPanel.open_url
+	var opened := []
+	SettingsPanel.open_url = func(url: String) -> void: opened.append(url)
+	SettingsPanel.tab = "Gameplay"
+	var settings := SettingsPanel.open(Nav.ui)
+	await get_tree().process_frame
+	check(_setting_button(settings, "Enjoying the game?") == null, "a computer's settings have no rating row")
+	settings.queue_free()
+	var was := _as_phone(Vector2i(1212, 540))
+	settings = SettingsPanel.open(Nav.ui)
+	await get_tree().process_frame
+	var rate := _setting_button(settings, "Enjoying the game?")
+	check(rate != null and rate.text == tr("Rate the game"), "Google Play's settings offer to rate the game")
+	if rate:
+		rate.pressed.emit()
+	check(opened == ["https://play.google.com/store/apps/details?id=com.slowsunday.mosaicusmaximus"], "which opens the game's store page: %s" % [opened])
+	settings.queue_free()
+	SettingsPanel.open_url = opener
+	SettingsPanel.tab = tab
+	await _back_from_phone(was)
+
+
+func test_the_back_gesture_on_the_title_asks_before_quitting() -> void:
+	var was := _as_phone(Vector2i(1212, 540))
+	Nav.go("title")
+	await _settle()
+	var title: Node = Nav.current
+	Nav.back_gesture()
+	await get_tree().process_frame
+	check(title._page == "quit", "back on the title asks whether to quit")
+	var words: Array = title._menu.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+	check(words.has("Quit") and words.has("Keep playing"), "with Quit and Keep playing: %s" % [words])
+	Nav.back_gesture()
+	await get_tree().process_frame
+	check(title._page == "menu" and Nav.current == title, "and a second back keeps playing")
 	await _back_from_phone(was)
 
 

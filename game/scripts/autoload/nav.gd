@@ -350,16 +350,16 @@ func _notification(what: int) -> void:
 
 
 ## A phone's back gesture closes the newest window or card, then steps back out of the screen one place at a time, and
-## on the title puts the game away as the home button would.
+## on the title asks whether to quit.
 func back_gesture() -> void:
 	if _busy or close_top() or Awards.dismiss():
 		return
 	if current and current.has_method("go_back") and current.go_back():
 		return
 	match Touch.back_from(current_name):
-		"background":
-			if Engine.has_singleton("AndroidRuntime"):
-				Engine.get_singleton("AndroidRuntime").getActivity().moveTaskToBack(true)
+		"ask_quit":
+			if current and current.has_method("ask_quit"):
+				current.ask_quit()
 		"job_board":
 			go("job_board")
 		"carry_on":

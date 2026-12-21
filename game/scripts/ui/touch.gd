@@ -30,12 +30,12 @@ static func drop_key_hint(text: String) -> String:
 	return text
 
 
-## Where the back gesture goes from a screen that has no step back of its own: "background" puts the game away,
+## Where the back gesture goes from a screen that has no step back of its own: "ask_quit" asks whether to quit,
 ## "job_board" or "title" go there, and "carry_on" does what the screen's one button does.
 static func back_from(screen: String) -> String:
 	match screen:
 		"title":
-			return "background"
+			return "ask_quit"
 		"client_visit":
 			return "job_board"
 		"reveal", "day_end":
