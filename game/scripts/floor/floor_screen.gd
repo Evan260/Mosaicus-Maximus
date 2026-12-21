@@ -489,7 +489,7 @@ func _draw_cursor() -> void:
 	var at := get_viewport().get_mouse_position()
 	# A phone has no pointer, so the ring shows only round a finger on the floor.
 	if Nav.phone:
-		if _finger_at == Vector2.INF and not _demo.has("auto-lay"):
+		if _finger_at == Vector2.INF and (not _demo.has("auto-lay") or _demo_prev == Vector2.INF):
 			return
 		at = _finger_at
 	var p := _demo_prev if _demo.has("auto-lay") and _demo_prev != Vector2.INF else _to_world(at)

@@ -33,6 +33,8 @@ var _before := DisplayServer.WINDOW_MODE_WINDOWED
 var _behind := false
 ## Frames a second while another window has the focus, so a game left open in the background barely uses the computer.
 const BEHIND_FPS := 30
+## A phone's 90 or 120 Hz screen would draw the game twice as often for no visible gain, warming the phone and draining it.
+const PHONE_FPS := 60
 ## Off for the benchmark, which times frames whether or not its window has the focus.
 var pace_behind := true
 
@@ -67,6 +69,8 @@ func _ready() -> void:
 	if trial != "":
 		TranslationServer.set_locale(trial)
 	apply.call_deferred()
+	if OS.has_feature("mobile"):
+		pace()
 	_restore_window.call_deferred()
 
 
@@ -138,7 +142,10 @@ func apply() -> void:
 
 ## Slows the game down while it is behind other windows, except for a recording, which runs at its own fixed rate.
 func pace() -> void:
-	Engine.max_fps = BEHIND_FPS if _behind and pace_behind and Engine.get_write_movie_path() == "" else 0
+	if _behind and pace_behind and Engine.get_write_movie_path() == "":
+		Engine.max_fps = BEHIND_FPS
+	else:
+		Engine.max_fps = PHONE_FPS if OS.has_feature("mobile") else 0
 
 
 func _restore_window() -> void:
