@@ -101,6 +101,13 @@ func _process(delta: float) -> void:
 		_take_shot(_shots.pop_front()[1], _shots.is_empty())
 
 
+## Takes the --shot picture now rather than at --shot-at, for a scene that knows its own moment.
+func shoot_now() -> void:
+	_shots = _shots.filter(func(s: Array) -> bool: return s[1] != args.get("shot", ""))
+	if args.has("shot"):
+		_take_shot(args["shot"], _shots.is_empty())
+
+
 func _take_shot(path: String, last: bool) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(path)

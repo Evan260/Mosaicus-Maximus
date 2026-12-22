@@ -488,29 +488,49 @@ func _shot_endcard() -> void:
 
 # Store pictures ------------------------------------------------------------------
 
-## Gaius's sea floor for the baths, as wide as the frame while it is laid: the pictures go down a stone at a time, then
-## the white ground is swept in round them. make_store_art.py takes a burst during the white.
+## Two peacocks facing a flower, as wide as the frame, laid from left to right a strip at a time with the white ground
+## last in each strip. The picture is taken as the first stone flies into the last strip, with the right tail still bare.
 func _shot_store_lay() -> void:
-	var design := Samples.make("sea")
+	var design := FloorDesign.for_room("changing_room")
+	design.ground = "white_marble"
+	design.set_border("wave")
+	design.add("peacock", design.w * 0.27, design.h * 0.49, 20, 0, true)
+	design.add("peacock", design.w * 0.73, design.h * 0.49, 20)
+	design.add("flower", design.w * 0.5, design.h * 0.53, 10)
+	for p in design.placements:
+		p["fine"] = true
 	Dev.args.merge({"auto-lay": "", "auto-lay-start": "99999"}, true)
 	Nav.go("floor", {"design": design})
 	var screen := await _floor_ready()
+	screen.cursor.modulate.a = 0.0
 	var view: FloorView = screen.floor_view
 	var cam: Camera2D = screen.cam
-	var tw := view.tile_world()
 	var vp := get_viewport().get_visible_rect().size
 	cam.zoom = Vector2.ONE * vp.x / view.size_world().x
 	cam.position = view.size_world() * 0.5
-	var seen := Rect2(cam.position - vp * 0.5 / cam.zoom, vp / cam.zoom)
-	var area := Rect2(seen.position / tw, seen.size / tw).grow(2.0)
+	var seen := Rect2(cam.position - vp * 0.5 / cam.zoom, vp / cam.zoom).grow(view.tile_world())
 	await _wait(0.4)
-	var counts := Composer.stone_counts(design)
-	var order: Array = counts.keys().filter(func(id: String) -> bool: return id != design.ground)
-	order.sort_custom(func(a: String, b: String) -> bool: return int(counts[a]) < int(counts[b]))
-	for id in order:
-		await _lay_stone(screen, id, area, 0.5)
-	await _wait(0.6)
-	await _lay_stone(screen, design.ground, area, 6.0)
+	var order: Array = view.stones_used().filter(func(st: int) -> bool: return Stones.id_of(st) != design.ground)
+	order.append(Stones.index(design.ground))
+	var strips := 5
+	var laid := seen.size.x * STORE_LAID
+	for k in strips:
+		var strip := Rect2(seen.position + Vector2(laid * k / strips, 0.0), Vector2(laid / strips, seen.size.y))
+		for st in order:
+			screen.select_stone(st)
+			var path := _sweep(view, st, strip, screen.brush_radius())
+			if path.size() >= 2:
+				await _drag_brush(screen, [path], 1.2 if Stones.id_of(st) == design.ground else 0.3)
+	await _wait(1.0)
+	var rest := Rect2(seen.position + Vector2(laid, 0.0), Vector2(seen.size.x - laid, seen.size.y))
+	screen.select_stone(order[0])
+	_drag_brush(screen, [_sweep(view, order[0], rest, screen.brush_radius())], 1.6)
+	await _wait(0.5)
+	Dev.shoot_now()
+
+
+## How far across the frame the laying picture's floor is finished.
+const STORE_LAID := 0.78
 
 
 ## The floor screen once its floor is set out and its brush exists.
@@ -521,21 +541,45 @@ func _floor_ready() -> Node:
 	return Nav.current
 
 
-## A guard dog floor found under an old house, filling the frame while the trowel scrapes the dirt off it.
+## A guard dog floor found under an old house, as wide as the frame, while the trowel scrapes the dirt off it row by row
+## from the top. The picture is taken once the dog is clean, as the trowel starts on the dirt below it.
 func _shot_store_dig() -> void:
-	Dev.args.merge({"sample": "cave", "restore": "0.3", "finish-auto-lay": "", "finish-seconds": "4.0"}, true)
-	Nav.go("floor", {})
+	var design := FloorDesign.for_room("changing_room")
+	design.set_border("double")
+	design.add("dog", design.w * 0.5, design.h * 0.46, 26)
+	design.placements[0]["fine"] = true
+	Dev.args.merge({"restore": "0.05", "auto-lay": "", "auto-lay-start": "99999"}, true)
+	# The job's name picks where the floor is broken: under "cave" the gaps miss the dog.
+	Nav.go("floor", {"design": design, "job": {"id": "cave"}})
 	var screen := await _floor_ready()
+	screen.cursor.modulate.a = 0.0
 	var view: FloorView = screen.floor_view
+	var cam: Camera2D = screen.cam
 	var vp := get_viewport().get_visible_rect().size
-	# Just small enough that the floor's own wall frames its sides, and the dog sits under the bar at the top.
-	var cover := Vector2.ONE * maxf(vp.x / view.size_world().x, vp.y / view.size_world().y) * 0.85
-	screen.cursor.visible = false
-	while view.phase != FloorView.Phase.REPAIR:
-		screen.cam.zoom = cover
-		screen.cam.position = view.size_world() * Vector2(0.5, 0.42)
-		screen.cursor.visible = screen._demo_prev != Vector2.INF
-		await get_tree().process_frame
+	cam.zoom = Vector2.ONE * vp.x / view.size_world().x
+	cam.position = view.size_world() * 0.5
+	await _wait(0.4)
+	screen.select_tool("trowel")
+	var radius: float = screen.brush_radius()
+	var seen := Rect2(cam.position - vp / cam.zoom * 0.5, vp / cam.zoom).intersection(Rect2(Vector2.ZERO, view.size_world()))
+	var rows: Array[PackedVector2Array] = []
+	var y := seen.position.y + radius * 0.6
+	while y < seen.end.y:
+		var line := PackedVector2Array([Vector2(seen.position.x, y), Vector2(seen.end.x, y)])
+		if rows.size() % 2 == 1:
+			line.reverse()
+		rows.append(line)
+		y += radius * 0.7
+	var clean := int(rows.size() * STORE_DUG)
+	await _drag_brush(screen, rows.slice(0, clean), 6.0)
+	await _wait(1.2)
+	_drag_brush(screen, rows.slice(clean), 4.0)
+	await _wait(0.4)
+	Dev.shoot_now()
+
+
+## How far down the frame the dig picture's dirt is scraped off before it is taken.
+const STORE_DUG := 0.7
 
 
 ## The dog woken with a pat in a furnished workshop on a sunny afternoon, with no pointer or lit outline in the picture.

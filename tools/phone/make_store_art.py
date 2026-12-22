@@ -4,10 +4,9 @@ the App Store icon and iPhone and iPad screenshots, all made by the game itself 
 Screenshots are taken with the phone interface (--phone), so the game picks its own whole number scales for the screen's
 shape, as it would on the device. Each Google Play screenshot shows one feature under a caption: the scene is a 20:9
 phone screen and the caption sits in a band above it, drawn by the game in its own font on its paper panel
-(--store-caption) at the interface's scale, with the words twice as large, so nothing is resized. The scenes are the
+(--store-caption) at the interface's scale, with the words three times as large, so nothing is resized. The scenes are the
 trailer's scripted shots, which play a fresh workshop the same way every time, or a made-up workshop (--max-state with
---seed=1); the laying and the dig are caught in a burst of frames and the frame kept is picked by how much is laid or
-dug. The App Store's screenshots fill the screen and carry no captions. The icons are the game's icon mosaic laid at the
+--seed=1); the laying and the dig take their own picture at the moment their script reaches. The App Store's screenshots fill the screen and carry no captions. The icons are the game's icon mosaic laid at the
 icon's exact size, and the feature graphic is a sea floor laid at its exact size with the logo laid over it at twice its
 pixel size, as the Steam capsules are.
 
@@ -69,19 +68,20 @@ SETS = {
 # second, seconds between frames).
 BURSTS = {"laying_the_stones": (5.0, 11.0, 0.1), "an_old_floor_dug_up": (1.5, 9.0, 0.25)}
 
+# The laying and the dig take their own picture at the moment they are scripted for, so no timer may go first.
+STORE_MOMENT = "--shot-at=999"
 # Google Play's eight, in upload order, so the first three show the game's loop: name: (caption, flags).
 PLAY_SHOTS = {
-    "lay_a_mosaic": ("Lay a mosaic, tile by tile", ["--trailer-shot=store_lay"]),
+    "lay_a_mosaic": ("Lay a mosaic, tile by tile", ["--trailer-shot=store_lay", STORE_MOMENT]),
     "design_floors": ("Design floors your clients ask for", ["--trailer-shot=design", "--stocked", "--shot-at=13"]),
     "clients_smile": ("Make your clients smile", ["--screen=reveal", "--sample=sea", "--shot-at=8"]),
     "workshop_and_dog": ("A cozy workshop with your dog", ["--trailer-shot=store_dog", "--shot-at=4"]),
-    "dig_up_old_floors": ("Dig up lost Roman floors", ["--trailer-shot=store_dig"]),
+    "dig_up_old_floors": ("Dig up lost Roman floors", ["--trailer-shot=store_dig", STORE_MOMENT]),
     "client_wishes": ("Every client wants something new", [*EVERYTHING, "--screen=client_visit", "--kind=commission"]),
     "new_stones": ("Unlock new stones and patterns", [*EVERYTHING, "--screen=workshop", "--panel=chapters",
                                                       "--shot-at=4"]),
     "a_seaside_town": ("Explore a seaside Roman town", [*EVERYTHING, "--screen=town_map"]),
 }
-PLAY_BURSTS = {"lay_a_mosaic": (22.0, 34.0, 0.5), "dig_up_old_floors": (3.0, 9.0, 0.25)}
 # folder: (picture size, screen pixels to one interface pixel). The caption band is 72 interface pixels tall, leaving a
 # 20:9 phone screen under it, which the game draws at the same interface scale on either size.
 PLAY_SETS = {
@@ -120,19 +120,7 @@ def shoot(path, size, name):
 
 def shoot_play(path, size, name):
     """Takes one Google Play scene at the size of the screen under the caption band."""
-    flags = PLAY_SHOTS[name][1]
-    if name in PLAY_BURSTS:
-        start, end, gap = PLAY_BURSTS[name]
-        count = round((end - start) / gap) + 1
-        prefix = path.with_name(path.stem + "_burst")
-        frames = [Path(f"{prefix}_{k:02d}.png") for k in range(count)]
-        godot(size, [*flags, f"--burst={prefix}", f"--burst-start={start}", f"--burst-gap={gap}",
-                     f"--burst-count={count}"], frames)
-        shutil.copyfile((pick_ground if name == "lay_a_mosaic" else pick_dug)(frames), path)
-        for f in frames:
-            f.unlink()
-    else:
-        godot(size, ["--shot-at=3", *flags, f"--shot={path}"], [path])
+    godot(size, ["--shot-at=3", *PLAY_SHOTS[name][1], f"--shot={path}"], [path])
     print("rendered", path.name)
 
 
@@ -169,29 +157,11 @@ def pick_laying(frames):
     return next(f for f, n in zip(frames, red) if n >= 0.7 * max(red))
 
 
-def white_tiles(path):
-    """How many pixels of the picture are white marble tiles, which the sea floor's ground is laid in."""
-    r, g, b = colours(path)
-    return int(((r >= 215) & (g >= 210) & (b >= 195) & (r - b <= 30)).sum())
-
-
-def pick_ground(frames):
-    """The first frame with three fifths of the ground's white laid, while tiles still fly in round the brush."""
-    white = [white_tiles(f) for f in frames]
-    least, most = min(white), max(white)
-    return next(f for f, n in zip(frames, white) if n >= least + 0.6 * (most - least))
-
-
-def pick_dig(frames, share=0.45):
-    """The first frame with no more than a share of the dirt left: by default the guard dog is out but not yet the words."""
+def pick_dig(frames):
+    """The first frame with the dirt more than half scraped away, which uncovers the guard dog but not yet the words."""
     left = [dirt(f) for f in frames]
     buried = left.index(max(left))
-    return next(f for f, n in zip(frames[buried:], left[buried:]) if n <= share * left[buried])
-
-
-def pick_dug(frames):
-    """The first frame with three quarters of the dirt gone: the dog is out and the words are coming up."""
-    return pick_dig(frames, 0.25)
+    return next(f for f, n in zip(frames[buried:], left[buried:]) if n <= 0.45 * left[buried])
 
 
 def shoot_burst(path, size, name):

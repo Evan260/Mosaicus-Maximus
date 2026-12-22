@@ -40,10 +40,9 @@ PHONE SCREENSHOTS (phone_screenshots/, all 1920x1080 landscape, 24-bit PNG)
 Upload them in this order; the first three show the game's loop: lay, design, please the client.
 
 01_lay_a_mosaic.png        "Lay a mosaic, tile by tile"
-                           A sea floor for the baths being laid: two dolphins, an octopus and two fish are down, and
-                           white marble is swept in round them, the tiles flying into place under the brush ring. The
-                           stone tray is below and the zoom buttons at the side. The script takes a burst of frames
-                           and keeps the first with three fifths of the white laid.
+                           Two peacocks facing a red flower, laid from left to right: all but the right peacock's
+                           tail is down, and green glass is flying into the tail. The stone tray below shows what is
+                           left of each stone, with the green picked. The scene takes its own picture at that moment.
 02_design_floors.png       "Design floors your clients ask for"
                            The design table: two doves facing each other across a flower on Livia's bedroom floor,
                            the flower picked with the turn, mirror, bigger, smaller, Pair and remove buttons over it,
@@ -56,9 +55,9 @@ Upload them in this order; the first three show the game's loop: lay, design, pl
                            The workshop on a sunny afternoon with its plants, wine jars and lamps, and the dog just
                            patted, standing up in its basket, under the phone's top bar.
 05_dig_up_old_floors.png   "Dig up lost Roman floors"
-                           An old guard dog floor under a house, half scraped clean with the trowel: the dog and its
-                           red collar are out and the letters of CAVE come up through the dirt. The script takes a
-                           burst and keeps the first frame with less than half the dirt left.
+                           An old guard dog floor under a house, scraped clean with the trowel from the top down: the
+                           whole dog and its red collar are out, a few gaps show where stones are missing, and the
+                           dirt is still on the floor below it. The scene takes its own picture at that moment.
 06_client_wishes.png       "Every client wants something new"
                            Widow Cornelia comes in for an entrance hall floor: her story, what she wants, and the
                            price slider with Shake on it.
