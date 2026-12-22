@@ -16,6 +16,9 @@ func _ready() -> void:
 	if Dev.has("trailer-shot"):
 		add_child(load("res://tools/trailer/shots.gd").new())
 		return
+	if Dev.has("store-caption"):
+		add_child(load("res://tools/store/caption.gd").new())
+		return
 	if Dev.made_up():
 		Dev.make_state()
 	# A player's launch fades into the title from the loading screen; checks with flags start on the screen unless --boot asks.

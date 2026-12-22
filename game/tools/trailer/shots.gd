@@ -83,6 +83,11 @@ func _ready() -> void:
 		_ripples.append(_ripple_texture(radius))
 	if _touch:
 		_pointer.modulate.a = 0.0
+	# A store picture is a still of the phone's own screen, which shows no hand, pointer or floor hints.
+	if shot.begins_with("store_"):
+		_pointer.self_modulate.a = 0.0
+		_ring.visible = false
+		Settings.hints = false
 	# The real mouse plays no part: wherever it rests would light up what it is over.
 	get_tree().root.set_disable_input(true)
 	_new_workshop()
@@ -479,6 +484,72 @@ func _shot_endcard() -> void:
 	Nav.current.floor_view.show_finished()
 	if _tall():
 		await _fill_tall(2.2)
+
+
+# Store pictures ------------------------------------------------------------------
+
+## Gaius's sea floor for the baths, as wide as the frame while it is laid: the pictures go down a stone at a time, then
+## the white ground is swept in round them. make_store_art.py takes a burst during the white.
+func _shot_store_lay() -> void:
+	var design := Samples.make("sea")
+	Dev.args.merge({"auto-lay": "", "auto-lay-start": "99999"}, true)
+	Nav.go("floor", {"design": design})
+	var screen := await _floor_ready()
+	var view: FloorView = screen.floor_view
+	var cam: Camera2D = screen.cam
+	var tw := view.tile_world()
+	var vp := get_viewport().get_visible_rect().size
+	cam.zoom = Vector2.ONE * vp.x / view.size_world().x
+	cam.position = view.size_world() * 0.5
+	var seen := Rect2(cam.position - vp * 0.5 / cam.zoom, vp / cam.zoom)
+	var area := Rect2(seen.position / tw, seen.size / tw).grow(2.0)
+	await _wait(0.4)
+	var counts := Composer.stone_counts(design)
+	var order: Array = counts.keys().filter(func(id: String) -> bool: return id != design.ground)
+	order.sort_custom(func(a: String, b: String) -> bool: return int(counts[a]) < int(counts[b]))
+	for id in order:
+		await _lay_stone(screen, id, area, 0.5)
+	await _wait(0.6)
+	await _lay_stone(screen, design.ground, area, 6.0)
+
+
+## The floor screen once its floor is set out and its brush exists.
+func _floor_ready() -> Node:
+	while Nav.current_name != "floor" or Nav.current == null or Nav.current.cursor == null or Nav.current.floor_view == null:
+		await get_tree().process_frame
+	await get_tree().process_frame
+	return Nav.current
+
+
+## A guard dog floor found under an old house, filling the frame while the trowel scrapes the dirt off it.
+func _shot_store_dig() -> void:
+	Dev.args.merge({"sample": "cave", "restore": "0.3", "finish-auto-lay": "", "finish-seconds": "4.0"}, true)
+	Nav.go("floor", {})
+	var screen := await _floor_ready()
+	var view: FloorView = screen.floor_view
+	var vp := get_viewport().get_visible_rect().size
+	# Just small enough that the floor's own wall frames its sides, and the dog sits under the bar at the top.
+	var cover := Vector2.ONE * maxf(vp.x / view.size_world().x, vp.y / view.size_world().y) * 0.85
+	screen.cursor.visible = false
+	while view.phase != FloorView.Phase.REPAIR:
+		screen.cam.zoom = cover
+		screen.cam.position = view.size_world() * Vector2(0.5, 0.42)
+		screen.cursor.visible = screen._demo_prev != Vector2.INF
+		await get_tree().process_frame
+
+
+## The dog woken with a pat in a furnished workshop on a sunny afternoon, with no pointer or lit outline in the picture.
+func _shot_store_dog() -> void:
+	for id in ["plants", "amphorae", "lamps"]:
+		if not id in Game.state["upgrades"]:
+			Game.state["upgrades"].append(id)
+	Dev.args["hour"] = "16.5"
+	Nav.go("workshop")
+	await _screen_open("workshop")
+	await _wait(0.8)
+	var spot := _spot_at(_centre(Nav.current._layers["bed"]))
+	if spot:
+		spot.clicked.emit()
 
 
 # Shorts -------------------------------------------------------------------------

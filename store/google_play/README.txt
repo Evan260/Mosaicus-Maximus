@@ -3,14 +3,18 @@ MOSAICUS MAXIMUS: GOOGLE PLAY STORE LISTING PICTURES
 The pictures the Google Play store listing needs, ready to upload in Play Console (play.google.com/console). Open the
 app, then Store presence > Main store listing > Graphics.
 
-The pictures are made by python tools/phone/make_store_art.py, which has the game render each scene with its phone
-interface (--phone) at the store's exact size, so they always match the game. Run it again after the art or the
-interface changes, then look at every picture. Like the Steam screenshots, they carry no captions. Every picture draws
-the painted scenes and the interface at a whole number of screen pixels to the game pixel (the scenes 4 times on the
-phone and the 7-inch tablet and 6 times on the 10-inch tablet, the interface 4 and 5 times), lays the mosaic floors at
-the screen's own resolution, as the game always does, and resizes nothing with smoothing. A room beside a client's
-card is drawn smaller where it must be, so its whole floor shows beside the card: the bedroom and the villa 3 times on
-the phone and the 7-inch tablet, and 4 and 5 times on the 10-inch tablet.
+The pictures are made by python tools/phone/make_store_art.py (add --play to make only this folder's), which has
+the game render each scene with its phone interface (--phone), so they always match the game. Run it again after the
+art or the interface changes, then look at every picture; contact_sheet.png beside this file shows the eight phone
+screenshots side by side at a quarter of their size, to check the captions still read small.
+
+Each screenshot shows one feature under a short caption. The caption is a band of the game's own paper panel across
+the top, 72 interface pixels tall, with the words in the game's own pixel font at three times its size, drawn by the
+game itself (--store-caption). Under it is the scene as a 20:9 phone shows it (1920 by 864, or 2560 by 1152 on the
+10-inch tablet), so the caption never covers the interface or the play. Everything is drawn at a whole number of
+screen pixels to the game pixel (the interface and the caption 3 times on the phone and the 7-inch tablet and 4 times
+on the 10-inch tablet), the mosaic floors are laid at the screen's own resolution, as the game always does, and nothing
+is resized with smoothing.
 
 
 APP ICON
@@ -33,27 +37,37 @@ feature_graphic_1024x500.png   1024x500, 24-bit PNG, no alpha.
 
 PHONE SCREENSHOTS (phone_screenshots/, all 1920x1080 landscape, 24-bit PNG)
 
-Upload them in this order; the first three show first on the listing.
+Upload them in this order; the first three show the game's loop: lay, design, please the client.
 
-01_the_workshop.png          The workshop on a sunny afternoon, with its plants, wine jars and lamps, the dog asleep in
-                             its basket, and the phone's top bar (purse, chapter, day and End the day).
-02_a_client_visits.png       Widow Cornelia comes in for an entrance hall floor: her story, her wishes, and the price
-                             slider with Shake on it.
-03_designing_her_floor.png   The design table: two doves facing each other across a flower on Livia's bedroom floor,
-                             the flower picked with the phone's turn, mirror, bigger, smaller, Pair and remove buttons
-                             over it, her five stars, all the stone in stock and Start laying ready.
-04_laying_the_stones.png     Laying her floor: the right-hand dove laid in white, red stones landing round the
-                             flower where they glow, the stone tray below and the zoom buttons at the side. The script
-                             takes a burst of frames and keeps the one with most of the flower laid.
-05_in_her_bedroom.png        Her finished floor in her bedroom, all of it in view beside her card: five stars,
-                             "Mother cried. Then she asked who made it." and Keep over Back to the workshop.
-06_the_town.png              The town on the Bay of Naples: the forum, the harbour, the baths, the villas on the hill,
-                             the temple of Venus and the rival workshop.
-07_a_villa_dining_room.png   A finished floor visited from the town: peacocks round a Medusa in a villa's dining hall,
-                             five stars.
-08_festival_day.png          The job board on the day of the Vinalia, with a cook's notice that asks for wine and pays
-                             more for the festival. The next row of notices shows its top edge under them, as the
-                             board scrolls.
+01_lay_a_mosaic.png        "Lay a mosaic, tile by tile"
+                           A sea floor for the baths being laid: two dolphins, an octopus and two fish are down, and
+                           white marble is swept in round them, the tiles flying into place under the brush ring. The
+                           stone tray is below and the zoom buttons at the side. The script takes a burst of frames
+                           and keeps the first with three fifths of the white laid.
+02_design_floors.png       "Design floors your clients ask for"
+                           The design table: two doves facing each other across a flower on Livia's bedroom floor,
+                           the flower picked with the turn, mirror, bigger, smaller, Pair and remove buttons over it,
+                           her wishes ticked, five stars, and Start laying ready.
+03_clients_smile.png       "Make your clients smile"
+                           The finished sea floor in the bath's changing room, beside Gaius's card: five stars,
+                           "Children try to pick it up off the floor.", both wishes ticked, the pay and the
+                           reputation.
+04_workshop_and_dog.png    "A cozy workshop with your dog"
+                           The workshop on a sunny afternoon with its plants, wine jars and lamps, and the dog just
+                           patted, standing up in its basket, under the phone's top bar.
+05_dig_up_old_floors.png   "Dig up lost Roman floors"
+                           An old guard dog floor under a house, half scraped clean with the trowel: the dog and its
+                           red collar are out and the letters of CAVE come up through the dirt. The script takes a
+                           burst and keeps the first frame with less than half the dirt left.
+06_client_wishes.png       "Every client wants something new"
+                           Widow Cornelia comes in for an entrance hall floor: her story, what she wants, and the
+                           price slider with Shake on it.
+07_new_stones.png          "Unlock new stones and patterns"
+                           The chapters book open at chapter 4, Glass and gold: its story and peacock on the left,
+                           and the new stones, patterns, rooms and client it brought on the right.
+08_a_seaside_town.png      "Explore a seaside Roman town"
+                           The town on the Bay of Naples: the forum, the harbour, the baths, the villas on the hill,
+                           the temple of Venus and the rival workshop.
 
 Meets: 2 to 8 phone screenshots, JPEG or 24-bit PNG without alpha, each side 320 to 3,840 px, 16:9. A game needs at
 least three 16:9 landscape screenshots of at least 1920x1080 to be shown in Google Play's game recommendations; all
@@ -65,23 +79,18 @@ TABLET SCREENSHOTS
 tablet_7_inch_screenshots/    1920x1080 landscape (16:9), 24-bit PNG
 tablet_10_inch_screenshots/   2560x1440 landscape (16:9), 24-bit PNG
 
-Each folder holds the phone's eight scenes in the same order, taken at that window size with the phone interface, so
-the layout is the one a tablet of that shape gets. The 7-inch tablet has the phone's size, so its pictures are the
-phone's own.
+Each folder holds the phone's eight pictures in the same order with the same captions. The 7-inch tablet has the
+phone's size, so its pictures are the phone's own; the 10-inch tablet's are drawn 4 times instead of 3, so every
+picture shows exactly what the phone's does, with finer floors.
 
-01_the_workshop.png
-02_a_client_visits.png
-03_designing_her_floor.png
-04_laying_the_stones.png
-05_in_her_bedroom.png
-06_the_town.png
-07_a_villa_dining_room.png
-08_festival_day.png
-
-On the 10-inch tablet the painted pictures are drawn 6 times, which crops a little off their top and bottom, as the
-game does on that screen: the dog's basket reaches past the bottom edge. The bedroom and the villa beside their cards
-are drawn 4 and 5 times there, so their whole floors show, and the job board shows the names on the next row of notices
-under the first.
+01_lay_a_mosaic.png
+02_design_floors.png
+03_clients_smile.png
+04_workshop_and_dog.png
+05_dig_up_old_floors.png
+06_client_wishes.png
+07_new_stones.png
+08_a_seaside_town.png
 
 Meets: up to 8 screenshots for each tablet size, JPEG or 24-bit PNG without alpha, each side 320 to 3,840 px, the long
 side at most 2.3 times the short one. They are 16:9, as Google's large-screen guidance asks for a game to be featured
