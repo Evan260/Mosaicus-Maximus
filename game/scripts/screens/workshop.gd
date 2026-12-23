@@ -62,6 +62,8 @@ var _letter_waits := false
 
 func enter(_args: Dictionary) -> void:
 	Nav.whole_height = true
+	# The scroll rack, highest of the pieces, starts 34 picture rows down; the rows above it may hide under the bar.
+	Nav.rows_under_bar = 34
 	Story.morning(Game.state)
 	_root = Control.new()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -167,6 +169,8 @@ func _layout() -> void:
 	_edges.fit(Rect2(_room_rect.position - view.position, _room_rect.size), view.size)
 	_bar.position = Vector2(4, 3)
 	_fit_bar()
+	if not Nav.phone:
+		Nav.bar_bottom = _bar.position.y + _bar.size.y
 	if is_instance_valid(_popup):
 		_popup.reset_size()
 		_popup.position = ((s - _popup.size) * 0.5).floor()

@@ -107,7 +107,15 @@ func scale_factor() -> int:
 	var window := get_viewport().get_visible_rect().size
 	if phone:
 		return phone_ui_scale(window, Settings.ui_scale_step)
-	return ui_scale_for(window, Settings.ui_scale_step)
+	# A window smaller than the screen keeps the interface as large as the whole screen would draw it, as far as 480 by
+	# 270 still fits, so shrinking the window, or a window on a dense screen such as a Mac's, never shrinks the words;
+	# the player's interface size then steps from there.
+	var most := maxi(1, int(minf(window.x / BASE.x, window.y / BASE.y)))
+	var k := ui_scale_for(window)
+	var screen := Vector2(DisplayServer.screen_get_size(get_window().current_screen))
+	if screen.x > 0.0:
+		k = maxi(k, mini(ui_scale_for(screen), most))
+	return clampi(k + Settings.ui_scale_step, 1, most)
 
 
 ## A phone is held close but its screen is small, so the interface is drawn as large as 480 by 270 still fits; the
@@ -184,9 +192,27 @@ var whole_height := false:
 				_fit()
 
 
-## Screen pixels per picture pixel.
+## On a computer, where a whole_height screen's top bar ends, in interface pixels, and how many of the picture's top
+## rows may lie under it: the workshop keeps its board and scroll rack clear of its bar. Every new screen starts without.
+var bar_bottom := 0.0:
+	set(value):
+		if value != bar_bottom:
+			bar_bottom = value
+			if _fitted != Vector2.ZERO:
+				_fit()
+var rows_under_bar := 0
+
+
+## Screen pixels per picture pixel; a whole_height picture is drawn smaller rather than hide more than rows_under_bar
+## of its rows under the top bar.
 func picture_scale() -> int:
-	return picture_scale_for(get_viewport().get_visible_rect().size, phone or whole_height)
+	var window := get_viewport().get_visible_rect().size
+	var k := picture_scale_for(window, phone or whole_height)
+	if whole_height and not phone and bar_bottom > 0.0:
+		var bar := bar_bottom * scale_factor()
+		while k > 1 and _origin_y(window, k) + rows_under_bar * k < bar:
+			k -= 1
+	return k
 
 
 ## One step under what fits the window, or what fits on a small window, moved by the player's interface size, but never
@@ -215,10 +241,13 @@ static func picture_scale_for(window: Vector2, whole_height := false) -> int:
 func picture_origin() -> Vector2:
 	var window := get_viewport().get_visible_rect().size
 	var k := picture_scale()
-	var origin := ((window - BASE * k) * 0.5).floor()
+	return Vector2(floorf((window.x - BASE.x * k) * 0.5), _origin_y(window, k))
+
+
+func _origin_y(window: Vector2, k: int) -> float:
 	if whole_height and not phone and window.y > BASE.y * k:
-		origin.y = window.y - BASE.y * k
-	return origin
+		return window.y - BASE.y * k
+	return floorf((window.y - BASE.y * k) * 0.5)
 
 
 ## The part of the pictures the window shows, in picture pixels.
@@ -267,6 +296,8 @@ func go(screen: String, args: Dictionary = {}) -> void:
 		c.queue_free()
 	_forget_screen_listeners()
 	whole_height = false
+	bar_bottom = 0.0
+	rows_under_bar = 0
 	await get_tree().process_frame
 	if _closed:
 		return
