@@ -14,7 +14,8 @@ const UI_FIT_WIDTH := 400.0
 const SMALL_HEIGHT := 800.0
 ## The most of the pictures' 480 by 270 view a scale may cut off each side to fill the window.
 const MOST_CROP := 0.12
-## The most picture pixels a phone may cut off the top and the bottom: the workshop's table and the dog's basket stop 4 short of the bottom.
+## The most picture pixels a phone, or the workshop anywhere, may cut off the top and the bottom: the workshop's table and the
+## dog's basket stop 4 short of the bottom, and its board and scroll rack hang just under the top bar.
 const PHONE_MOST_CUT := 4.0
 const SCREENS := {
 	"title": "res://scripts/screens/title.gd",
@@ -174,9 +175,18 @@ func _on_node_added(node: Node) -> void:
 		TouchScroll.attach.call_deferred(node)
 
 
+## Set by a screen whose picture must show its whole height, as the workshop's does; every new screen starts without it.
+var whole_height := false:
+	set(value):
+		if value != whole_height:
+			whole_height = value
+			if _fitted != Vector2.ZERO:
+				_fit()
+
+
 ## Screen pixels per picture pixel.
 func picture_scale() -> int:
-	return picture_scale_for(get_viewport().get_visible_rect().size, phone)
+	return picture_scale_for(get_viewport().get_visible_rect().size, phone or whole_height)
 
 
 ## One step under what fits the window, or what fits on a small window, moved by the player's interface size, but never
@@ -188,20 +198,27 @@ static func ui_scale_for(window: Vector2, step: int = 0) -> int:
 	return clampi(fit - finer + step, 1, most)
 
 
-## The smallest scale that covers the window when it crops only a little, else the largest that fits.
-static func picture_scale_for(window: Vector2, on_phone := false) -> int:
+## The smallest scale that covers the window when it crops only a little, else the largest that fits; with whole_height
+## (a phone, or the workshop) it may cut only a few pixels off the top and bottom.
+static func picture_scale_for(window: Vector2, whole_height := false) -> int:
 	var fits := maxi(1, int(minf(window.x / BASE.x, window.y / BASE.y)))
 	var covers := maxi(1, ceili(maxf(window.x / BASE.x, window.y / BASE.y)))
 	var crop := (BASE * covers - window) * 0.5 / (BASE * covers)
-	# A phone is wider than the pictures, so covering it cuts their top and bottom, where the workshop's table and dog lie.
-	if on_phone and (BASE.y * covers - window.y) * 0.5 / covers > PHONE_MOST_CUT:
+	# Covering a wide window cuts the top and bottom, where the workshop's table and dog lie and its top bar sits.
+	if whole_height and (BASE.y * covers - window.y) * 0.5 / covers > PHONE_MOST_CUT:
 		return fits
 	return covers if maxf(crop.x, crop.y) <= MOST_CROP else fits
 
 
-## Where the pictures' 480 by 270 view starts in the window, in screen pixels: centred.
+## Where the pictures' 480 by 270 view starts in the window, in screen pixels: centred, except that on a computer a
+## whole_height picture shorter than the window stands on its bottom, so the room left over goes behind the top bar.
 func picture_origin() -> Vector2:
-	return ((get_viewport().get_visible_rect().size - BASE * picture_scale()) * 0.5).floor()
+	var window := get_viewport().get_visible_rect().size
+	var k := picture_scale()
+	var origin := ((window - BASE * k) * 0.5).floor()
+	if whole_height and not phone and window.y > BASE.y * k:
+		origin.y = window.y - BASE.y * k
+	return origin
 
 
 ## The part of the pictures the window shows, in picture pixels.
@@ -249,6 +266,7 @@ func go(screen: String, args: Dictionary = {}) -> void:
 	for c in pictures.get_children():
 		c.queue_free()
 	_forget_screen_listeners()
+	whole_height = false
 	await get_tree().process_frame
 	if _closed:
 		return

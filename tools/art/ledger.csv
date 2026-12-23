@@ -160,3 +160,8 @@ time,kind,name,cost_usd,cost_generations,usd_left
 2026-12-03T21:24:05,inpaint,tools/art/sources/workshop2/up_amphorae.png,0.0228,0,2.4305
 2026-12-03T21:24:25,inpaint,tools/art/sources/workshop2/up_lamps.png,0.0271,0,2.4034
 2026-12-03T21:25:16,inpaint,tools/art/sources/workshop2/step5.png,0.0229,0,2.3805
+2026-12-23T13:33:55,inpaint,/private/tmp/claude-502/s/348649279136/scratchpad/ws/step5_a.png,0.0243,0,13.9112
+2026-12-23T13:34:29,inpaint,/private/tmp/claude-502/s/348649279136/scratchpad/ws/step6_a.png,0.0235,0,13.8877
+2026-12-23T13:35:13,inpaint,/private/tmp/claude-502/s/348649279136/scratchpad/ws/step6_b.png,0.0237,0,13.8640
+2026-12-23T13:39:01,inpaint,/private/tmp/claude-502/s/348649279136/scratchpad/ws/step5_b.png,0.0241,0,13.8399
+2026-12-23T13:39:38,inpaint,/private/tmp/claude-502/s/348649279136/scratchpad/ws/step5_c.png,0.0242,0,13.8157

@@ -1409,6 +1409,9 @@ func test_the_pictures_fill_the_window_by_a_whole_scale() -> void:
 	check(Nav.picture_scale_for(Vector2(3216, 1440), true) == 5, "a 20:9 phone keeps the room's whole height, so the table and the dog show")
 	check(Nav.picture_scale_for(Vector2(2400, 1080), true) == 4, "and so does a smaller one")
 	check(Nav.picture_scale_for(Vector2(1280, 800), true) == 3, "a tablet that loses only a pixel or two top and bottom still fills the screen")
+	check(Nav.picture_scale_for(Vector2(1280, 720), true) == 2, "the workshop keeps its whole height at 720p, so the top bar clears the board and the basket shows whole")
+	check(Nav.picture_scale_for(Vector2(1366, 768), true) == 2, "and on a 1366 by 768 laptop")
+	check(Nav.picture_scale_for(Vector2(1920, 1080), true) == 4, "while 1080p still shows it exactly four times")
 
 
 func test_the_interface_size_setting_steps_round_three_sizes() -> void:

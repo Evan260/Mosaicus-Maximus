@@ -18,7 +18,7 @@ const PIECES := [
 ]
 const UPGRADE_PIECES := ["plants", "amphorae", "lamps"]
 const DOOR := Rect2(80, 48, 84, 186)
-const BASKET := Vector2(318, 240)
+const BASKET := Vector2(324, 229)
 ## Where the lamps' flames are, and how far their light reaches into the room, once lamps are bought.
 const FLAMES := [[Vector2(164, 28), 175.0], [Vector2(302, 34), 145.0]]
 
@@ -61,6 +61,7 @@ var _letter_waits := false
 
 
 func enter(_args: Dictionary) -> void:
+	Nav.whole_height = true
 	Story.morning(Game.state)
 	_root = Control.new()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE

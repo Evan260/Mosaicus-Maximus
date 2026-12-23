@@ -105,7 +105,8 @@ def basket_front():
     """The basket's woven front wall, everything below the blanket, drawn over the dog so it lies inside the basket."""
     bed = np.asarray(Image.open(OUT / "bed.png").convert("RGBA")).copy()
     rgb = bed[..., :3].astype(np.int16)
-    blanket = (rgb[..., 1] < 70) & (rgb[..., 0] - rgb[..., 1] > 60) & (bed[..., 3] > 0)
+    # The blanket's reds are far redder than the wicker's darkest browns, which a looser test takes for blanket.
+    blanket = (rgb[..., 1] < 70) & (rgb[..., 0] - rgb[..., 1] > 95) & (bed[..., 3] > 0)
     if not blanket.any():
         Image.fromarray(bed).save(OUT / "bed_front.png")
         return
