@@ -61,6 +61,8 @@ SHOTS = {
     "react_gaius": 7,
     "react_trimalchio": 7,
     "react_livia": 7,
+    "last_stones": 14,
+    "one_tile_loop": 13,
 }
 # Each cut's shots, its frame, where its shots are kept and where it is written.
 CUTS = {
@@ -90,6 +92,8 @@ SHORTS = {
     "first_vs_last": ("first_vs_last", ["first_pour", "last_pour", "endcard"]),
     "client_reviews": ("client_reviews", ["react_cornelia", "react_gaius", "react_trimalchio", "react_livia", "endcard"]),
     "biggest_floor": ("biggest_floor", ["forum_pour", "endcard"]),
+    "last_stones": ("last_stones", ["last_stones"]),
+    "one_tile_loop": ("one_tile_loop", ["one_tile_loop"]),
 }
 for _cut, (_folder, _shots) in SHORTS.items():
     CUTS[_cut] = {"shots": _shots, "size": (1080, 1920), "dir": WORK / "short_shots",
@@ -165,12 +169,13 @@ def mp4_copy(avi):
     # The AAC encoder overshoots sharp clicks by about 2 dB, so peaks are held at -3 dBTP to stay under 0 once encoded.
     level = "loudnorm=I=-16:TP=-3:LRA=11"
     # A first pass measures the sound, so the copy is brought to the level by one steady change rather than a guess.
-    probe = subprocess.run([str(FFMPEG), "-hide_banner", "-i", str(avi), "-vn", "-af", level + ":print_format=json", "-f", "null", "-"],
+    probe = subprocess.run([str(FFMPEG), "-hide_banner", "-ss", f"{1 / FPS:.6f}", "-i", str(avi), "-vn", "-af", level + ":print_format=json", "-f", "null", "-"],
                            capture_output=True, text=True, check=True)
     m = json.loads(probe.stderr[probe.stderr.rindex("{"):probe.stderr.rindex("}") + 1])
     level += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-i", str(avi), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
+    # The first frame goes, picture and sound together, since the captions' layer is only drawn from the second.
+    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-ss", f"{1 / FPS:.6f}", "-i", str(avi), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
                     "-pix_fmt", "yuv420p", "-af", level, "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", str(avi.with_suffix(".mp4"))], check=True)
 

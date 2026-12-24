@@ -897,8 +897,9 @@ func _aim(screen: Node, at: Vector2, across: float, y: float, seconds := 0.0) ->
 	glide.parallel().tween_property(screen.cam, "position", pos, seconds)
 
 
-## Moves the brush along a path at a steady pace, laying the given stone, or every stone, under it as it goes.
-func _brush_along(screen: Node, path: PackedVector2Array, seconds: float, stone := -1) -> void:
+## Moves the brush along a path at a steady pace, laying the given stone, or every stone, under it as it goes; with an area
+## of the floor in design pixels, only the tiles inside it.
+func _brush_along(screen: Node, path: PackedVector2Array, seconds: float, stone := -1, inside := Rect2()) -> void:
 	var view: FloorView = screen.floor_view
 	var length := 0.0
 	for k in range(1, path.size()):
@@ -920,11 +921,28 @@ func _brush_along(screen: Node, path: PackedVector2Array, seconds: float, stone 
 			else:
 				next = at.move_toward(next, step)
 				step = 0.0
-			view.brush(at, next, screen.brush_radius(), stone)
+			if inside.has_area():
+				_brush_inside(view, at, next, screen.brush_radius(), stone, inside)
+			else:
+				view.brush(at, next, screen.brush_radius(), stone)
 			at = next
 		screen._demo_prev = at
 	screen.cursor.visible = false
 	screen._demo_prev = Vector2.INF
+
+
+## The floor's own brush, rippling out from its centre, but laying only the tiles inside an area in design pixels.
+func _brush_inside(view: FloorView, from: Vector2, to: Vector2, radius: float, stone: int, inside: Rect2) -> void:
+	var a := from / FloorView.WORLD
+	var b := to / FloorView.WORLD
+	var r := radius / FloorView.WORLD
+	var steps := maxi(1, int(a.distance_to(b) / (r * 0.35)))
+	for k in steps + 1:
+		var p := a.lerp(b, float(k) / steps)
+		for i in view.layout.tiles_near(p, r):
+			if view._start[i] < FloorView.UNSET or (stone >= 0 and view.layout.stone[i] != stone) or not inside.has_point(view.layout.pos[i]):
+				continue
+			view._schedule(i, view.now + view.layout.pos[i].distance_to(p) / r * FloorView.RIPPLE)
 
 
 ## A thicker ring round the brush, so it still shows when the floor is seen whole and the brush's own thin ring is lost.
@@ -1407,6 +1425,371 @@ func _shot_dev_aaa_tease() -> void:
 	screen.brush_tiles = 6.0
 	await _until("7:Nevertheless")
 	await _drag_brush(screen, [_zigzag(screen, Rect2(Vector2(size.x * 0.2, 0), Vector2(size.x * 0.6, size.y)), screen.brush_radius())], 3.2)
+
+
+# The ancient pixel art short ---------------------------------------------------
+
+## The guard dog floor at a front door, as at a house in Pompeii: a black dog over the words CAVE CANEM, on white.
+func _guard_dog_floor() -> FloorDesign:
+	var d := Samples.make("cave")
+	d.ground = "white_marble"
+	for p in d.placements:
+		if p["motif"] == "dog":
+			# The dog sits a little higher and smaller than in the sample, so its paws stay clear of the word CAVE.
+			p["size"] = 16.0
+			p["y"] = 11.6
+			p["stones"] = {"1": "black_stone", "2": "grey_stone", "3": "white_marble", "4": "red_marble", "5": "pink_marble"}
+	return d
+
+
+## Lays the given tiles over a few seconds, rippling out from a point in tiles, each ring a moment after the last.
+func _rain_tiles(view: FloorView, tiles: Array, from: Vector2, seconds: float) -> void:
+	var at := from * view.layout.px
+	var far := 0.001
+	for i in tiles:
+		far = maxf(far, view.layout.pos[i].distance_to(at))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in tiles:
+		if view._start[i] >= FloorView.UNSET:
+			view._schedule(i, view.now + view.layout.pos[i].distance_to(at) / far * seconds + rng.randf() * 0.08)
+
+
+## Draws the camera back from a point to a wider view, an even share closer each frame, as a long zoom looks steady.
+func _pull_back(screen: Node, from: Vector2, from_across: float, to: Vector2, to_across: float, y: float, seconds: float) -> void:
+	var tw: float = screen.floor_view.tile_world()
+	var frame := get_viewport().get_visible_rect().size
+	var glide := create_tween()
+	glide.tween_method(func(u: float) -> void:
+		var e := u * u * (3.0 - 2.0 * u)
+		var across := from_across * pow(to_across / from_across, e)
+		var zoom := frame.x / (across * tw)
+		var at := from.lerp(to, e)
+		screen.cam.zoom = Vector2.ONE * zoom
+		screen.cam.position = at * tw - Vector2(0, y - frame.y / 2.0) / zoom, 0.0, 1.0, seconds)
+
+
+## Romans made pixel art: close on a few stones of the sea floor, drawing back until the whole picture shows.
+func _shot_pix_zoom() -> void:
+	_dev_begin()
+	var d := Samples.make("sea")
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	view.show_finished()
+	var octopus: Dictionary = d.placements[0]
+	var start := _tiles_rect(octopus).get_center() + Vector2(0, -2.5)
+	_aim(screen, start, 6.0, 1290.0)
+	await _until("start", -0.1)
+	_pull_back(screen, start, 6.0, Vector2(d.w, d.h) * 0.5, d.w + 2.0, 1290.0, _plan.cue("0:ago") + 0.2 - _video_now())
+
+
+## Thousands of tiny stone squares: the fountain house's floor rained in from its middle out as the view draws back.
+func _shot_pix_rain() -> void:
+	_dev_begin()
+	var d := Samples.make("apse")
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var middle := Vector2(d.w, d.h) * 0.5
+	_aim(screen, middle, d.w * 0.55, 1290.0)
+	await _until("1:Their", -0.1)
+	_aim(screen, middle, d.w + 4.0, 1290.0, _plan.cue("1:Each") - _video_now())
+	_rain(view, middle, _plan.cue("1:squares") - _video_now())
+
+
+## Each stone is one pixel: from the whole sea floor, close in on one stone of the octopus, which the arrow points at.
+func _shot_pix_one() -> void:
+	_dev_begin()
+	var d := Samples.make("sea")
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	view.show_finished()
+	var one := _tile_in(view, d.placements[0], Vector2(0.5, 0.25), "pink_marble")
+	var at := view.layout.pos[one] / view.layout.px
+	_aim(screen, Vector2(d.w, d.h) * 0.5, d.w + 2.0, 1290.0)
+	await _until("1:Each", -0.05)
+	_pull_back(screen, Vector2(d.w, d.h) * 0.5, d.w + 2.0, at, 7.5, 1300.0, _plan.cue("1:one") - 0.1 - _video_now())
+
+
+## And they set every one by hand: the sea floor's dolphin swept in, its blue glass glowing where it goes.
+func _shot_pix_hand() -> void:
+	_dev_begin()
+	var d := Samples.make("sea")
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var dolphin := _tiles_rect(d.placements[1])
+	var blue := Stones.index("blue_glass")
+	var rest := PackedInt32Array()
+	for i in view.layout.tile_count():
+		var t := view.layout.pos[i] / view.layout.px
+		if not (view.layout.stone[i] == blue and dolphin.grow(1.0).has_point(t)):
+			rest.append(i)
+	view.prelay(rest)
+	_aim(screen, dolphin.get_center(), dolphin.size.x * 1.5, 1290.0)
+	screen.select_stone(blue)
+	screen.brush_tiles = 1.6
+	_bold_ring(screen)
+	await _until("1:And", -0.05)
+	var tw := view.tile_world()
+	await _brush_along(screen, _sweep(view, blue, Rect2(dolphin.grow(1.0).position * tw, dolphin.grow(1.0).size * tw), screen.brush_radius()), _plan.cue("2:My") - 0.15 - _video_now(), blue)
+	screen.select_stone(-1)
+
+
+## The front door in Pompeii: the doorstep's border down and its picture in chalk; the dog rains in as the narrator names
+## it, the letters glow and are swept in as he says them, and the white ground follows on "beware".
+func _shot_pix_dog() -> void:
+	_dev_begin()
+	var d := _guard_dog_floor()
+	var screen: Node = await _dev_floor(d)
+	var view: FloorView = screen.floor_view
+	var px := view.layout.px
+	var inner := Rect2(5, 5, d.w - 10, d.h - 10)
+	var border := PackedInt32Array()
+	var dog := []
+	var dog_rect := _tiles_rect(d.placements[0]).grow(0.5)
+	var white := Stones.index("white_marble")
+	for i in view.layout.tile_count():
+		var t := view.layout.pos[i] / px
+		if not inner.has_point(t):
+			border.append(i)
+		elif dog_rect.has_point(t) and view.layout.stone[i] != white:
+			dog.append(i)
+	view.prelay(border)
+	# The floor is marked grouted and polished from the start, so it stays clean once the last stone lands.
+	for i in view._state_w() * view._state_h():
+		view._state[i * 3] = 255
+		view._state[i * 3 + 1] = 255
+	view._state_dirty = true
+	view._chalk.modulate = Color(1.2, 1.2, 1.2, 1.6)
+	var middle := Vector2(d.w, d.h) * 0.5
+	_aim(screen, middle, d.w + 4.0, 1290.0)
+	await _until("2:My", -0.1)
+	_aim(screen, dog_rect.get_center(), dog_rect.size.x + 6.0, 1290.0, _plan.cue("2:dog") - _video_now())
+	await _until("2:dog", -0.1)
+	_rain_tiles(view, dog, dog_rect.get_center(), 0.8)
+	await _until("2:words")
+	var letters := _tiles_rect(d.placements[1]).grow(1.0)
+	var art := letters.merge(dog_rect)
+	_aim(screen, art.get_center(), maxf(art.size.x + 8.0, d.w - 6.0), 1290.0, 0.6)
+	var black := Stones.index("black_stone")
+	screen.select_stone(black)
+	await _until("2:kah-vay", -0.1)
+	screen.brush_tiles = 2.4
+	var tw := view.tile_world()
+	await _brush_along(screen, _sweep(view, black, Rect2(letters.position * tw, letters.size * tw), screen.brush_radius()), _plan.cue("2:Beware") - 0.15 - _video_now(), black)
+	screen.select_stone(-1)
+	await _until("2:Beware", -0.05)
+	view.lay_rest(0.6)
+
+
+## It's still there today: the guard dog floor finished in an entrance hall, the light running over it, drifting closer.
+func _shot_pix_room() -> void:
+	_dev_begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 72
+	var job := JobFactory._named("cornelia", Game.state, rng)
+	job["asked"] = job["budget"]
+	job["expected"] = 0.5
+	var d := _guard_dog_floor()
+	Nav.go("reveal", {"design": d, "job": job})
+	await _screen_open("reveal")
+	for k in 120:
+		if Nav.current._room != null:
+			break
+		await get_tree().process_frame
+	Nav.current._card.visible = false
+	var at := _room_middle(d.room)
+	var from := _video_now()
+	var shone := false
+	while true:
+		if not shone and _video_now() >= _plan.cue("3:still") - 0.2:
+			shone = true
+			Nav.current._floor.shine(0.0, 1.8)
+		var u := clampf((_video_now() - from) / maxf(_plan.total - from, 1.0), 0.0, 1.0)
+		await _zoom_ui(lerpf(PIX_ROOM_ZOOM, PIX_ROOM_ZOOM * 1.1, u), at)
+
+
+## How far the pixel art short's last shot zooms the interface for the entrance hall to fill the tall frame.
+const PIX_ROOM_ZOOM := 5.0
+
+
+# The second round of shorts ---------------------------------------------------
+
+## Waits until the recording reaches a moment, in seconds; frames are the clock, since a floor takes a varying number of
+## frames to set out and the edit's counter must tick with each stone.
+func _at(seconds: float) -> void:
+	while Engine.get_frames_drawn() < seconds * 30.0:
+		await get_tree().process_frame
+
+
+## A peacock as wide as a short's frame, on white marble in a plaited border.
+func _peacock_tall() -> FloorDesign:
+	var d := FloorDesign.for_room("vestibule")
+	d.w = 34
+	d.h = 42
+	d.ground = "white_marble"
+	d.set_border("braid")
+	d.add("peacock", d.w * 0.5, d.h * 0.5, 28)
+	return d
+
+
+## The tile of a stone nearest a point of a placed motif, the point given as a share of the motif's width and height.
+func _tile_in(view: FloorView, p: Dictionary, share: Vector2, stone_id: String) -> int:
+	var r := _tiles_rect(p)
+	var at := (r.position + r.size * share) * view.layout.px
+	var st := Stones.index(stone_id)
+	var best := -1
+	var best_d := INF
+	for i in view.layout.tile_count():
+		var dist := view.layout.pos[i].distance_to(at)
+		if view.layout.stone[i] == st and dist < best_d:
+			best = i
+			best_d = dist
+	return best
+
+
+## Glides the pointer's tip onto a point of the floor in world pixels, following it as the view moves.
+func _glide_on_floor(screen: Node, world: Vector2, seconds: float) -> void:
+	var cam: Camera2D = screen.cam
+	var from: Vector2 = cam.position + (_pointer.position - get_viewport().get_visible_rect().size * 0.5) / cam.zoom
+	var tw := create_tween()
+	tw.tween_method(func(u: float) -> void:
+		_pointer.position = _on_screen(screen, from.lerp(world, u * u * (3.0 - 2.0 * u))), 0.0, 1.0, seconds)
+	await tw.finished
+
+
+## When the last stones' short starts in its recording, and each stone's click from then on, in seconds.
+const LAST_START := 2.0
+const LAST_CLICKS := [1.2, 2.4, 3.6, 4.8, 6.6]
+
+
+## A finished sea floor with five stones missing, each gap ringed in gold as an old floor's last gaps are. Each is set with
+## a click, the octopus's eye last, and the floor is grouted and polished at once and shines.
+func _shot_last_stones() -> void:
+	var d := _peacock_tall()
+	Dev.args.merge({"no-hud": ""}, true)
+	Nav.go("floor", {"design": d})
+	var screen := await _floor_ready()
+	screen.cursor.visible = false
+	var view: FloorView = screen.floor_view
+	var bird: Dictionary = d.placements[0]
+	var gaps := [
+		_tile_in(view, bird, Vector2(0.56, 0.13), "yellow_marble"),
+		_tile_in(view, bird, Vector2(0.86, 0.52), "green_glass"),
+		_tile_in(view, bird, Vector2(0.36, 0.9), "yellow_marble"),
+		_tile_in(view, bird, Vector2(0.4, 0.62), "turquoise_glass"),
+		_tile_in(view, bird, Vector2(0.08, 0.22), "turquoise_glass"),
+	]
+	view.setup_restoration(PackedInt32Array(gaps))
+	view._finish_channel(2)
+	var middle := Vector2(d.w, d.h) * 0.5
+	_aim(screen, middle, d.w + 2.0, 1040.0)
+	_pointer.scale = Vector2.ONE * 6.0
+	# The pointer comes in from beyond the frame's right edge and leaves the same way, so the loop has no pointer jump.
+	_pointer.position = (get_viewport().get_visible_rect().size * Vector2(1.05, 0.9)).round()
+	_pointer.visible = true
+	# Each stone is shown closer, the view gliding from gap to gap with the pointer, then drawing back for the shine.
+	var close := d.w * 0.7
+	var half := Vector2(close, close * 16.0 / 9.0) * 0.5
+	for k in gaps.size():
+		var tiles := view.layout.pos[gaps[k]] / view.layout.px
+		var click := LAST_START + float(LAST_CLICKS[k])
+		var lead := 1.3 if k == 0 else 0.8
+		await _at(click - lead)
+		var aim := Vector2(clampf(tiles.x, half.x - 1.0, d.w - half.x + 1.0), clampf(tiles.y, half.y - 3.0, d.h - half.y + 3.0))
+		_aim(screen, aim, close, 1040.0, lead - 0.2)
+		await _glide_on_floor(screen, tiles * view.tile_world(), lead - 0.1)
+		await _at(click - 0.05)
+		_tap()
+		screen.select_repair_stone(view.layout.stone[gaps[k]])
+		var at := tiles * view.tile_world()
+		screen._stroke(at, at)
+	while view.gaps_left() > 0 or not view.repairs_done():
+		await get_tree().process_frame
+	await _at(LAST_START + float(LAST_CLICKS[-1]) + 0.25)
+	view.finish_repairs()
+	view.wash(0.5)
+	view.shine(0.15, 1.4)
+	Audio.glissando()
+	_aim(screen, middle, d.w + 2.0, 1040.0, 1.2)
+	_glide((get_viewport().get_visible_rect().size * Vector2(1.05, 0.9)).round(), 0.8)
+
+
+## The tile loop's floor: a strip of identical sun panels one above another, so laying one and moving down to the next
+## ends on the same picture it began with.
+const LOOP_BAND := 22
+const LOOP_START := 2.0
+
+
+func _sun_strip() -> FloorDesign:
+	var d := FloorDesign.for_room("corridor")
+	d.w = 24
+	d.h = LOOP_BAND * 4
+	d.ground = "white_marble"
+	d.set_border("plain")
+	for k in 4:
+		d.add("sun", d.w * 0.5, LOOP_BAND * (k + 0.5), 17)
+	return d
+
+
+## Grouts and polishes a band of the tile loop's floor at once, the band as rows of tiles from its top.
+func _finish_band(view: FloorView, band: int) -> void:
+	var w := view._state_w()
+	for y in view._state_h():
+		var mid := (y + 0.5) * FloorView.STATE_DIV / view.layout.px
+		if mid >= band * LOOP_BAND and mid < (band + 1) * LOOP_BAND:
+			for x in w:
+				view._state[(y * w + x) * 3] = 255
+				view._state[(y * w + x) * 3 + 1] = 255
+	view._state_dirty = true
+
+
+## One sun panel laid stone by stone, each glowing where it goes and swept in, then grouted with the sponge, polished
+## with the cloth and shining, and the view moves down to the bare panel below, which looks just as it did at the start.
+func _shot_one_tile_loop() -> void:
+	var d := _sun_strip()
+	Dev.args.merge({"no-hud": "", "auto-lay": "", "auto-lay-start": "99999"}, true)
+	Nav.go("floor", {"design": d})
+	var screen := await _floor_ready()
+	screen.cursor.visible = false
+	var view: FloorView = screen.floor_view
+	var px := view.layout.px
+	var above := PackedInt32Array()
+	var mine := []
+	for i in view.layout.tile_count():
+		var y := view.layout.pos[i].y / px
+		if y < LOOP_BAND:
+			above.append(i)
+		elif y < LOOP_BAND * 2:
+			mine.append(i)
+	view.prelay(above)
+	_finish_band(view, 0)
+	view._show_wiped(true)
+	_aim(screen, Vector2(d.w * 0.5, LOOP_BAND * 1.5), d.w + 3.0, 1000.0)
+	var band := Rect2(0, LOOP_BAND * px, view.layout.w, LOOP_BAND * px)
+	var world := Rect2(band.position * FloorView.WORLD, band.size * FloorView.WORLD)
+	screen.brush_tiles = 2.2
+	var radius: float = screen.brush_radius()
+	var order := [["terracotta", 0.6], ["gold", 0.8], ["yellow_marble", 0.8], ["black_stone", 0.55], ["white_marble", 1.3]]
+	await _at(LOOP_START)
+	for step in order:
+		var st := Stones.index(step[0])
+		screen.select_stone(st)
+		await _brush_along(screen, _sweep(view, st, world, radius), float(step[1]), st, band)
+	screen.select_stone(-1)
+	await _brush_along(screen, _zigzag(screen, Rect2(0, LOOP_BAND, d.w, LOOP_BAND), radius), 0.45, -1, band)
+	await _at(LOOP_START + 4.7)
+	view.phase = FloorView.Phase.GROUT
+	screen.brush_tiles = 2.6
+	var wipe := Rect2(1.5, LOOP_BAND + 1.0, d.w - 3.0, LOOP_BAND - 1.0 - screen.brush_tiles * 2.0)
+	for tool in ["sponge", "cloth"]:
+		screen.tool = tool
+		await _drag_brush(screen, [_zigzag(screen, wipe, screen.brush_radius() * 0.8)], 1.25)
+		await _wait(0.05)
+	_finish_band(view, 1)
+	view._shimmer_tiles(mine, 0.05, 0.9)
+	Audio.glissando()
+	await _at(LOOP_START + 8.2)
+	_aim(screen, Vector2(d.w * 0.5, LOOP_BAND * 2.5), d.w + 3.0, 1000.0, 1.1)
 
 
 # The pointer ------------------------------------------------------------------

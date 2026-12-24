@@ -127,6 +127,29 @@ EPISODES = {
                        "Mosaicus Maximus is out now and free to try at slowsundaygames.com.\n\n"
                        "#gamedev #solodev #godot #indiegame #pixelart",
     },
+    # An ad in the dev log's voice, so it goes with the other ads, with their thumbnail and description, at -16 LUFS.
+    "pixel_art": {
+        "folder": "short_ancient_pixel_art",
+        "ad": True,
+        "lufs": -16.0,
+        "takes": [
+            "Romans made pixel art. Two thousand years ago.",
+            "Their floors were made of thousands of tiny stone squares. Each stone is one pixel. And they set every "
+            "single one by hand.",
+            "My favourite is at the front door of a house in Pompeii, a Roman town. A dog, and two words. Kah-vay "
+            "kah-nem. Beware of the dog!",
+            "It's still there today. So I made a game where you lay them yourself.",
+        ],
+        "shots": ["pix_zoom", "pix_rain", "pix_one", "pix_hand", "pix_dog", "pix_room"],
+        "title": "Romans Made Pixel Art 2,000 Years Ago",
+        "description": "Free to try at slowsundaygames.com (link in bio)\n\n"
+                       "Roman floors were made of thousands of tiny stone squares, set one by one by hand. At the "
+                       "front door of a house in Pompeii, a black dog and the words CAVE CANEM, beware of the dog, "
+                       "are still there today. Mosaicus Maximus is a cozy game about running a Roman mosaic workshop "
+                       "on the Bay of Naples.\n\n"
+                       "Music: \"Bard's Tales: Peaceful Harp Music Pack\" (LITE edition) by Amos Cháb (Mythago Music)\n\n"
+                       "#cozygames #indiegame #pixelart #mosaic #history #shorts",
+    },
 }
 
 
@@ -195,8 +218,12 @@ def record(shot, name, voice_dir):
     sys.exit(f"{shot} would not record in full")
 
 
+def out_folder(episode):
+    return (trailer.VIDEOS / "ads" if episode.get("ad") else DEV_LOGS) / episode["folder"]
+
+
 def render(name, episode, voice_dir, music):
-    folder = DEV_LOGS / episode["folder"]
+    folder = out_folder(episode)
     folder.mkdir(parents=True, exist_ok=True)
     stem = episode["folder"] + ("" if music else "_no_music")
     avi = trailer.WORK / f"{stem}.avi"
@@ -204,15 +231,16 @@ def render(name, episode, voice_dir, music):
                    "res://tools/trailer/devlog.tscn", "--", f"--window={SIZE[0]}x{SIZE[1]}", "--no-save",
                    f"--shots={SHOTS}", f"--voice={voice_dir}", f"--episode={name}", *([] if music else ["--no-music"])], SIZE)
     mp4 = folder / f"{stem}.mp4"
-    encode(avi, mp4)
+    encode(avi, mp4, episode.get("lufs", -14.0))
     avi.unlink()
     print(f"ready: {mp4}")
     return mp4
 
 
-def encode(avi, mp4):
-    """H.264 in standard HD colours, the sound set to -14 LUFS in two passes so the level holds for the whole video."""
-    target = "I=-14:TP=-1.5:LRA=11"
+def encode(avi, mp4, lufs=-14.0):
+    """H.264 in standard HD colours, the sound set to -14 LUFS, or the level given, in two passes so the level holds for
+    the whole video."""
+    target = f"I={lufs:g}:TP=-1.5:LRA=11"
     # The first frame goes, picture and sound together, since the captions' layer is only drawn from the second.
     source = ["-ss", f"{1 / trailer.FPS:.6f}", "-i", str(avi)]
     probe = subprocess.run([str(trailer.FFMPEG), "-hide_banner", *source, "-af", f"loudnorm={target}:print_format=json",
@@ -228,11 +256,11 @@ def encode(avi, mp4):
                     "-movflags", "+faststart", str(mp4)], check=True)
 
 
-def cover(mp4, folder, voice_dir):
+def cover(mp4, folder, voice_dir, name="cover.png"):
     """The thumbnail: the frame of the video the edit marks as its cover, which devlog.gd writes the time of."""
     at = float((voice_dir / "cover.txt").read_text())
     subprocess.run([str(trailer.FFMPEG), "-y", "-loglevel", "error", "-ss", f"{at:.3f}", "-i", str(mp4), "-frames:v", "1",
-                    str(folder / "cover.png")], check=True)
+                    str(folder / name)], check=True)
 
 
 def editor_still(out):
@@ -273,12 +301,13 @@ def main():
             episode["cards"](voice_dir / "cards")
         if episode.get("editor") and not (voice_dir / "editor.png").exists():
             editor_still(voice_dir / "editor.png")
-        folder = DEV_LOGS / episode["folder"]
+        folder = out_folder(episode)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
-        (folder / "description.txt").write_text(episode["description"] + "\n\n" + LINK + "\n", encoding="utf-8")
+        link = "" if episode.get("ad") else "\n\n" + LINK
+        (folder / "description.txt").write_text(episode["description"] + link + "\n", encoding="utf-8")
         mp4 = render(name, episode, voice_dir, True)
-        cover(mp4, folder, voice_dir)
+        cover(mp4, folder, voice_dir, "thumbnail.png" if episode.get("ad") else "cover.png")
 
 
 if __name__ == "__main__":

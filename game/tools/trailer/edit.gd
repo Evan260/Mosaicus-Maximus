@@ -13,6 +13,8 @@ const CREAM := Color(0.99, 0.95, 0.86)
 ## Where the scroll's line of text sits, from the top of its picture, so it is centred on the sheet between the rolls.
 const SCROLL_TEXT_TOP := -1
 const SCROLL_TEXT_HEIGHT := 54
+## The thin brown rule inside the scroll's edge, which a caption's plate repeats.
+const RULE := Color8(170, 120, 76)
 ## The story, told in order: the inheritance, the first floor for a bride-to-be who wants two doves, the floors that follow,
 ## the old floors under the town, and the promise that a floor can outlast Rome. A shot plays from `from` seconds into
 ## its recording; a card is black with one line of text.
@@ -140,6 +142,23 @@ a bigger floor", "caption_at": 0.0},
 17,847 stones", "caption_at": 0.0},
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.55},
 ]
+## The last five stones of a peacock floor, counted down as each goes in, then the floor's shine; it loops to its start.
+const LAST_STONES := [
+	{"shot": "last_stones", "from": 2.0, "beats": 1.3 / BEAT, "caption": "5 stones left", "caption_at": 0.0},
+	{"shot": "last_stones", "from": 3.3, "beats": 1.2 / BEAT, "caption": "4 stones left", "caption_at": 0.0, "tick": true},
+	{"shot": "last_stones", "from": 4.5, "beats": 1.2 / BEAT, "caption": "3 stones left", "caption_at": 0.0, "tick": true},
+	{"shot": "last_stones", "from": 5.7, "beats": 1.2 / BEAT, "caption": "2 stones left", "caption_at": 0.0, "tick": true},
+	{"shot": "last_stones", "from": 6.9, "beats": 1.8 / BEAT, "caption": "1 stone left", "caption_at": 0.0, "tick": true},
+	{"shot": "last_stones", "from": 8.7, "beats": 2.4 / BEAT},
+	{"end": "last_stones", "from": 11.1, "beats": 2.0 / BEAT, "dim": 0.4},
+]
+## One sun panel laid, grouted, polished and shining, then the view moves on to the bare panel below, which is how it
+## began, so it loops; the logo shows over the shine and is gone again by the loop.
+const ONE_TILE_LOOP := [
+	{"shot": "one_tile_loop", "from": 2.0, "beats": 1.8 / BEAT, "caption": "wait for the shine", "caption_at": 0.0},
+	{"shot": "one_tile_loop", "from": 3.8, "beats": 5.8 / BEAT},
+	{"end": "one_tile_loop", "from": 9.6, "beats": 1.9 / BEAT, "fade_out": 0.3},
+]
 ## How each cut is laid out: its frame, how many screen pixels make one overlay pixel, its caption size and where its
 ## text and logo sit in overlay pixels, where in the music it starts, and optionally the end card's line.
 const CUTS := {
@@ -153,6 +172,8 @@ const CUTS := {
 	"cozy_sounds": {"edit": ASMR, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "music": false, "sound_db": 10.0},
 	"first_vs_last": {"edit": FIRST_LAST, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 41.1},
 	"client_reviews": {"edit": REVIEWS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 50, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
+	"last_stones": {"edit": LAST_STONES, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 36, "caption_y": 66, "logo_y": 150, "scroll_y": 262, "music_from": 41.1, "music_db": -7.0, "sound_db": 14.0, "line": "slowsundaygames.com", "caption_plate": true},
+	"one_tile_loop": {"edit": ONE_TILE_LOOP, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 36, "caption_y": 66, "logo_y": 40, "scroll_y": 136, "music_from": 0.0, "music": false, "sound_db": 12.0, "line": "slowsundaygames.com", "caption_plate": true},
 	"biggest_floor": {"edit": BIGGEST, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 41.1},
 }
 
@@ -170,12 +191,16 @@ var _black: ColorRect
 var _shade: ColorRect
 var _card_text: Label
 var _caption: Label
+## The ink plate under a caption, for cuts whose captions sit over busy floor.
+var _plate: Control
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 var _current := -1
+## Whether each segment carries straight on from the one before, so its sound and caption run on across the cut.
+var _joined: Array[bool] = []
 
 
 func _ready() -> void:
@@ -200,6 +225,8 @@ func _ready() -> void:
 		_starts.append(t)
 		t += int(round(float(seg["beats"]) * BEAT * FPS))
 	_total_frames = t
+	for k in _edit.size():
+		_joined.append(k > 0 and _continues(_edit[k - 1], _edit[k]))
 	_build()
 	_music = AudioStreamPlayer.new()
 	_music.stream = load(MUSIC)
@@ -210,6 +237,12 @@ func _ready() -> void:
 	_frame = int(from * FPS)
 	if _cut.get("music", true):
 		_music.play(float(_cut["music_from"]) + from)
+
+
+## Whether a segment is the same shot as the one before it, picking up at the moment that one reached.
+static func _continues(a: Dictionary, b: Dictionary) -> bool:
+	var shot := String(a.get("shot", a.get("end", "")))
+	return shot != "" and shot == String(b.get("shot", b.get("end", ""))) and absf(float(a["from"]) + float(a["beats"]) * BEAT - float(b["from"])) < 0.5 / FPS
 
 
 func _build() -> void:
@@ -243,6 +276,15 @@ func _build() -> void:
 	# The text is the interface's own pixel font at twice its size, still whole pixels, to read at a glance.
 	_card_text = _label(Vector2(20, area.y / 2.0 - 40.0), area.x - 40.0, 80, 20)
 	# Phones are read at arm's length, so the short's captions are drawn half as big again, outlined in ink.
+	_plate = Control.new()
+	_plate.visible = false
+	_plate.draw.connect(func() -> void:
+		var edge := Rect2(Vector2.ZERO, _plate.size)
+		_plate.draw_rect(edge, INK.darkened(0.2))
+		_plate.draw_rect(edge.grow(-1), INK)
+		_plate.draw_rect(edge.grow(-4), RULE)
+		_plate.draw_rect(edge.grow(-5), INK))
+	_overlay.add_child(_plate)
 	_caption = _label(Vector2(10, float(_cut["caption_y"])), area.x - 20.0, 120, int(_cut["caption_size"]))
 	_caption.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_caption.add_theme_color_override("font_outline_color", INK)
@@ -286,11 +328,12 @@ func _process(_delta: float) -> void:
 	var length := float(seg["beats"]) * BEAT
 	if k != _current:
 		_current = k
-		_start_segment(seg)
-	_draw_segment(seg, local, length)
+		if not _joined[k]:
+			_start_segment(seg)
+	_draw_segment(k, local, length)
 	# The music fades away over the end card's last seconds.
 	var left := float(_total_frames - _frame) / FPS
-	_music.volume_db = MUSIC_DB + linear_to_db(clampf(left / 3.0, 0.0001, 1.0))
+	_music.volume_db = float(_cut.get("music_db", MUSIC_DB)) + linear_to_db(clampf(left / 3.0, 0.0001, 1.0))
 	_frame += 1
 
 
@@ -305,7 +348,8 @@ func _start_segment(seg: Dictionary) -> void:
 		_sound.play(float(seg["from"]))
 
 
-func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
+func _draw_segment(k: int, local: float, length: float) -> void:
+	var seg: Dictionary = _edit[k]
 	var is_card := seg.has("card")
 	var is_end := seg.has("end")
 	_black.visible = is_card
@@ -315,6 +359,7 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 	_line.visible = is_end
 	_shade.visible = is_end
 	_caption.visible = seg.has("caption")
+	_plate.visible = _caption.visible and _cut.get("caption_plate", false)
 	if is_card:
 		_card_text.text = String(seg["card"])
 		# The line fades in and out on the black, so cards never jump.
@@ -330,19 +375,43 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 	var fade_in := float(seg.get("fade_in", 0.0))
 	_picture.modulate = Color.WHITE * (clampf(local / fade_in, 0.0, 1.0) if fade_in > 0.0 else 1.0)
 	_picture.modulate.a = 1.0
+	var runs_on: bool = k + 1 < _edit.size() and _joined[k + 1] and _edit[k + 1].has("caption")
 	if seg.has("caption"):
 		_caption.text = String(seg["caption"])
-		# A caption opening a shot is there from its first frame; it fades out as the shot ends.
+		# A caption opening a shot is there from its first frame; it fades out as the shot ends, unless the next one takes over.
 		var shown_at := float(seg.get("caption_at", 0.6))
 		var appear := clampf((local - shown_at) / 0.4, 0.0, 1.0) if shown_at > 0.0 else 1.0
-		_caption.modulate.a = minf(appear, clampf((length - local) / 0.3, 0.0, 1.0))
+		_caption.modulate.a = appear if runs_on else minf(appear, clampf((length - local) / 0.3, 0.0, 1.0))
+		# A counter's new number jumps in a little large and settles, as each stone lands.
+		_caption.pivot_offset = Vector2(_caption.size.x / 2.0, float(_cut["caption_size"]) * 0.6)
+		_caption.scale = Vector2.ONE * (lerpf(1.3, 1.0, clampf(local / 0.15, 0.0, 1.0)) if seg.get("tick", false) else 1.0)
+		if _plate.visible:
+			var size := int(_cut["caption_size"])
+			var text := UiTheme.body_font().get_string_size(_caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+			_plate.size = Vector2(roundf(text.x) + 28.0, float(size) + 14.0)
+			_plate.position = Vector2(roundf((_overlay.size.x - _plate.size.x) / 2.0), float(_cut["caption_y"]) - 6.0)
+			_plate.pivot_offset = _caption.position + _caption.pivot_offset - _plate.position
+			_plate.scale = _caption.scale
+			_plate.modulate.a = _caption.modulate.a
+			_plate.queue_redraw()
 	if is_end:
 		# The floor darkens a little behind the logo, which settles in first, then the scroll unrolls beneath it.
-		_shade.color.a = clampf(local / 0.8, 0.0, 1.0) * float(seg.get("dim", 0.0))
-		_logo.modulate.a = clampf((local - 0.4) / 0.8, 0.0, 1.0)
+		# A short end card of two seconds or so brings both in at three times the pace.
+		var pace := 3.0 if length < 3.0 else 1.0
+		_shade.color.a = clampf(local * pace / 0.8, 0.0, 1.0) * float(seg.get("dim", 0.0))
+		_logo.modulate.a = clampf((local * pace - 0.4) / 0.8, 0.0, 1.0)
 		_logo.position.y = float(_cut["logo_y"]) + roundf(4.0 * (1.0 - _logo.modulate.a))
-		var s := clampf((local - 1.6) / 0.6, 0.0, 1.0)
+		var s := clampf((local * pace - 1.6) / 0.6, 0.0, 1.0)
 		_scroll.modulate.a = s
 		_line.modulate.a = s
-	# Sound from each shot fades in and out quickly at its cuts, so cuts never click.
-	_sound.volume_db = float(_cut.get("sound_db", SOUND_DB)) + linear_to_db(clampf(minf(local / 0.08, (length - local) / 0.08), 0.0001, 1.0))
+		# A loop's end card is gone again by its last frame, which leads back into the first.
+		if seg.has("fade_out"):
+			var gone := clampf((length - local) / float(seg["fade_out"]), 0.0, 1.0)
+			_logo.modulate.a *= gone
+			_scroll.modulate.a *= gone
+			_line.modulate.a *= gone
+			_shade.color.a *= gone
+	# Sound from each shot fades in and out quickly at its cuts, so cuts never click; a shot running on across a cut keeps its sound.
+	var rise := 1.0 if _joined[k] else local / 0.08
+	var fall := 1.0 if k + 1 < _edit.size() and _joined[k + 1] else (length - local) / 0.08
+	_sound.volume_db = float(_cut.get("sound_db", SOUND_DB)) + linear_to_db(clampf(minf(rise, fall), 0.0001, 1.0))

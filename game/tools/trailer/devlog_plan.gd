@@ -174,7 +174,38 @@ const AAA := {
 	"cover": "0:day",
 	"cover_after": 0.4,
 }
-const EPISODES := {"day_1": DAY_1, "day_2": DAY_2, "day_3": DAY_3, "day_4": DAY_4, "day_5": DAY_5, "aaa": AAA}
+## An ad in the dev log's voice for families: Roman floors as the first pixel art, and the guard dog at a door in Pompeii.
+const PIXEL_ART := {
+	"title": "DID YOU KNOW?",
+	"plates": true,
+	"web": ["slowsundaygames.com"],
+	"lufs": -16.0,
+	"gaps": [0.2, 0.3, 0.3],
+	"end_hold": 2.4,
+	"spell": {"kah-vay": "CAVE", "kah-nem": "CANEM"},
+	"segments": [
+		{"shot": "pix_zoom", "at": "start", "from": LOAD},
+		{"shot": "pix_rain", "at": "1:Their", "from": LOAD},
+		{"shot": "pix_one", "at": "1:Each", "from": LOAD},
+		{"shot": "pix_hand", "at": "1:And", "from": LOAD},
+		{"shot": "pix_dog", "at": "2:My", "from": LOAD},
+		{"shot": "pix_room", "at": "3:It's", "from": LOAD},
+	],
+	"pops": [
+		{"kind": "arrow", "label": "1 STONE = 1 PIXEL", "y": 368, "reach": 52, "at": "1:one", "until": "1:And"},
+		{"kind": "card", "title": "POMPEII", "lines": ["A ROMAN TOWN IN ITALY"], "at": "2:Pompeii", "until": "2:dog"},
+		{"kind": "icon", "icon": "paw", "label": "BEWARE OF THE DOG", "at": "2:Beware", "until": "3:It's"},
+		{"kind": "card", "title": "CAVE CANEM", "lines": ["POMPEII, ITALY", "ABOUT 2,000 YEARS OLD"], "at": "3:still", "until": "3:So"},
+	],
+	"sounds": [
+		{"at": "2:Beware", "sound": "ui/dog_1", "db": 4.0},
+		{"at": "3:still", "sound": "harp/gliss", "db": -2.0},
+	],
+	"end": "after",
+	"cover": "2:dog#2",
+	"cover_after": 0.3,
+}
+const EPISODES := {"day_1": DAY_1, "day_2": DAY_2, "day_3": DAY_3, "day_4": DAY_4, "day_5": DAY_5, "aaa": AAA, "pixel_art": PIXEL_ART}
 
 var ep: Dictionary
 ## The episode's segments, each with when it starts and how far into its shot.
@@ -229,6 +260,8 @@ func _find(c: String) -> float:
 		return 0.0
 	if c == "end":
 		return total
+	if c == "after":
+		return take_start[-1] + float(words[-1][-1]["end"]) + 0.25
 	if c.begins_with("gap:"):
 		return gap_start[int(c.trim_prefix("gap:"))]
 	var take := int(c.get_slice(":", 0))

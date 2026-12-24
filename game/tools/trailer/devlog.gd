@@ -52,6 +52,8 @@ var _overlay: SubViewport
 var _shade: ColorRect
 var _title: Label
 var _caption: RichTextLabel
+var _title_back: Control
+var _caption_back: Control
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
@@ -173,7 +175,11 @@ func _build() -> void:
 	_shade.color = Color(0.07, 0.05, 0.04, 0.0)
 	_shade.size = area
 	_overlay.add_child(_shade)
-	_title = _label("DAY %d" % int(_ep["day"]), 32, Vector2(0, 74), area.x)
+	# An ad's shots fill the frame with pale stones, so its title and captions sit on ink plates to stay readable.
+	if _ep.get("plates", false):
+		_title_back = _back()
+		_caption_back = _back()
+	_title = _label(String(_ep["title"]) if _ep.has("title") else "DAY %d" % int(_ep["day"]), 32, Vector2(0, 74), area.x)
 	_caption = RichTextLabel.new()
 	_caption.bbcode_enabled = true
 	_caption.fit_content = true
@@ -188,6 +194,9 @@ func _build() -> void:
 	_caption.position = Vector2(14, 236)
 	_caption.size = Vector2(area.x - 28, 80)
 	_overlay.add_child(_caption)
+	if _title_back:
+		_title_back.size = Vector2(_width(_title.text, 32) + 28.0, 48.0)
+		_title_back.position = Vector2(roundf((area.x - _title_back.size.x) / 2.0), 70.0)
 	_logo = TextureRect.new()
 	_logo.texture = load("res://tools/trailer/logo.png")
 	_logo.position = Vector2(roundf((area.x - _logo.texture.get_width()) / 2.0), LOGO_Y)
@@ -196,11 +205,12 @@ func _build() -> void:
 	_scroll.texture = load("res://tools/trailer/scroll.png")
 	_scroll.position = Vector2(roundf((area.x - _scroll.texture.get_width()) / 2.0), SCROLL_Y)
 	_overlay.add_child(_scroll)
-	_line = _label(String(_ep["follow"]), 20, _scroll.position + Vector2(0, -1), _scroll.texture.get_width(), 54)
+	_line = _label(String(_ep.get("follow", "")), 20, _scroll.position + Vector2(0, -1), _scroll.texture.get_width(), 54)
 	_line.add_theme_font_override("font", UiTheme.body_font())
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
-	_web = _plate(WEB_LINES, SCROLL_Y + _scroll.texture.get_height() + 4.0)
+	# An ad has no next day to follow, so its end card is the logo and the address alone.
+	_web = _plate(_ep.get("web", WEB_LINES), SCROLL_Y + _scroll.texture.get_height() + 4.0 if _ep.has("follow") else SCROLL_Y)
 
 
 ## Cream letters outlined in ink, in the game's blocky heading font.
@@ -244,6 +254,20 @@ func _plate(lines: Array, top: float) -> Control:
 		l.add_theme_font_override("font", UiTheme.body_font())
 		l.add_theme_constant_override("outline_size", 0)
 	return plate
+
+
+## An ink plate with a thin copper rule, put behind words that cross a busy picture.
+func _back() -> Control:
+	var back := Control.new()
+	back.visible = false
+	back.draw.connect(func() -> void:
+		var edge := Rect2(Vector2.ZERO, back.size)
+		back.draw_rect(edge, INK.darkened(0.2))
+		back.draw_rect(edge.grow(-1), INK)
+		back.draw_rect(edge.grow(-4), RULE)
+		back.draw_rect(edge.grow(-5), INK))
+	_overlay.add_child(back)
+	return back
 
 
 ## Ink letters with no outline, for words printed on a card.
@@ -352,8 +376,14 @@ func _pop_node(p: Dictionary) -> Control:
 			_label("BURIED BY A VOLCANO", 16, Vector2(0, 17), 340, 0, node)
 			var canal := _label("CANAL, 1592-1600", 16, Vector2(0, 76), 340, 0, node)
 			canal.add_theme_color_override("font_color", Color(0.62, 0.84, 1.0))
+		"arrow":
+			# A label with an arrow beneath it, pointing down at one thing in the shot.
+			var reach := float(p.get("reach", 60.0))
+			node.size = Vector2(maxf(_width(String(p["label"]), 24) + 16.0, 60.0), 36.0 + reach)
+			_label(String(p["label"]), 24, Vector2(0, 0), node.size.x, 0, node)
+			node.draw.connect(_draw_arrow.bind(node, reach))
 	node.pivot_offset = node.size / 2.0
-	node.position = (Vector2(area.x / 2.0, POP_Y) - node.size / 2.0).round()
+	node.position = (Vector2(area.x / 2.0, float(p.get("y", POP_Y))) - node.size / 2.0).round()
 	node.visible = false
 	_overlay.add_child(node)
 	return node
@@ -379,6 +409,24 @@ func _draw_canal(node: Control) -> void:
 	for k in 12:
 		var x := fposmod(k * 30.0 + flow * 40.0, 320.0)
 		node.draw_rect(Rect2(Vector2(10 + x, top + 22), Vector2(8, 2)), Color(0.62, 0.84, 1.0))
+
+
+## A cream arrow outlined in ink, from under an arrow pop's label down to the bottom of the pop.
+func _draw_arrow(node: Control, reach: float) -> void:
+	var x := roundf(node.size.x / 2.0)
+	var top := 38.0
+	var tip := top + reach - 2.0
+	if _ep.get("plates", false):
+		var edge := Rect2(Vector2(-6, -3), Vector2(node.size.x + 12.0, 38.0))
+		node.draw_rect(edge, INK.darkened(0.2))
+		node.draw_rect(edge.grow(-1), INK)
+		node.draw_rect(edge.grow(-4), RULE)
+		node.draw_rect(edge.grow(-5), INK)
+	for outline in [true, false]:
+		var c := INK if outline else CREAM
+		var grow := 2.0 if outline else 0.0
+		node.draw_rect(Rect2(x - 3.0 - grow, top - grow, 6.0 + grow * 2.0, reach - 14.0 + grow), c)
+		node.draw_colored_polygon(PackedVector2Array([Vector2(x - 12.0 - grow * 1.5, tip - 16.0 - grow), Vector2(x + 12.0 + grow * 1.5, tip - 16.0 - grow), Vector2(x, tip + grow)]), c)
 
 
 # Each frame ------------------------------------------------------------------
@@ -460,11 +508,21 @@ func _draw_overlay(t: float) -> void:
 		var since := t - float(chunk["start"])
 		_caption.pivot_offset = _caption.size / 2.0
 		_caption.scale = Vector2.ONE * (1.0 + 0.12 * clampf(1.0 - since / 0.1, 0.0, 1.0))
+	if _title_back:
+		_title_back.visible = _title.visible
+		_caption_back.visible = _caption.visible
+		if _caption.visible:
+			var middle := _caption.position + Vector2(_caption.size.x, _caption.get_content_height()) / 2.0
+			_caption_back.size = Vector2(_caption.get_content_width() + 28.0, _caption.get_content_height() + 10.0).round()
+			_caption_back.position = (middle - _caption_back.size / 2.0).round()
+			_caption_back.pivot_offset = _caption.position + _caption.pivot_offset - _caption_back.position
+			_caption_back.scale = _caption.scale
+			_caption_back.queue_redraw()
 	for p in _pops:
 		_draw_pop(p, t)
 	_logo.visible = ending
-	_scroll.visible = ending
-	_line.visible = ending
+	_scroll.visible = ending and _ep.has("follow")
+	_line.visible = _scroll.visible
 	_web.visible = ending
 	var local := t - end_at
 	_shade.color.a = clampf(local / 0.6, 0.0, 1.0) * END_DIM if ending else 0.0
@@ -495,6 +553,8 @@ func _draw_pop(p: Dictionary, t: float) -> void:
 				_play_effect("ui/page_turn", POP_DB, 1.0)
 			"worm", "count", "tally":
 				pass
+			"arrow":
+				_play_effect("ui/click_2", POP_DB, 1.0)
 			_:
 				_play_effect("ui/tab_1", POP_DB, 1.0)
 	# Everything pops up past its size and settles.
